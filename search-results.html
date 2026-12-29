@@ -3,11 +3,12 @@
 .logo{font-size:30px;font-weight:900}.logo b{color:#0b5ed7}form{flex:1;display:flex;max-width:680px;background:#fff;border:2px solid #c9d8ee;border-radius:999px;padding:4px}input{flex:1;border:0;outline:0;padding:10px 14px;font-size:17px;min-width:0}button{border:0;background:#0b5ed7;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
 main{max-width:820px;margin:auto;padding:22px 18px 60px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{background:#fff;color:#14213d;border:1px solid #c9d8ee}.tabs button[aria-pressed=true]{background:#14213d;color:#fff}
 .r{background:#fff;border:1px solid #e0eaf6;border-radius:18px;padding:18px;margin:12px 0}.r small{color:#0a7a42}.r h2{margin:5px 0;font-size:21px}.r p{color:#4b5b74;margin:5px 0}.tag{background:#eef5ff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
-.ad{background:linear-gradient(120deg,#14213d,#0b5ed7);color:#fff;border-radius:18px;padding:20px;margin:12px 0}.ad a{color:#fff;font-weight:800}.muted{color:#667}</style></head><body>
+.ad{background:linear-gradient(120deg,#14213d,#0b5ed7);color:#fff;border-radius:18px;padding:20px;margin:12px 0}.ad a{color:#fff;font-weight:800}.muted{color:#667}.ai{background:linear-gradient(135deg,#fff,#eef5ff);border:2px solid #bcd4f7;border-radius:20px;padding:18px;margin:12px 0}.ai h2{margin:0 0 8px;font-size:20px}.ai p{line-height:1.55}.ai .src{font-size:14px}.ai .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ai .row button,.ai .row a{background:#fff;color:#0b5ed7;border:1px solid #bcd4f7;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}.ai .row button:disabled{opacity:.55;cursor:wait}.ai .note{color:#667;font-size:13px}</style></head><body>
 <header><a class="logo" href="index.html" style="color:#14213d;text-decoration:none">Pix<b>let</b>.</a><form id="f"><input id="q" aria-label="Pesquisa"><button>Pesquisar</button></form><a href="loja.html">🛍️ Loja</a></header>
-<main><div class="tabs" id="tabs"></div><p class="muted" id="meta"></p><div id="out"></div>
+<main><div class="tabs" id="tabs"></div><p class="muted" id="meta"></p><section id="ai" aria-live="polite"></section><div id="out"></div>
 <p class="muted">Não encontraste? <span id="web"></span> · <a href="api/docs.html">API de pesquisa grátis</a></p></main>
 <script src="api/pixlet-search.js"></script>
+<script src="api/pixlet-ai.js"></script>
 <script>
 const DATA=[
 ['C_A OS — o sistema operativo','https://jeronymusanonymus.github.io/caoatrevido_os/','Rápido e bonito, baseado em Debian, com Minecraft integrado, modo Como o Windows e atualizações gráficas.','OS'],
@@ -39,10 +40,39 @@ function rank(list){
   return list.map(r=>({...r,score:ws.reduce((a,w)=>a+(norm(r.title).includes(w)?6:norm(r.snippet).includes(w)?2:0),0)+(r.source==='Pixlet'?8:0)}))
     .filter(r=>!q||r.score>8||r.source!=='Pixlet').sort((a,b)=>b.score-a.score);
 }
+
+/* --- IA na pesquisa (PixletAI): resumo local instantaneo + Nano/Puter a pedido --- */
+let aiOn=localStorage.getItem('pixletAI')!=='off', aiBusy='', aiCustom=null, aiError='', nanoState='?';
+function aiSourcesHtml(a){return a.sources&&a.sources.length?'<p class="src"><strong>Fontes:</strong> '+a.sources.map(x=>'['+x.ref+'] <a href="'+esc(x.url)+'">'+esc(x.title||x.url)+'</a> ('+esc(x.source||'Web')+')').join(' · ')+'</p>':''}
+function drawAI(resAll){
+  const el=document.querySelector('#ai');
+  if(!q||!window.PixletAI||!resAll.length){el.innerHTML='';return}
+  if(!aiOn){el.innerHTML='<div class="ai"><h2>✨ Resposta IA</h2><p class="note">Desligada.</p><div class="row"><button id="aiToggle">Ligar IA</button></div></div>';
+    document.querySelector('#aiToggle').onclick=()=>{aiOn=true;localStorage.setItem('pixletAI','on');draw()};return}
+  const a=aiCustom||PixletAI.answerLocal(q,resAll);
+  const modeLabel=a.mode==='nano'?'IA do browser (Gemini Nano, no aparelho)':a.mode==='puter'?'IA via Puter (cloud)':'Resumo IA local (no aparelho, sem chave)';
+  el.innerHTML='<div class="ai"><h2>✨ Resposta IA</h2><span class="tag">'+esc(modeLabel)+'</span>'+
+    '<p>'+esc(a.text)+'</p>'+aiSourcesHtml(a)+
+    (aiError?'<p class="note">⚠️ '+esc(aiError)+' Fica o resumo local.</p>':'')+
+    '<p class="note">'+esc(a.note||'')+' A IA pode enganar-se — confirma nas fontes.</p>'+
+    '<div class="row">'+
+    (nanoState==='available'||nanoState==='downloadable'||nanoState==='downloading'?'<button id="aiNano" '+(aiBusy?'disabled':'')+'>'+(aiBusy==='nano'?'A pensar…':'🧠 IA do browser (grátis, privado)')+'</button>':'')+
+    '<button id="aiPuter" '+(aiBusy?'disabled':'')+'>'+(aiBusy==='puter'?'A perguntar…':'☁️ Perguntar à IA Puter (grátis, conta Puter)')+'</button>'+
+    (aiCustom?'<button id="aiLocal">Voltar ao resumo local</button>':'')+
+    '<button id="aiToggle">Desligar IA</button></div>'+
+    '<div class="row">'+(a.followUps||[]).map(f=>'<a href="?q='+encodeURIComponent(f)+'">'+esc(f)+'</a>').join('')+'</div></div>';
+  document.querySelector('#aiToggle').onclick=()=>{aiOn=false;localStorage.setItem('pixletAI','off');draw()};
+  const bl=document.querySelector('#aiLocal');if(bl)bl.onclick=()=>{aiCustom=null;aiError='';draw()};
+  const bp=document.querySelector('#aiPuter');if(bp)bp.onclick=()=>{aiBusy='puter';aiError='';draw();
+    PixletAI.askPuter(q,resAll).then(r=>{aiCustom=r}).catch(e=>{aiError='Puter: '+e.message}).finally(()=>{aiBusy='';draw()})};
+  const bn=document.querySelector('#aiNano');if(bn)bn.onclick=()=>{aiBusy='nano';aiError='';draw();
+    PixletAI.askNano(q,resAll,pct=>{bn.textContent='A descarregar modelo IA… '+pct+'%'}).then(r=>{aiCustom=r}).catch(e=>{aiError='IA do browser: '+e.message}).finally(()=>{aiBusy='';draw()})};
+}
+if(window.PixletAI)PixletAI.nanoAvailability().then(v=>{nanoState=v;if(v!=='unavailable')draw()}).catch(()=>{});
 function draw(){
   document.querySelector('#tabs').innerHTML=tabs.map(t=>`<button aria-pressed="${t===tab}">${t}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.textContent;draw()});
-  let res=rank(merged).filter(r=>(!q||r.score>0)&&(tab==='Tudo'||r.category===tab));
+  const resAll=rank(merged).filter(r=>!q||r.score>0);const num=new Map(resAll.map((r,i)=>[r.url,i+1]));let res=resAll.filter(r=>tab==='Tudo'||r.category===tab);drawAI(resAll);
   const nPix=res.filter(r=>r.source==='Pixlet').length, nWeb=res.length-nPix;
   let meta=res.length?res.length+' resultado(s) para “'+q+'” — '+nPix+' Pixlet + '+nWeb+' da web, misturados por relevância':'Sem resultados para “'+q+'”.';
   if(webState==='loading')meta+=' · a juntar resultados da web…';
@@ -50,7 +80,7 @@ function draw(){
   if(webState==='error')meta+=' · a web falhou agora, ficam os resultados Pixlet';
   document.querySelector('#meta').textContent=meta;
   document.querySelector('#out').innerHTML=(res.length?`<div class="ad"><small>PUBLICIDADE · C_A STUDIOS</small><h2>💻 C_A OS — grátis</h2><p>O sistema rápido com Minecraft integrado.</p><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">Descobrir →</a></div>`:'')+
-  res.map(r=>`<article class="r"><small>${esc(host(r.url))}</small> <span class="tag">${esc(r.source)}${r.alsoFrom?' + '+esc(r.alsoFrom):''}</span> <span class="tag">${esc(r.category||'Web')}</span><h2><a href="${esc(r.url)}">${esc(r.title)}</a></h2><p>${esc(r.snippet)}</p></article>`).join('');
+  res.map(r=>`<article class="r"><small>[${num.get(r.url)||''}] ${esc(host(r.url))}</small> <span class="tag">${esc(r.source)}${r.alsoFrom?' + '+esc(r.alsoFrom):''}</span> <span class="tag">${esc(r.category||'Web')}</span><h2><a href="${esc(r.url)}">${esc(r.title)}</a></h2><p>${esc(r.snippet)}</p></article>`).join('');
   document.querySelector('#web').innerHTML=['Google','Bing','DuckDuckGo'].map(e=>`<a href="${{Google:'https://www.google.com/search?q=',Bing:'https://www.bing.com/search?q=',DuckDuckGo:'https://duckduckgo.com/?q='}[e]}${encodeURIComponent(q)}">${e}</a>`).join(' · ');
 }
 draw();

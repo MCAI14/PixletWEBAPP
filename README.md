@@ -11,3 +11,5 @@ Motor de pesquisa e loja do ecossistema **C_A Studios**.
 - **Modo browser antigo** (`old-browser.js` + `lite.html`): se o browser for muito antigo (IE, Chrome <80, Firefox <75, Safari <13 ou sem fetch/CSS moderno), o Pixlet abre a **versão leve**, que funciona sem JavaScript moderno. `?modern=1` volta ao site normal, `?lite=1` força a leve.
 
 Parte do ecossistema: [C_A OS](https://jeronymusanonymus.github.io/caoatrevido_os/) · [C_A Launcher](https://github.com/JeronymusAnonymus/C_A-Launcher) · Pixpixelgram.
+
+- **IA na pesquisa** (`api/pixlet-ai.js`): cartão “Resposta IA” nos resultados com fontes citadas — resumo local extrativo instantâneo (grátis, sem chave, privado), IA do browser Gemini Nano quando existir, e IA Puter opcional só com clique (conta Puter de quem pergunta). Honesto: não há LLM grátis ilimitado sem chave/conta; ver `API.md`.

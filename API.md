@@ -68,3 +68,27 @@ Documentação com demo ao vivo: `api/docs.html`.
 ## Ranking unificado (v1.1.0)
 
 Os resultados internos (índice Pixlet) e os da API/web vêm **fundidos numa lista única**, ordenados por relevância do texto (título > resumo, frase exata e cobertura das palavras contam) com um pequeno empurrão por fonte (Pixlet > DuckDuckGo > Wikipedia/SearXNG > Hacker News > Open Library). Um resultado web muito relevante pode passar à frente de um interno fraco — não há blocos separados. `PixletSearch.rank(results, query)` expõe o mesmo ranking para fundires os teus próprios resultados com os da API.
+
+## IA na pesquisa (PixletAI v1.0.0) ✨
+
+A página de resultados tem um cartão **“Resposta IA”** com fontes citadas
+`[n]`, perguntas seguintes e botão para desligar. Três camadas, honestas —
+**não existe API LLM verdadeiramente grátis e ilimitada sem chave/conta**:
+
+| Camada | Custo/chave | Privacidade | Limites |
+|---|---|---|---|
+| **Resumo IA local** (`PixletAI.answerLocal`) | Grátis, sem chave | Nada sai do aparelho | Extrativo: escolhe/ordena frases reais dos resultados (não é um LLM, não inventa) |
+| **IA do browser** (Gemini Nano, Prompt API) | Grátis, sem chave | Corre no aparelho | Só Chrome desktop recente c/ hardware capaz; 1ª vez pode descarregar o modelo — só com clique |
+| **IA Puter** (`PixletAI.askPuter`, opcional) | Grátis p/ a Pixlet, sem chave | Pergunta + resumos das fontes vão para a Puter | Modelo *user-pays*: conta Puter de quem pergunta e os limites dela; script só carrega após clique |
+
+```html
+<script src="https://mcai14.github.io/PixletWEBAPP/api/pixlet-ai.js"></script>
+<script>
+  const r = await PixletSearch.search('como instalar o C_A OS');
+  const a = PixletAI.answerLocal('como instalar o C_A OS', r.results);
+  // a.text com citações [n], a.sources, a.followUps, a.intent
+  // opcional: await PixletAI.askNano(q, r.results) / askPuter(q, r.results)
+</script>
+```
+
+A IA pode enganar-se — a UI diz isso e mostra sempre as fontes.

@@ -23,6 +23,18 @@
   const s = await PixletSearch.suggest('mine');
 &lt;/script&gt;</code></pre>
 <p>Opções: <code>lang</code> ('pt'/'en'), <code>limit</code> (1–50), <code>sources</code> (subconjunto). Também funciona em Node 18+. Índice em JSON: <a href="index.json">api/index.json</a>.</p></div>
+<div class="card"><h2>✨ IA na pesquisa (PixletAI)</h2>
+<p>A página de resultados mostra uma <strong>Resposta IA</strong> com fontes citadas. Três camadas honestas — não existe LLM verdadeiramente grátis e ilimitado sem chave/conta:</p>
+<table><tr><th>Camada</th><th>Chave?</th><th>Como</th></tr>
+<tr><td>Resumo IA local</td><td>Não</td><td>Extrativo, no aparelho: frases reais dos resultados, sem enviar nada</td></tr>
+<tr><td>IA do browser (Gemini Nano)</td><td>Não</td><td>LLM no aparelho, só Chrome desktop capaz; download do modelo só com clique</td></tr>
+<tr><td>IA Puter (opcional)</td><td>Não</td><td>LLM na cloud, conta Puter de quem pergunta (<em>user-pays</em>); só após clique</td></tr></table>
+<pre><code>&lt;script src="https://mcai14.github.io/PixletWEBAPP/api/pixlet-ai.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  const a = PixletAI.answerLocal(pergunta, resultados);
+  // a.text (com [n]), a.sources, a.followUps
+&lt;/script&gt;</code></pre>
+<p class="muted">A IA pode enganar-se — confirma sempre nas fontes citadas.</p></div>
 </main>
 <script src="pixlet-search.js"></script>
 <script>
