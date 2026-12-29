@@ -6,7 +6,6 @@ main{max-width:820px;margin:auto;padding:22px 18px 60px}.tabs{display:flex;gap:8
 .ad{background:linear-gradient(120deg,#14213d,#0b5ed7);color:#fff;border-radius:18px;padding:20px;margin:12px 0}.ad a{color:#fff;font-weight:800}.muted{color:#667}</style></head><body>
 <header><a class="logo" href="index.html" style="color:#14213d;text-decoration:none">Pix<b>let</b>.</a><form id="f"><input id="q" aria-label="Pesquisa"><button>Pesquisar</button></form><a href="loja.html">🛍️ Loja</a></header>
 <main><div class="tabs" id="tabs"></div><p class="muted" id="meta"></p><div id="out"></div>
-<h2 id="webtitle" hidden>🌐 Da web (API Pixlet grátis, sem chave)</h2><p class="muted" id="webmeta"></p><div id="webout"></div>
 <p class="muted">Não encontraste? <span id="web"></span> · <a href="api/docs.html">API de pesquisa grátis</a></p></main>
 <script src="api/pixlet-search.js"></script>
 <script>
@@ -21,22 +20,52 @@ const DATA=[
 ['C_A OS no GitHub','https://github.com/JeronymusAnonymus/caoatrevido_os','Código, versões, ISO e registo de todas as atualizações do C_A OS.','OS'],
 ['Pixlet-Go — o browser','https://github.com/MCAI14/Pixlet-Go','O navegador criado pelo Miguel, integrado no C_A OS.','Apps'],
 ['Minecraft','https://www.minecraft.net','O jogo oficial. Joga melhor com o C_A Launcher e o HUD C_A.','Minecraft']];
-const q=new URLSearchParams(location.search).get('q')||'';document.querySelector('#q').value=q;document.title=q+' — Pixlet';
-let tab='Tudo';const tabs=['Tudo','OS','Minecraft','Loja','Social','Ajuda','Apps'];
-function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function score(d){const words=norm(q).split(/\s+/).filter(Boolean);const hay=norm(d.join(' '));return words.reduce((a,w)=>a+(hay.includes(w)?(norm(d[0]).includes(w)?3:1):0),0)}
-function draw(){document.querySelector('#tabs').innerHTML=tabs.map(t=>`<button aria-pressed="${t===tab}">${t}</button>`).join('');
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.textContent;draw()});
-let res=DATA.map(d=>[score(d),d]).filter(([s,d])=>(!q||s>0)&&(tab==='Tudo'||d[3]===tab)).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
-document.querySelector('#meta').textContent=res.length?res.length+' resultado(s) Pixlet para “'+q+'”':'Sem resultados Pixlet para “'+q+'” — tenta a web abaixo.';
-document.querySelector('#out').innerHTML=(res.length?`<div class="ad"><small>PUBLICIDADE · C_A STUDIOS</small><h2>💻 C_A OS — grátis</h2><p>O sistema rápido com Minecraft integrado.</p><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">Descobrir →</a></div>`:'')+
-res.map(d=>`<article class="r"><small>${new URL(d[1],location.href).hostname}</small> <span class="tag">${d[3]}</span><h2><a href="${d[1]}">${d[0]}</a></h2><p>${d[2]}</p></article>`).join('');
-document.querySelector('#web').innerHTML=['Google','Bing','DuckDuckGo'].map(e=>`<a href="${{Google:'https://www.google.com/search?q=',Bing:'https://www.bing.com/search?q=',DuckDuckGo:'https://duckduckgo.com/?q='}[e]}${encodeURIComponent(q)}">${e}</a>`).join(' · ')}
-draw();document.querySelector('#f').onsubmit=e=>{e.preventDefault();location.search='?q='+encodeURIComponent(document.querySelector('#q').value)};
+const q=new URLSearchParams(location.search).get('q')||'';document.querySelector('#q').value=q;document.title=(q?q+' — ':'')+'Pixlet';
+let tab='Tudo';const tabs=['Tudo','OS','Minecraft','Loja','Social','Ajuda','Apps','Web','Livros'];
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-if(q&&window.PixletSearch){document.querySelector('#webtitle').hidden=false;document.querySelector('#webmeta').textContent='A pesquisar na web (Wikipedia, DuckDuckGo, Hacker News, Open Library)…';
-PixletSearch.search(q,{limit:24,sources:['wikipedia','duckduckgo','hackernews','openlibrary']}).then(r=>{
-document.querySelector('#webmeta').textContent=r.results.length?r.results.length+' resultado(s) da web em '+r.tookMs+' ms — grátis e sem chave, via API Pixlet.':'Sem resultados da web para “'+q+'”.';
-document.querySelector('#webout').innerHTML=r.results.map(x=>`<article class="r"><small>${esc(new URL(x.url).hostname)}</small> <span class="tag">${esc(x.source)}</span><h2><a href="${esc(x.url)}">${esc(x.title)}</a></h2><p>${esc(x.snippet)}</p></article>`).join('');
-}).catch(()=>{document.querySelector('#webmeta').textContent='A pesquisa web falhou agora — tenta os motores abaixo.'})}
+function abs(u){try{return new URL(u,location.href).href}catch(e){return u}}
+function host(u){try{return new URL(u,location.href).hostname}catch(e){return ''}}
+/* Internos da página (índice Pixlet) no mesmo formato dos resultados da API */
+const _ws=norm(q).split(/\s+/).filter(Boolean);
+const internal=DATA.map(d=>({title:d[0],url:abs(d[1]),snippet:d[2],source:'Pixlet',category:d[3]}))
+  .filter(r=>!q||_ws.some(w=>norm(r.title+' '+r.snippet+' '+r.category).includes(w)));
+let merged=internal.slice(), webCount=0, webState=q?'loading':'idle', tookMs=0;
+/* Ranking unificado: usa o da API (relevância + confiança da fonte);
+   sem API (offline/ficheiro local), cai para relevância simples. */
+function rank(list){
+  if(window.PixletSearch&&PixletSearch.rank)return PixletSearch.rank(list,q);
+  const ws=norm(q).split(/\s+/).filter(Boolean);
+  return list.map(r=>({...r,score:ws.reduce((a,w)=>a+(norm(r.title).includes(w)?6:norm(r.snippet).includes(w)?2:0),0)+(r.source==='Pixlet'?8:0)}))
+    .filter(r=>!q||r.score>8||r.source!=='Pixlet').sort((a,b)=>b.score-a.score);
+}
+function draw(){
+  document.querySelector('#tabs').innerHTML=tabs.map(t=>`<button aria-pressed="${t===tab}">${t}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.textContent;draw()});
+  let res=rank(merged).filter(r=>(!q||r.score>0)&&(tab==='Tudo'||r.category===tab));
+  const nPix=res.filter(r=>r.source==='Pixlet').length, nWeb=res.length-nPix;
+  let meta=res.length?res.length+' resultado(s) para “'+q+'” — '+nPix+' Pixlet + '+nWeb+' da web, misturados por relevância':'Sem resultados para “'+q+'”.';
+  if(webState==='loading')meta+=' · a juntar resultados da web…';
+  if(webState==='done')meta+=' · web em '+tookMs+' ms (API Pixlet grátis, sem chave)';
+  if(webState==='error')meta+=' · a web falhou agora, ficam os resultados Pixlet';
+  document.querySelector('#meta').textContent=meta;
+  document.querySelector('#out').innerHTML=(res.length?`<div class="ad"><small>PUBLICIDADE · C_A STUDIOS</small><h2>💻 C_A OS — grátis</h2><p>O sistema rápido com Minecraft integrado.</p><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">Descobrir →</a></div>`:'')+
+  res.map(r=>`<article class="r"><small>${esc(host(r.url))}</small> <span class="tag">${esc(r.source)}${r.alsoFrom?' + '+esc(r.alsoFrom):''}</span> <span class="tag">${esc(r.category||'Web')}</span><h2><a href="${esc(r.url)}">${esc(r.title)}</a></h2><p>${esc(r.snippet)}</p></article>`).join('');
+  document.querySelector('#web').innerHTML=['Google','Bing','DuckDuckGo'].map(e=>`<a href="${{Google:'https://www.google.com/search?q=',Bing:'https://www.bing.com/search?q=',DuckDuckGo:'https://duckduckgo.com/?q='}[e]}${encodeURIComponent(q)}">${e}</a>`).join(' · ');
+}
+draw();
+document.querySelector('#f').onsubmit=e=>{e.preventDefault();location.search='?q='+encodeURIComponent(document.querySelector('#q').value)};
+/* Junta a API aos internos: mesma lista, sem duplicados (URL igual fica
+   com a versão Pixlet e regista a outra fonte), ranking refeito no fim. */
+if(q&&window.PixletSearch){
+  PixletSearch.search(q,{limit:30,sources:['wikipedia','duckduckgo','hackernews','openlibrary']}).then(r=>{
+    const seen=new Map(merged.map(x=>[norm(x.url).replace(/\/$/,''),x]));
+    r.results.forEach(x=>{
+      const k=norm(abs(x.url)).replace(/\/$/,'');
+      if(seen.has(k)){const prev=seen.get(k);if(prev.source!==x.source)prev.alsoFrom=x.source;}
+      else{const item={...x,url:abs(x.url)};merged.push(item);seen.set(k,item);webCount++;}
+    });
+    tookMs=r.tookMs;webState='done';draw();
+  }).catch(()=>{webState='error';draw()});
+}else if(q){webState='error';draw()}
 </script></body></html>

@@ -3,7 +3,10 @@
  * Honesto: NÃO existe uma API de pesquisa web geral (tipo Google/Bing)
  * verdadeiramente grátis e ilimitada — essas pedem chave, quota ou pagamento.
  * O que esta API faz é juntar, no browser de quem pesquisa:
- *   1. o índice próprio Pixlet (ecossistema C_A, sempre primeiro);
+ *   1. o índice próprio Pixlet (ecossistema C_A);
+ * Todos os resultados são fundidos numa lista única com ranking unificado
+ * (relevância do texto primeiro, confiança da fonte como desempate — um
+ * resultado web muito relevante pode passar à frente de um interno fraco).
  *   2. APIs públicas que NÃO pedem chave: Wikipedia, DuckDuckGo Instant
  *      Answers, Hacker News (Algolia) e Open Library — todas com CORS aberto;
  *   3. opcionalmente, uma instância SearXNG TUA (self-hosted) para pesquisa
@@ -21,7 +24,7 @@
  */
 (function (global) {
   'use strict';
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var config = { searxng: null, timeoutMs: 7000, cacheTtlMs: 10 * 60 * 1000 };
 
   /* Índice próprio Pixlet — também publicado como api/index.json */
@@ -46,6 +49,31 @@
     var ws = words(q), t = norm(title), b = norm(body), s = 0;
     ws.forEach(function (w) { if (t.indexOf(w) >= 0) s += 3; else if (b.indexOf(w) >= 0) s += 1; });
     return s;
+  }
+
+  /* Ranking unificado: internos (Pixlet) + API/web na mesma lista.
+   * Relevância manda; a fonte é só um empurrão pequeno (Pixlet > DDG >
+   * Wikipedia/SearXNG > HN > Open Library), por isso os resultados
+   * misturam-se em vez de ficarem em blocos separados. */
+  var SOURCE_PRIOR = { 'Pixlet': 12, 'DuckDuckGo': 6, 'Wikipedia': 5, 'SearXNG': 5, 'Hacker News': 2, 'Open Library': 1 };
+  function rankResults(results, q) {
+    var ws = words(q), phrase = norm(q).trim();
+    return (results || []).map(function (r, i) {
+      var t = norm(r.title), b = norm(r.snippet), rel = 0, hits = 0;
+      ws.forEach(function (w) {
+        if (t.indexOf(w) >= 0) { rel += 6; hits++; }
+        else if (b.indexOf(w) >= 0) { rel += 2; hits++; }
+      });
+      if (phrase && ws.length > 1) {
+        if (t.indexOf(phrase) >= 0) rel += 8;
+        else if (b.indexOf(phrase) >= 0) rel += 4;
+      }
+      if (ws.length) rel += Math.round(8 * hits / ws.length);
+      var prior = SOURCE_PRIOR[r.source] || 0;
+      var out = Object.assign({}, r);
+      out.score = Math.round((rel + prior - i * 0.05) * 10) / 10;
+      return out;
+    }).sort(function (a, b) { return b.score - a.score; });
   }
 
   var memCache = {};
@@ -148,7 +176,7 @@
     var o = { lang: opts.lang || 'pt', limit: Math.max(1, Math.min(opts.limit || 20, 50)) };
     var names = (opts.sources || Object.keys(SOURCES)).filter(function (n) { return SOURCES[n]; });
     if (!q) return Promise.resolve({ query: q, results: [], sources: {}, tookMs: 0 });
-    var key = q + '|' + o.lang + '|' + names.join(',');
+    var key = 'v' + VERSION + '|' + q + '|' + o.lang + '|' + names.join(',');
     var hit = cacheGet(key);
     if (hit) { hit.cached = true; return Promise.resolve(hit); }
     var t0 = Date.now();
@@ -165,7 +193,7 @@
           if (seen[k]) return; seen[k] = 1; all.push(r);
         });
       });
-      all.sort(function (a, b) { return b.score - a.score; });
+      all = rankResults(all, q);
       var out = { query: q, results: all.slice(0, o.limit), sources: status, tookMs: Date.now() - t0, cached: false };
       cacheSet(key, out);
       return out;
@@ -187,7 +215,8 @@
     sources: Object.keys(SOURCES),
     configure: function (opts) { Object.assign(config, opts || {}); return api; },
     search: search,
-    suggest: suggest
+    suggest: suggest,
+    rank: rankResults
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.PixletSearch = api;

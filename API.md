@@ -1,7 +1,7 @@
 # Pixlet Search API 🔎 — grátis, sem chave
 
 API de pesquisa da Pixlet para qualquer site/app usar: **sem chave, sem conta,
-sem pagar**. Junta o índice próprio Pixlet (ecossistema C_A primeiro) com APIs
+sem pagar**. Junta o índice próprio Pixlet (ecossistema C_A) com APIs
 públicas que não pedem chave.
 
 ## A verdade sobre "free unlimited"
@@ -64,3 +64,7 @@ const r = await PixletSearch.search('C_A OS');
 ```
 
 Documentação com demo ao vivo: `api/docs.html`.
+
+## Ranking unificado (v1.1.0)
+
+Os resultados internos (índice Pixlet) e os da API/web vêm **fundidos numa lista única**, ordenados por relevância do texto (título > resumo, frase exata e cobertura das palavras contam) com um pequeno empurrão por fonte (Pixlet > DuckDuckGo > Wikipedia/SearXNG > Hacker News > Open Library). Um resultado web muito relevante pode passar à frente de um interno fraco — não há blocos separados. `PixletSearch.rank(results, query)` expõe o mesmo ranking para fundires os teus próprios resultados com os da API.
