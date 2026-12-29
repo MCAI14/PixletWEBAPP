@@ -17,10 +17,10 @@ main{max-width:920px;margin:0 auto;padding:28px 18px 60px;text-align:center}.log
 .card{background:#ffffffd9;border:1px solid #dbe6f5;border-radius:22px;padding:20px;box-shadow:0 8px 25px #0001}.card h2{margin:8px 0}.ico{font-size:36px}
 .ad{margin-top:22px;background:linear-gradient(120deg,#14213d,#0b5ed7);color:#fff;border-radius:24px;padding:24px;text-align:left;position:relative;overflow:hidden}
 .ad small{opacity:.75;text-transform:uppercase;letter-spacing:.12em}.ad h2{font-size:30px;margin:8px 0}.ad a{background:#fff;color:#14213d;padding:11px 17px;border-radius:999px;font-weight:800;display:inline-block}
-.close{position:absolute;right:12px;top:12px;background:#ffffff22;color:#fff;border:0}.recent{color:#5a6b84;font-size:14px}footer{padding:24px;text-align:center;color:#667}
+.close{position:absolute;right:12px;top:12px;background:#ffffff22;color:#fff;border:0}.recent{color:#5a6b84;font-size:14px}.perfil{display:inline-flex;align-items:center;gap:8px}.avatar{width:26px;height:26px;border-radius:50%;background:#0b5ed7;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}.pontos{background:#fff7e0!important;border-color:#f2d38a!important}footer{padding:24px;text-align:center;color:#667}
 @media(max-width:560px){.box{border-radius:24px}.logo{letter-spacing:-2px}}
 </style><script src="old-browser.js"></script></head><body>
-<header><strong>🔎 Pixlet</strong><nav><a href="loja.html">🛍️ Loja</a><a href="api/docs.html">🔌 API grátis</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">💻 C_A OS</a><a href="https://pixpixelgram.netlify.app">📸 Pixpixelgram</a><a href="login.html">Entrar</a></nav></header>
+<header><strong>🔎 Pixlet</strong><nav><a href="loja.html">🛍️ Loja</a><a href="api/docs.html">🔌 API grátis</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">💻 C_A OS</a><a href="https://pixpixelgram.netlify.app">📸 Pixpixelgram</a><a class="pontos" id="pontos" href="login.html" title="Os teus pontos Pixlet (100 pontos = 3 dias Premium)">⭐ Pontos</a><a class="perfil" id="perfil" href="login.html"><span class="avatar" id="avatar">👤</span><span id="perfilNome">Entrar</span></a></nav></header>
 <main><div class="logo">Pix<b>let</b><i>.</i></div><p class="tag">Pesquisa o ecossistema C_A e a web. Rápido, grátis, sem rastreio.</p>
 <form class="search" id="f"><div class="box"><input id="q" autocomplete="off" placeholder="Pesquisa C_A OS, Launcher, Minecraft…" aria-label="Pesquisa"><button type="button" id="voice" title="Pesquisa por voz">🎤</button><button class="primary">Pesquisar</button></div><div class="sug" id="sug" hidden></div></form>
 <div class="engines" id="engines"></div><div class="recent" id="recent"></div>
@@ -58,4 +58,54 @@ const ads=[['O teu PC velho, novo outra vez.','C_A OS: rápido, bonito, com Mine
 let ai=0;function showAd(){const a=ads[ai%ads.length];$('#adTitle').textContent=a[0];$('#adText').textContent=a[1];$('#adLink').href=a[2];$('#adLink').textContent=a[3];ai++}
 if(localStorage.pixletAdOff==new Date().toDateString())$('#ad').remove();else{showAd();setInterval(showAd,9000);
 $('#closeAd').onclick=()=>{localStorage.pixletAdOff=new Date().toDateString();$('#ad').remove()}}
-</script></body></html>
+</script>
+<script>
+// Perfil + pontos logo ao entrar: primeiro da cache (instantaneo), depois
+// confirmados na conta Pixlet (Firebase). Sem sessao, mostra Entrar/Pontos.
+(function(){
+  var nome=document.getElementById('perfilNome'),perfil=document.getElementById('perfil'),
+      pontos=document.getElementById('pontos'),avatar=document.getElementById('avatar');
+  function mostrar(n,p,premium){
+    if(n){nome.textContent=n;perfil.href='user-account.html';avatar.textContent=n.trim().charAt(0).toUpperCase()||'👤';}
+    if(p!==null&&p!==undefined){pontos.textContent=premium?'🌟 Premium':'⭐ '+p+' pontos';pontos.href=n?'user-account.html':'login.html';}
+  }
+  try{
+    var cache=JSON.parse(localStorage.pixletPerfilPontos||'null');
+    var local=localStorage.loggedInUser||'';
+    if(cache)mostrar(cache.nome||local,cache.pontos,cache.premium);
+    else if(local)mostrar(local,null,false);
+  }catch(e){}
+  window.__pixletMostrarPerfil=mostrar;
+})();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
+// Config publica da app web Pixlet (a mesma que a pagina antiga ja servia;
+// a seguranca e das regras do Firestore, nao de esconder estes IDs).
+const app=initializeApp({apiKey:"AIzaSyA-piyweqyb1H682ocISUBZFAUuFB4OA_U",authDomain:"pixlet-333b1.firebaseapp.com",projectId:"pixlet-333b1",storageBucket:"pixlet-333b1.appspot.com",messagingSenderId:"24565360033",appId:"1:24565360033:web:16911c608dd3737c33d7e0"});
+const auth=getAuth(app),db=getFirestore(app);
+onAuthStateChanged(auth,async user=>{
+  if(!user)return;
+  const nome=user.displayName||localStorage.loggedInUser||(user.email||'').split('@')[0];
+  let pontos=0,premium=false;
+  try{
+    const snap=await getDoc(doc(db,"users",user.uid));
+    if(snap.exists()){const d=snap.data();pontos=d.points||0;premium=!!(d.premiumUntil&&d.premiumUntil>Date.now());}
+  }catch(e){}
+  localStorage.pixletPerfilPontos=JSON.stringify({nome,pontos,premium});
+  window.__pixletMostrarPerfil&&window.__pixletMostrarPerfil(nome,pontos,premium);
+  // +1 ponto por pesquisa, como antes (100 pontos = 3 dias Premium).
+  document.getElementById('f').addEventListener('submit',async()=>{
+    try{
+      const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
+      let n=(snap.exists()?(snap.data().points||0):0)+1;
+      if(n>=100){await setDoc(ref,{points:0,premiumUntil:Date.now()+3*24*60*60*1000},{merge:true});n=0;premium=true;}
+      else await setDoc(ref,{points:n},{merge:true});
+      localStorage.pixletPerfilPontos=JSON.stringify({nome,pontos:n,premium});
+    }catch(e){}
+  });
+});
+</script>
+</body></html>
