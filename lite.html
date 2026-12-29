@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixlet Leve — pesquisa simples</title>
+<meta name="description" content="Pixlet em versão leve: pesquisa e ligações do ecossistema C_A, para browsers antigos. Funciona sem JavaScript moderno.">
+<style>
+body{margin:0;padding:20px;font-family:Arial,Helvetica,sans-serif;background:#f4f8ff;color:#14213d;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:44px;margin:10px 0 4px}h1 b{color:#0b5ed7}h1 i{color:#f59e0b;font-style:normal}
+.note{background:#fff3cd;border:1px solid #e6c65c;border-radius:10px;padding:12px 16px}
+.box{background:#fff;border:1px solid #c9d8ee;border-radius:12px;padding:18px;margin:16px 0}
+input[type=text]{width:72%;font-size:18px;padding:12px;border:2px solid #c9d8ee;border-radius:8px}
+button{font-size:18px;padding:12px 20px;background:#0b5ed7;color:#fff;border:0;border-radius:8px;cursor:pointer}
+a{color:#0b5ed7}li{margin:8px 0;font-size:18px}
+.small{color:#4b5b74;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Pix<b>let</b><i>.</i> Leve</h1>
+<p class="note"><strong>Versão leve ativada.</strong> O teu browser parece antigo (ou escolheste esta versão), por isso mostramos uma página simples que funciona sem problemas: sem animações, sem JavaScript moderno, rápida em qualquer PC.</p>
+
+<div class="box">
+<h2>Pesquisar na web</h2>
+<form action="https://html.duckduckgo.com/html/" method="get">
+<label for="q">O que queres procurar?</label><br><br>
+<input type="text" id="q" name="q" placeholder="Ex.: C_A OS, Minecraft, receitas...">
+<button type="submit">Pesquisar</button>
+</form>
+<p class="small">Pesquisa via DuckDuckGo (versão HTML simples, sem rastreio). Também podes usar
+<a href="https://www.google.com/search?q=C_A+OS">Google</a> ou
+<a href="https://www.bing.com/search?q=C_A+OS">Bing</a>.</p>
+</div>
+
+<div class="box">
+<h2>Ecossistema C_A</h2>
+<ul>
+<li><a href="https://jeronymusanonymus.github.io/caoatrevido_os/lite.html">C_A OS — versão leve</a> (descarregar e instalar)</li>
+<li><a href="https://jeronymusanonymus.github.io/caoatrevido_os/descarregar.html">Descarregar o C_A OS</a></li>
+<li><a href="https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html">Wiki do C_A OS</a> (guias e ajuda)</li>
+<li><a href="https://github.com/JeronymusAnonymus/C_A-Launcher/releases">C_A Launcher para Minecraft</a></li>
+<li><a href="loja.html">Loja Pixlet</a> (apps grátis; página moderna)</li>
+<li><a href="api/docs.html">API de pesquisa Pixlet</a> (grátis, sem chave)</li>
+</ul>
+</div>
+
+<p class="small">O teu browser afinal aguenta o site normal?
+<a href="index.html?modern=1">Abrir o Pixlet normal</a> (fica guardado neste aparelho).
+Para voltar aqui: <a href="lite.html">Pixlet Leve</a>.</p>
+<p class="small">Pixlet · C_A Studios · Pesquisa sem rastreio.</p>
+</div>
+</body>
+</html>

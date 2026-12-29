@@ -8,4 +8,6 @@ Motor de pesquisa e loja do ecossistema **C_A Studios**.
 
 - **API de pesquisa grátis** (`api/pixlet-search.js` + `api/docs.html` + `API.md`): sem chave e sem conta — índice Pixlet (`api/index.json`) + Wikipedia, DuckDuckGo Instant Answers, Hacker News e Open Library, com cache local. Honesto: não existe API web geral verdadeiramente grátis e ilimitada; para web geral liga uma instância SearXNG tua.
 
+- **Modo browser antigo** (`old-browser.js` + `lite.html`): se o browser for muito antigo (IE, Chrome <80, Firefox <75, Safari <13 ou sem fetch/CSS moderno), o Pixlet abre a **versão leve**, que funciona sem JavaScript moderno. `?modern=1` volta ao site normal, `?lite=1` força a leve.
+
 Parte do ecossistema: [C_A OS](https://jeronymusanonymus.github.io/caoatrevido_os/) · [C_A Launcher](https://github.com/JeronymusAnonymus/C_A-Launcher) · Pixpixelgram.
