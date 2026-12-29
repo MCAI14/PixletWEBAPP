@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Corporation — dona da C_A Studios</title>
+<meta name="description" content="Pixel Corporation é a empresa-mãe da C_A Studios: C_A OS, C_A Launcher, Pixlet, Pixlet-Go, Pixpixelgram, Pode e jogos.">
+<style>
+:root{--bg:#070812;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--txt:#f4f5ff;--mut:#a8abc4;--a:#7c5cff;--b:#00d4ff;--c:#ff9f2e;--r:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 420px at 15% -5%,rgba(124,92,255,.35),transparent 60%),radial-gradient(700px 420px at 90% 0,rgba(0,212,255,.22),transparent 60%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,auto,34px 34px,34px 34px}
+a{color:var(--b)}header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,8,18,.78);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 18px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:1.15rem;color:var(--txt);text-decoration:none}
+.pix{display:grid;grid-template-columns:repeat(3,9px);gap:2px}.pix i{width:9px;height:9px;border-radius:2px;background:var(--a)}.pix i:nth-child(2){background:var(--b)}.pix i:nth-child(4){background:var(--c)}.pix i:nth-child(6){background:#2ee6a8}.pix i:nth-child(8){background:#ff5c8a}
+.nav nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap}.nav nav a{color:var(--mut);text-decoration:none;font-weight:650}.nav nav a:hover{color:#fff}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 14px;font-weight:750}
+main{max-width:1120px;margin:auto;padding:0 18px 70px}.hero{padding:74px 0 44px;text-align:center}
+.eyebrow{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--mut);font-weight:700}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;margin:22px 0 14px;letter-spacing:-.03em}
+.grad{background:linear-gradient(92deg,var(--a),var(--b),#2ee6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;margin:auto;color:var(--mut);font-size:1.18rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;text-decoration:none;font-weight:850;border-radius:999px;padding:13px 24px;border:1px solid var(--line);color:var(--txt);background:var(--card)}
+.btn.primary{background:linear-gradient(92deg,var(--a),#4f8cff);border:0;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:44px 0 8px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.stat b{font-size:1.9rem;display:block}.stat span{color:var(--mut)}
+h2{font-size:2rem;margin:56px 0 8px;letter-spacing:-.02em}.sub{color:var(--mut);margin-top:0;max-width:760px}
+.org{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:22px}
+.arrow{align-self:center;font-size:2rem;color:var(--mut)}
+.org .card h3{margin:6px 0}.tag{font-size:.78rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+input[type=search]{flex:1;min-width:220px;font:inherit;color:var(--txt);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:11px 18px}
+.chip[aria-pressed=true]{background:linear-gradient(92deg,var(--a),#4f8cff);border-color:transparent;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.32)}
+.ico{font-size:2.1rem}.card h3{margin:0}.card p{color:var(--mut);margin:0;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap}.pill{font-size:.76rem;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+.card a.go{font-weight:850;text-decoration:none}
+.timeline{border-left:2px solid var(--line);margin:24px 0 0 8px;padding-left:24px;display:grid;gap:20px}
+.timeline div{position:relative}.timeline div::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,var(--a),var(--b))}
+.timeline b{color:#fff}.timeline p{color:var(--mut);margin:2px 0}
+footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;padding:34px 18px}
+.hidden{display:none!important}
+@media(max-width:700px){.org{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="#"><span class="pix" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>Pixel Corporation</a>
+<nav>
+<a href="#empresa" data-pt="Empresa" data-en="Company">Empresa</a>
+<a href="#produtos" data-pt="Produtos" data-en="Products">Produtos</a>
+<a href="#historia" data-pt="História" data-en="History">História</a>
+<a href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a>
+</nav>
+<button id="lang" type="button">EN</button>
+</div></header>
+
+<main>
+<section class="hero">
+<span class="eyebrow" data-pt="🏢 Empresa-mãe da C_A Studios" data-en="🏢 Parent company of C_A Studios">🏢 Empresa-mãe da C_A Studios</span>
+<h1>Pixel <span class="grad">Corporation</span></h1>
+<p class="lead" data-pt="Construímos sistemas operativos, navegadores, redes sociais e jogos — feitos em Portugal, grátis e abertos a toda a gente. A Pixel Corporation é a dona da C_A Studios e de todos os projetos Pixel." data-en="We build operating systems, browsers, social networks and games — made in Portugal, free and open to everyone. Pixel Corporation owns C_A Studios and every Pixel project.">Construímos sistemas operativos, navegadores, redes sociais e jogos — feitos em Portugal, grátis e abertos a toda a gente. A Pixel Corporation é a dona da C_A Studios e de todos os projetos Pixel.</p>
+<div class="cta">
+<a class="btn primary" href="#produtos" data-pt="Ver os produtos" data-en="See the products">Ver os produtos</a>
+<a class="btn" href="https://jeronymusanonymus.github.io/caoatrevido_os/" data-pt="Descarregar o C_A OS" data-en="Download C_A OS">Descarregar o C_A OS</a>
+</div>
+<div class="stats">
+<div class="stat"><b>2</b><span data-pt="marcas: Pixel Corporation + C_A Studios" data-en="brands: Pixel Corporation + C_A Studios">marcas: Pixel Corporation + C_A Studios</span></div>
+<div class="stat"><b>10+</b><span data-pt="produtos e projetos ativos" data-en="active products and projects">produtos e projetos ativos</span></div>
+<div class="stat"><b>2023</b><span data-pt="ano em que tudo começou" data-en="the year it all began">ano em que tudo começou</span></div>
+<div class="stat"><b>0 €</b><span data-pt="preço dos produtos principais" data-en="price of the main products">preço dos produtos principais</span></div>
+</div>
+</section>
+
+<section id="empresa">
+<h2 data-pt="A empresa" data-en="The company">A empresa</h2>
+<p class="sub" data-pt="Uma estrutura simples: a Pixel Corporation é a empresa-mãe; a C_A Studios é o estúdio que cria o C_A OS, o C_A Launcher e os jogos Minecraft. Os produtos Pixel (Pixlet, Pixlet-Go, Pixpixelgram) vivem diretamente na Pixel Corporation." data-en="A simple structure: Pixel Corporation is the parent company; C_A Studios is the studio behind C_A OS, C_A Launcher and the Minecraft games. The Pixel products (Pixlet, Pixlet-Go, Pixpixelgram) live directly under Pixel Corporation.">Uma estrutura simples: a Pixel Corporation é a empresa-mãe; a C_A Studios é o estúdio que cria o C_A OS, o C_A Launcher e os jogos Minecraft. Os produtos Pixel (Pixlet, Pixlet-Go, Pixpixelgram) vivem diretamente na Pixel Corporation.</p>
+<div class="org">
+<div class="card"><span class="tag">Pixel Corporation</span><h3>🏢 <span data-pt="Empresa-mãe" data-en="Parent company">Empresa-mãe</span></h3><p data-pt="Dona da C_A Studios. Casa dos produtos Pixel: Pixlet (pesquisa e loja), Pixlet-Go (navegador), Pixpixelgram (rede social) e da linguagem Pode." data-en="Owns C_A Studios. Home of the Pixel products: Pixlet (search and store), Pixlet-Go (browser), Pixpixelgram (social network) and the Pode language.">Dona da C_A Studios. Casa dos produtos Pixel: Pixlet (pesquisa e loja), Pixlet-Go (navegador), Pixpixelgram (rede social) e da linguagem Pode.</p></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="card"><span class="tag">C_A Studios</span><h3>🐶 <span data-pt="Estúdio" data-en="Studio">Estúdio</span></h3><p data-pt="Cria o C_A OS (sistema operativo Linux), o C_A Launcher e o HUD para Minecraft, datapacks e vídeos. O Cao_Atrevido é a cara do estúdio." data-en="Creates C_A OS (Linux operating system), C_A Launcher and the Minecraft HUD, datapacks and videos. Cao_Atrevido is the face of the studio.">Cria o C_A OS (sistema operativo Linux), o C_A Launcher e o HUD para Minecraft, datapacks e vídeos. O Cao_Atrevido é a cara do estúdio.</p></div>
+</div>
+</section>
+
+<section id="produtos">
+<h2 data-pt="Produtos" data-en="Products">Produtos</h2>
+<p class="sub" data-pt="Tudo grátis. Procura ou filtra por marca." data-en="Everything is free. Search or filter by brand.">Tudo grátis. Procura ou filtra por marca.</p>
+<div class="tools">
+<input type="search" id="q" placeholder="🔎 Procurar produto…" aria-label="Procurar produto">
+<button class="chip" data-f="all" aria-pressed="true" data-pt="Todos" data-en="All">Todos</button>
+<button class="chip" data-f="ca" aria-pressed="false">C_A Studios</button>
+<button class="chip" data-f="pixel" aria-pressed="false">Pixel</button>
+<button class="chip" data-f="jogos" aria-pressed="false" data-pt="Jogos" data-en="Games">Jogos</button>
+</div>
+<div class="grid" id="grid"></div>
+<p id="none" class="sub hidden" data-pt="Nenhum produto encontrado. Tenta outra palavra." data-en="No product found. Try another word.">Nenhum produto encontrado. Tenta outra palavra.</p>
+</section>
+
+<section id="historia">
+<h2 data-pt="História" data-en="History">História</h2>
+<div class="timeline">
+<div><b>2023</b><p data-pt="Nasce a conta MCAI14 no GitHub e os primeiros projetos Pixel." data-en="The MCAI14 GitHub account is born, with the first Pixel projects.">Nasce a conta MCAI14 no GitHub e os primeiros projetos Pixel.</p></div>
+<div><b>2025</b><p data-pt="Pixlet, Pixlet-Go, Pixpixelgram, a linguagem Pode e os primeiros jogos Cao_Atrevido." data-en="Pixlet, Pixlet-Go, Pixpixelgram, the Pode language and the first Cao_Atrevido games.">Pixlet, Pixlet-Go, Pixpixelgram, a linguagem Pode e os primeiros jogos Cao_Atrevido.</p></div>
+<div><b>2026</b><p data-pt="A C_A Studios lança o C_A OS como sistema operativo Linux a sério e o C_A Launcher para Minecraft." data-en="C_A Studios ships C_A OS as a real Linux operating system and C_A Launcher for Minecraft.">A C_A Studios lança o C_A OS como sistema operativo Linux a sério e o C_A Launcher para Minecraft.</p></div>
+<div><b data-pt="Hoje" data-en="Today">Hoje</b><p data-pt="A Pixel Corporation junta tudo num só sítio: este site." data-en="Pixel Corporation brings it all together in one place: this site.">A Pixel Corporation junta tudo num só sítio: este site.</p></div>
+</div>
+</section>
+
+<section id="contacto">
+<h2 data-pt="Contacto e suporte" data-en="Contact and support">Contacto e suporte</h2>
+<p class="sub"><span data-pt="Suporte por email:" data-en="Support by email:">Suporte por email:</span> <a href="mailto:pixelcorporation24@outlook.com">pixelcorporation24@outlook.com</a><br>
+GitHub: <a href="https://github.com/MCAI14">github.com/MCAI14</a> · <a href="https://github.com/JeronymusAnonymus">github.com/JeronymusAnonymus</a></p>
+</section>
+</main>
+
+<footer>
+<p><strong>Pixel Corporation</strong> · <span data-pt="dona da C_A Studios" data-en="owner of C_A Studios">dona da C_A Studios</span> · <span data-pt="Feito em Portugal 🇵🇹" data-en="Made in Portugal 🇵🇹">Feito em Portugal 🇵🇹</span></p>
+<p data-pt="Minecraft é uma marca da Mojang/Microsoft; a Pixel Corporation e a C_A Studios não são afiliadas à Mojang nem à Microsoft." data-en="Minecraft is a trademark of Mojang/Microsoft; Pixel Corporation and C_A Studios are not affiliated with Mojang or Microsoft.">Minecraft é uma marca da Mojang/Microsoft; a Pixel Corporation e a C_A Studios não são afiliadas à Mojang nem à Microsoft.</p>
+</footer>
+
+<script>
+var PRODUCTS=[
+{ico:"🖥️",cat:"ca",name:"C_A OS",pt:"Sistema operativo Linux (base Debian) com ambiente Liquid Glass, Modo Como o Windows, Office e Solitaire da Microsoft, e instalação fácil.",en:"Linux operating system (Debian-based) with a Liquid Glass desktop, Like-Windows mode, Microsoft Office and Solitaire, and easy install.",url:"https://jeronymusanonymus.github.io/caoatrevido_os/",brand:"C_A Studios"},
+{ico:"🎮",cat:"ca",name:"C_A Launcher",pt:"Launcher de Minecraft nativo: Turbo FPS, Hub C_A com portais, mods que se corrigem sozinhos, datapacks e Pontos C_A.",en:"Native Minecraft launcher: Turbo FPS, Hub C_A portals, self-fixing mods, datapacks and C_A Points.",url:"https://github.com/JeronymusAnonymus/C_A-Launcher",brand:"C_A Studios"},
+{ico:"🔎",cat:"pixel",name:"Pixlet",pt:"Motor de pesquisa com API grátis sem chave, loja de apps e contas com pontos e Premium.",en:"Search engine with a free no-key API, app store and accounts with points and Premium.",url:"https://mcai14.github.io/PixletWEBAPP/",brand:"Pixel"},
+{ico:"🌐",cat:"pixel",name:"Pixlet-Go",pt:"O navegador da Pixel Corporation: separadores, favoritos, histórico e janela privada, sem Python.",en:"The Pixel Corporation browser: tabs, favourites, history and private window, no Python.",url:"https://github.com/MCAI14/Pixlet-Go",brand:"Pixel"},
+{ico:"📸",cat:"pixel",name:"Pixpixelgram",pt:"A rede social Pixel: feed, stories, perfis com link próprio, mensagens e notificações.",en:"The Pixel social network: feed, stories, profiles with their own link, messages and notifications.",url:"https://pixpixelgram.netlify.app/",brand:"Pixel"},
+{ico:"💻",cat:"pixel",name:"Pode",pt:"“O Pode[r] da criação, na tua mão!” — a linguagem de programação da Pixel Corporation.",en:"“The power of creation, in your hand!” — Pixel Corporation's programming language.",url:"https://github.com/MCAI14/Pode",brand:"Pixel"},
+{ico:"🤖",cat:"pixel",name:"MIROBOTS",pt:"O sistema operativo original da Pixel Corporation, antecessor do C_A OS.",en:"Pixel Corporation's original operating system, predecessor of C_A OS.",url:"https://github.com/MCAI14/MIROBOTS",brand:"Pixel"},
+{ico:"🐶",cat:"jogos",name:"Jogos Cao_Atrevido",pt:"Aventuras, zombies e tacos: os jogos do Cao_Atrevido feitos em MakeCode e na web.",en:"Adventures, zombies and tacos: Cao_Atrevido games made in MakeCode and on the web.",url:"https://github.com/MCAI14?tab=repositories",brand:"C_A Studios"},
+{ico:"🗿",cat:"ca",name:"C_A Totem",pt:"Datapack de Minecraft: um totem dourado que te salva da morte com poderes extra.",en:"Minecraft datapack: a golden totem that saves you from death with extra powers.",url:"https://github.com/JeronymusAnonymus/C_A-Launcher",brand:"C_A Studios"},
+{ico:"📺",cat:"ca",name:"Wiki C_A OS",pt:"Vídeos, guias e artigos por PC específico para instalar e usar o C_A OS.",en:"Videos, guides and per-PC articles to install and use C_A OS.",url:"https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html",brand:"C_A Studios"}
+];
+var lang="pt",filter="all";
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+  var q=document.getElementById("q").value.toLowerCase(),html="",n=0;
+  PRODUCTS.forEach(function(p){
+    if(filter!=="all"&&p.cat!==filter)return;
+    var text=(p.name+" "+p.pt+" "+p.en+" "+p.brand).toLowerCase();
+    if(q&&text.indexOf(q)<0)return;
+    n++;
+    html+='<article class="card"><div class="ico">'+p.ico+'</div><h3>'+esc(p.name)+'</h3><p>'+esc(lang==="pt"?p.pt:p.en)+'</p><div class="meta"><span class="pill">'+esc(p.brand)+'</span><span class="pill">'+(lang==="pt"?"Grátis":"Free")+'</span></div><a class="go" href="'+p.url+'">'+(lang==="pt"?"Abrir →":"Open →")+'</a></article>';
+  });
+  document.getElementById("grid").innerHTML=html;
+  document.getElementById("none").classList.toggle("hidden",n>0);
+}
+document.getElementById("q").addEventListener("input",render);
+Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){
+  b.addEventListener("click",function(){
+    filter=b.getAttribute("data-f");
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    render();
+  });
+});
+document.getElementById("lang").addEventListener("click",function(){
+  lang=lang==="pt"?"en":"pt";
+  document.documentElement.lang=lang;
+  this.textContent=lang==="pt"?"EN":"PT";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pt]"),function(el){el.textContent=el.getAttribute("data-"+lang)});
+  document.getElementById("q").placeholder=lang==="pt"?"🔎 Procurar produto…":"🔎 Search products…";
+  render();
+});
+render();
+</script>
+</body>
+</html>
