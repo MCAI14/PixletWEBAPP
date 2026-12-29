@@ -1,0 +1,34 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pesquisa Pixlet</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#14213d;background:#f7faff}header{position:sticky;top:0;background:#fffffff0;backdrop-filter:blur(10px);padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #dbe6f5}
+.logo{font-size:30px;font-weight:900}.logo b{color:#0b5ed7}form{flex:1;display:flex;max-width:680px;background:#fff;border:2px solid #c9d8ee;border-radius:999px;padding:4px}input{flex:1;border:0;outline:0;padding:10px 14px;font-size:17px;min-width:0}button{border:0;background:#0b5ed7;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+main{max-width:820px;margin:auto;padding:22px 18px 60px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{background:#fff;color:#14213d;border:1px solid #c9d8ee}.tabs button[aria-pressed=true]{background:#14213d;color:#fff}
+.r{background:#fff;border:1px solid #e0eaf6;border-radius:18px;padding:18px;margin:12px 0}.r small{color:#0a7a42}.r h2{margin:5px 0;font-size:21px}.r p{color:#4b5b74;margin:5px 0}.tag{background:#eef5ff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
+.ad{background:linear-gradient(120deg,#14213d,#0b5ed7);color:#fff;border-radius:18px;padding:20px;margin:12px 0}.ad a{color:#fff;font-weight:800}.muted{color:#667}</style></head><body>
+<header><a class="logo" href="index.html" style="color:#14213d;text-decoration:none">Pix<b>let</b>.</a><form id="f"><input id="q" aria-label="Pesquisa"><button>Pesquisar</button></form><a href="loja.html">🛍️ Loja</a></header>
+<main><div class="tabs" id="tabs"></div><p class="muted" id="meta"></p><div id="out"></div>
+<p class="muted">Não encontraste? <span id="web"></span></p></main>
+<script>
+const DATA=[
+['C_A OS — o sistema operativo','https://jeronymusanonymus.github.io/caoatrevido_os/','Rápido e bonito, baseado em Debian, com Minecraft integrado, modo Como o Windows e atualizações gráficas.','OS'],
+['Descarregar o C_A OS (ISO Secure Boot)','https://github.com/JeronymusAnonymus/caoatrevido_os/releases/download/iso-latest/cao-os-0.1-amd64.iso','ISO oficial assinada para Secure Boot. Grava numa pen ou experimenta em máquina virtual.','OS'],
+['Wiki do C_A OS — vídeos e guias','https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html','Tutoriais em vídeo, 200 guias e artigos por modelo de PC, com pesquisa e histórico.','Ajuda'],
+['C_A Launcher — Minecraft','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','Turbo FPS, Hub de portais, HUD, datapacks, Pontos C_A e mods que se arranjam sozinhos. Windows, Linux e Mac.','Minecraft'],
+['Loja Pixlet','loja.html','Apps e jogos do ecossistema C_A, grátis: C_A OS, Launcher, Pixpixelgram e mais.','Loja'],
+['Pixpixelgram','https://pixpixelgram.netlify.app','A rede social de fotos da C_A Studios: feed, stories, reels e mensagens.','Social'],
+['Instalar o C_A OS sem pen','https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html','Protótipo de instalação a partir do Windows, sem Rufus e sem pen, com avisos de segurança.','Ajuda'],
+['C_A OS no GitHub','https://github.com/JeronymusAnonymus/caoatrevido_os','Código, versões, ISO e registo de todas as atualizações do C_A OS.','OS'],
+['Pixlet-Go — o browser','https://github.com/MCAI14/Pixlet-Go','O navegador criado pelo Miguel, integrado no C_A OS.','Apps'],
+['Minecraft','https://www.minecraft.net','O jogo oficial. Joga melhor com o C_A Launcher e o HUD C_A.','Minecraft']];
+const q=new URLSearchParams(location.search).get('q')||'';document.querySelector('#q').value=q;document.title=q+' — Pixlet';
+let tab='Tudo';const tabs=['Tudo','OS','Minecraft','Loja','Social','Ajuda','Apps'];
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function score(d){const words=norm(q).split(/\s+/).filter(Boolean);const hay=norm(d.join(' '));return words.reduce((a,w)=>a+(hay.includes(w)?(norm(d[0]).includes(w)?3:1):0),0)}
+function draw(){document.querySelector('#tabs').innerHTML=tabs.map(t=>`<button aria-pressed="${t===tab}">${t}</button>`).join('');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.textContent;draw()});
+let res=DATA.map(d=>[score(d),d]).filter(([s,d])=>(!q||s>0)&&(tab==='Tudo'||d[3]===tab)).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+document.querySelector('#meta').textContent=res.length?res.length+' resultado(s) Pixlet para “'+q+'”':'Sem resultados Pixlet para “'+q+'” — tenta a web abaixo.';
+document.querySelector('#out').innerHTML=(res.length?`<div class="ad"><small>PUBLICIDADE · C_A STUDIOS</small><h2>💻 C_A OS — grátis</h2><p>O sistema rápido com Minecraft integrado.</p><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">Descobrir →</a></div>`:'')+
+res.map(d=>`<article class="r"><small>${new URL(d[1],location.href).hostname}</small> <span class="tag">${d[3]}</span><h2><a href="${d[1]}">${d[0]}</a></h2><p>${d[2]}</p></article>`).join('');
+document.querySelector('#web').innerHTML=['Google','Bing','DuckDuckGo'].map(e=>`<a href="${{Google:'https://www.google.com/search?q=',Bing:'https://www.bing.com/search?q=',DuckDuckGo:'https://duckduckgo.com/?q='}[e]}${encodeURIComponent(q)}">${e}</a>`).join(' · ')}
+draw();document.querySelector('#f').onsubmit=e=>{e.preventDefault();location.search='?q='+encodeURIComponent(document.querySelector('#q').value)};
+</script></body></html>

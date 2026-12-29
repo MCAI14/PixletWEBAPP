@@ -1,356 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixlet</title>
-    <style>
-        body {
-            background-color: lightblue;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            flex-direction: column;
-        }
-        h1 {
-            margin-top: 20px;
-        }
-        .search-container {
-            margin-top: 20px;
-        }
-        .search-bar {
-            padding: 10px;
-            font-size: 16px;
-            width: 300px;
-        }
-        .store-icon-container {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            text-align: center;
-        }
-        .store-icon {
-            width: 50px;
-            height: 50px;
-            z-index: 1000; /* Ensure the icon is on top */
-        }
-        .store-text {
-            font-size: 12px;
-            color: black;
-        }
-        .login-button-container {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            display: flex;
-            gap: 10px;
-        }
-        .login-button, .logout-button {
-            padding: 10px 20px;
-            background-color: #007BFF;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .login-button:hover, .logout-button:hover {
-            background-color: #0056b3;
-        }
-        .apps-btn {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            z-index: 30;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px #0002;
-            padding: 4px;
-            transition: box-shadow 0.2s;
-        }
-        .apps-btn:hover {
-            box-shadow: 0 4px 16px #0004;
-        }
-        .apps-menu {
-            position: fixed;
-            top: 80px;
-            left: 20px;
-            background: #fff;
-            border-radius: 12px;
-            box-shadow: 0 4px 24px #0003;
-            padding: 20px;
-            z-index: 100;
-            min-width: 260px;
-            animation: fadeIn 0.2s;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95);}
-            to { opacity: 1; transform: scale(1);}
-        }
-        .apps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 70px);
-            gap: 18px;
-            justify-content: center;
-        }
-        .apps-grid a {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-decoration: none;
-            color: #222;
-            font-size: 14px;
-            transition: background 0.15s;
-            border-radius: 8px;
-            padding: 6px 0;
-        }
-        .apps-grid a:hover {
-            background: #f0f4fa;
-        }
-        .apps-grid img {
-            width: 40px;
-            height: 40px;
-            margin-bottom: 5px;
-        }
-        .developer-site {
-            position: fixed;
-            bottom: 10px;
-            left: 10px;
-            background-color: #007BFF;
-            color: white;
-            padding: 10px 15px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-size: 14px;
-            transition: background-color 0.3s;
-            z-index: 100;
-        }
-        .developer-site:hover {
-            background-color: #0056b3;
-        }
-    </style>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const username = localStorage.getItem('loggedInUser');
-            const loginButton = document.querySelector('.login-button');
-            const logoutButton = document.querySelector('.logout-button');
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixlet — Pesquisa, Loja e C_A OS</title><meta name="description" content="Pixlet: motor de pesquisa do ecossistema C_A, loja de apps e o C_A OS. Rápido, grátis e sem rastreio.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#eaf4ff,#fff 55%,#eef7ee);color:#14213d;min-height:100vh}
+a{color:#0b5ed7;text-decoration:none}header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:12px;flex-wrap:wrap}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a,button{border:1px solid #c9d8ee;background:#fff;border-radius:999px;padding:9px 15px;font-weight:650;cursor:pointer;color:#14213d}
+nav a:hover,button:hover{box-shadow:0 4px 16px #0002}.primary{background:#0b5ed7;color:#fff;border-color:#0b5ed7}
+main{max-width:920px;margin:0 auto;padding:28px 18px 60px;text-align:center}.logo{font-size:clamp(54px,10vw,96px);font-weight:900;letter-spacing:-3px;margin:18px 0 0}
+.logo b{color:#0b5ed7}.logo i{color:#f59e0b;font-style:normal}.tag{font-size:19px;color:#4b5b74;margin:6px 0 26px}
+.search{position:relative;max-width:720px;margin:auto}.box{display:flex;background:#fff;border:2px solid #c9d8ee;border-radius:999px;padding:6px;box-shadow:0 12px 35px #0b5ed722}
+.box:focus-within{border-color:#0b5ed7}input{flex:1;border:0;outline:0;font-size:18px;padding:12px 16px;border-radius:999px;min-width:0}
+.sug{position:absolute;left:8px;right:8px;top:calc(100% + 8px);background:#fff;border-radius:18px;box-shadow:0 18px 45px #0003;text-align:left;overflow:hidden;z-index:5}
+.sug button{display:block;width:100%;border:0;border-radius:0;text-align:left;padding:13px 18px;font-weight:550}.sug button:hover{background:#eef5ff}
+.engines,.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px}.engines button[aria-pressed=true]{background:#14213d;color:#fff}
+.chips a{background:#fff;border:1px solid #dbe6f5;padding:8px 13px;border-radius:999px;color:#334}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px;text-align:left}
+.card{background:#ffffffd9;border:1px solid #dbe6f5;border-radius:22px;padding:20px;box-shadow:0 8px 25px #0001}.card h2{margin:8px 0}.ico{font-size:36px}
+.ad{margin-top:22px;background:linear-gradient(120deg,#14213d,#0b5ed7);color:#fff;border-radius:24px;padding:24px;text-align:left;position:relative;overflow:hidden}
+.ad small{opacity:.75;text-transform:uppercase;letter-spacing:.12em}.ad h2{font-size:30px;margin:8px 0}.ad a{background:#fff;color:#14213d;padding:11px 17px;border-radius:999px;font-weight:800;display:inline-block}
+.close{position:absolute;right:12px;top:12px;background:#ffffff22;color:#fff;border:0}.recent{color:#5a6b84;font-size:14px}footer{padding:24px;text-align:center;color:#667}
+@media(max-width:560px){.box{border-radius:24px}.logo{letter-spacing:-2px}}
+</style></head><body>
+<header><strong>🔎 Pixlet</strong><nav><a href="loja.html">🛍️ Loja</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">💻 C_A OS</a><a href="https://pixpixelgram.netlify.app">📸 Pixpixelgram</a><a href="login.html">Entrar</a></nav></header>
+<main><div class="logo">Pix<b>let</b><i>.</i></div><p class="tag">Pesquisa o ecossistema C_A e a web. Rápido, grátis, sem rastreio.</p>
+<form class="search" id="f"><div class="box"><input id="q" autocomplete="off" placeholder="Pesquisa C_A OS, Launcher, Minecraft…" aria-label="Pesquisa"><button type="button" id="voice" title="Pesquisa por voz">🎤</button><button class="primary">Pesquisar</button></div><div class="sug" id="sug" hidden></div></form>
+<div class="engines" id="engines"></div><div class="recent" id="recent"></div>
+<div class="chips"><a href="search-results.html?q=C_A+OS">C_A OS</a><a href="search-results.html?q=C_A+Launcher">C_A Launcher</a><a href="search-results.html?q=instalar+sem+pen">Instalar sem pen</a><a href="search-results.html?q=wiki">Wiki</a><a href="loja.html">Apps grátis</a></div>
 
-            if (username) {
-                loginButton.textContent = username;
-                loginButton.disabled = false;
-                loginButton.addEventListener('click', function() {
-                    window.location.href = 'user-account.html';
-                });
-                logoutButton.style.display = 'block';
-            } else {
-                loginButton.addEventListener('click', function() {
-                    window.location.href = 'login.html';
-                });
-                logoutButton.style.display = 'none';
-            }
+<section class="ad" id="ad"><button class="close" id="closeAd" aria-label="Fechar publicidade">✕</button><small>Publicidade · C_A Studios</small><h2 id="adTitle">O teu PC velho, novo outra vez.</h2><p id="adText">C_A OS: rápido, bonito, com Minecraft integrado e modo Como o Windows.</p><a id="adLink" href="https://jeronymusanonymus.github.io/caoatrevido_os/">Descobrir o C_A OS →</a></section>
 
-            const searchForm = document.querySelector('.search-container form');
-            searchForm.addEventListener('submit', function(event) {
-                event.preventDefault();
-                const query = document.querySelector('.search-bar').value;
-                const searchPreference = localStorage.getItem('searchPreference') || 'google';
-                let searchUrl;
-
-                switch (searchPreference) {
-                    case 'bing':
-                        searchUrl = `https://www.bing.com/search?q=${query}`;
-                        break;
-                    case 'duckduckgo':
-                        searchUrl = `https://duckduckgo.com/?q=${query}`;
-                        break;
-                    case 'pixlet':
-                        searchUrl = `Web Searcher/search-results.html?q=${encodeURIComponent(query)}`;
-                        break;
-                    case 'google':
-                    default:
-                        searchUrl = `https://www.google.com/search?q=${query}`;
-                        break;
-                }
-
-                window.location.href = searchUrl;
-            });
-        });
-
-        function handleLogout() {
-            localStorage.removeItem('loggedInUser');
-            location.reload(); // Reload the page to update the UI
-        }
-
-        window.addEventListener('DOMContentLoaded', function() {
-            const btn = document.getElementById('open-apps');
-            const menu = document.getElementById('apps-menu');
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
-            });
-            document.addEventListener('click', function(e) {
-                if (menu.style.display === 'block' && !menu.contains(e.target) && !btn.contains(e.target)) {
-                    menu.style.display = 'none';
-                }
-            });
-        });
-    </script>
-    <!-- Firebase SDKs -->
-    <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
-
-const firebaseConfig = {
-    apiKey: "AIzaSyA-piyweqyb1H682ocISUBZFAUuFB4OA_U",
-    authDomain: "pixlet-333b1.firebaseapp.com",
-    projectId: "pixlet-333b1",
-    storageBucket: "pixlet-333b1.appspot.com",
-    messagingSenderId: "24565360033",
-    appId: "1:24565360033:web:16911c608dd3737c33d7e0",
-    measurementId: "G-MPSCZV5FBE"
-};
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-// Mostra pontos e premium no topo
-function showPoints(points, isPremium) {
-    let el = document.getElementById('points-premium');
-    if (!el) {
-        el = document.createElement('div');
-        el.id = 'points-premium';
-        el.style.position = 'fixed';
-        el.style.top = '10px';
-        el.style.left = '50%';
-        el.style.transform = 'translateX(-50%)';
-        el.style.background = isPremium ? '#ffd700' : '#fff';
-        el.style.color = isPremium ? '#222' : '#007BFF';
-        el.style.padding = '8px 22px';
-        el.style.borderRadius = '20px';
-        el.style.boxShadow = '0 2px 8px #0002';
-        el.style.fontWeight = 'bold';
-        el.style.zIndex = 9999;
-        document.body.appendChild(el);
-    }
-    el.innerHTML = isPremium
-        ? `🌟 Premium ativo!`
-        : `Pontos: <b>${points}</b> &nbsp; <span style="color:#888">(100 pontos = 3 dias premium)</span>`;
-}
-
-// Função para dar pontos ao utilizador
-async function addPoints(uid, amount = 1) {
-    const ref = doc(db, "users", uid);
-    const snap = await getDoc(ref);
-    let newPoints = amount;
-    if (snap.exists()) {
-        const data = snap.data();
-        newPoints = (data.points || 0) + amount;
-        await updateDoc(ref, { points: newPoints });
-        checkPremium(uid, newPoints);
-    } else {
-        await setDoc(ref, { points: amount });
-    }
-}
-
-// Função para verificar e ativar premium
-async function checkPremium(uid, points) {
-    const ref = doc(db, "users", uid);
-    const snap = await getDoc(ref);
-    let isPremium = false;
-    let expires = 0;
-    if (snap.exists()) {
-        const data = snap.data();
-        if (data.premiumUntil && data.premiumUntil > Date.now()) {
-            isPremium = true;
-            expires = data.premiumUntil;
-        }
-    }
-    if (points >= 100) { // 100 pontos = 3 dias premium
-        expires = Date.now() + 3 * 24 * 60 * 60 * 1000;
-        await updateDoc(ref, { premiumUntil: expires, points: 0 });
-        isPremium = true;
-        alert("Parabéns! Ativou o modo premium por 3 dias!");
-    }
-    showPoints(isPremium ? 0 : points, isPremium);
-}
-
-// Verifica premium ao entrar
-onAuthStateChanged(auth, async user => {
-    if (user) {
-        const ref = doc(db, "users", user.uid);
-        const snap = await getDoc(ref);
-        let points = 0, isPremium = false;
-        if (snap.exists()) {
-            const data = snap.data();
-            points = data.points || 0;
-            isPremium = data.premiumUntil && data.premiumUntil > Date.now();
-        }
-        showPoints(points, isPremium);
-
-        // Adiciona pontos a cada pesquisa
-        document.querySelector('.search-container form').addEventListener('submit', function() {
-            addPoints(user.uid, 1);
-        });
-    }
-});
-</script>
-</head>
-<body>
-    <!-- Botão de apps -->
-    <a href="javascript:void(0)" class="apps-btn" id="open-apps" title="Aplicações">
-        <img src="https://img.icons8.com/ios-filled/50/000000/menu--v6.png" alt="Apps" style="width:48px;height:48px;">
-    </a>
-
-    <!-- Menu de apps com Paixel como assistente IA -->
-    <div id="apps-menu" class="apps-menu" style="display:none;">
-        <div class="apps-grid">
-            <a href="conta.html">
-                <img src="https://img.icons8.com/ios-filled/50/000000/user-male-circle.png" alt="Conta">
-                <span>Conta</span>
-            </a>
-            <a href="https://pixpixelgram.netlify.app">
-                <img src="https://img.icons8.com/ios-filled/50/000000/instagram-new.png" alt="PixelGram">
-                <span>PixelGram</span>
-            </a>
-            <a href="https://pixpixelgram.netlify.app/pixelgram">
-                <img src="https://img.icons8.com/ios-filled/50/000000/speech-bubble.png" alt="PixelGram Chat">
-                <span>PixelGram Chat</span>
-            </a>
-            <a href="PixelApps/AplicaçõesWEB/MishaMaps/index.html">
-                <img src="https://img.icons8.com/ios-filled/50/000000/map-marker.png" alt="Misha Maps">
-                <span>Misha Maps</span>
-            </a>
-            <a href="PixelApps/AplicaçõesPremium/Paixel/html-ai-project/index.html">
-                <img src="https://img.icons8.com/ios-filled/50/000000/artificial-intelligence.png" alt="Paixel">
-                <span>Paixel</span>
-            </a>
-            <!-- Adicione mais apps aqui -->
-        </div>
-    </div>
-
-    <div class="store-icon-container">
-        <a href="PixelApps/index.html">
-            <img src="Loja.ico" alt="Store Icon" class="store-icon">
-        </a>
-        <div class="store-text">Loja</div>
-    </div>
-    <h1>Welcome to Pixlet</h1>
-    <div class="search-container">
-        <form>
-            <input type="text" name="q" class="search-bar" placeholder="Search...">
-            <input type="submit" value="Search">
-        </form>
-        <div class="switch-search-motor" style="margin-top: 10px; text-align: center;">
-            <a href="SwitchWebSearcher.html">Switch Search Motor</a>
-        </div>
-    </div>
-    <div class="login-button-container">
-        <button class="login-button">Login</button>
-        <button class="logout-button" onclick="handleLogout()">Logout</button>
-    </div>
-    
-    <a href="https://migueloe.netlify.app" class="developer-site" target="_blank">Site do Desenvolvedor</a>
-</body>
-</html>
+<section class="grid">
+<article class="card"><div class="ico">🔎</div><h2>Pesquisa Pixlet</h2><p>Resultados do C_A OS, Launcher, Wiki e apps primeiro — e a web inteira quando quiseres.</p></article>
+<article class="card"><div class="ico">🛍️</div><h2>Loja Pixlet</h2><p>Apps e jogos do ecossistema C_A, todos grátis, com instalação num clique.</p><p><a href="loja.html">Abrir a loja →</a></p></article>
+<article class="card"><div class="ico">📸</div><h2>Pixpixelgram</h2><p>Partilha fotos, segue amigos e descobre o que a comunidade está a criar.</p><p><a href="https://pixpixelgram.netlify.app">Abrir →</a></p></article>
+</section></main><footer>Pixlet · C_A Studios · Pesquisa sem rastreio: o histórico fica só neste aparelho.</footer>
+<script>
+const $=s=>document.querySelector(s),q=$('#q');let engine=localStorage.pixletEngine||'pixlet';
+const engines={pixlet:'Pixlet',google:'Google',bing:'Bing',duckduckgo:'DuckDuckGo'};
+function drawEngines(){$('#engines').innerHTML=Object.entries(engines).map(([k,v])=>`<button type="button" data-e="${k}" aria-pressed="${k===engine}">${v}</button>`).join('');
+document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{engine=b.dataset.e;localStorage.pixletEngine=engine;drawEngines()})}drawEngines();
+const ideas=['C_A OS','C_A Launcher','instalar C_A OS sem pen','Wiki C_A OS','Pixpixelgram','Loja Pixlet','Minecraft HUD','Modo Como o Windows','Office no C_A OS','Secure Boot ISO'];
+function suggest(){const v=q.value.trim().toLowerCase();const list=ideas.filter(x=>!v||x.toLowerCase().includes(v)).slice(0,6);
+$('#sug').hidden=!list.length;$('#sug').innerHTML=list.map(x=>`<button type="button">🔎 ${x}</button>`).join('');
+document.querySelectorAll('#sug button').forEach((b,i)=>b.onclick=()=>{q.value=list[i];$('#f').requestSubmit()})}
+q.addEventListener('input',suggest);q.addEventListener('focus',suggest);document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#sug').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}});
+function recent(){const r=JSON.parse(localStorage.pixletRecent||'[]');$('#recent').innerHTML=r.length?'Recentes: '+r.map(x=>`<a href="search-results.html?q=${encodeURIComponent(x)}">${x.replace(/</g,'&lt;')}</a>`).join(' · ')+' · <a href="#" id="clr">limpar</a>':'';
+const c=$('#clr');if(c)c.onclick=e=>{e.preventDefault();localStorage.removeItem('pixletRecent');recent()}}recent();
+$('#f').onsubmit=e=>{e.preventDefault();const v=q.value.trim();if(!v)return;
+let r=JSON.parse(localStorage.pixletRecent||'[]');r=[v,...r.filter(x=>x!==v)].slice(0,5);localStorage.pixletRecent=JSON.stringify(r);
+const urls={google:'https://www.google.com/search?q=',bing:'https://www.bing.com/search?q=',duckduckgo:'https://duckduckgo.com/?q=',pixlet:'search-results.html?q='};
+location.href=urls[engine]+encodeURIComponent(v)};
+$('#voice').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('Voz não suportada neste browser.');
+const r=new R();r.lang='pt-PT';r.onresult=e=>{q.value=e.results[0][0].transcript;$('#f').requestSubmit()};r.start()};
+const ads=[['O teu PC velho, novo outra vez.','C_A OS: rápido, bonito, com Minecraft integrado e modo Como o Windows.','https://jeronymusanonymus.github.io/caoatrevido_os/','Descobrir o C_A OS →'],
+['Minecraft, mas mais rápido.','C_A Launcher com Turbo, Hub de portais e mods que se arranjam sozinhos.','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','Descarregar o Launcher →'],
+['Aprende tudo, em vídeo.','Wiki do C_A OS: tutoriais, guias por PC e ajuda passo a passo.','https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html','Abrir a Wiki →']];
+let ai=0;function showAd(){const a=ads[ai%ads.length];$('#adTitle').textContent=a[0];$('#adText').textContent=a[1];$('#adLink').href=a[2];$('#adLink').textContent=a[3];ai++}
+if(localStorage.pixletAdOff==new Date().toDateString())$('#ad').remove();else{showAd();setInterval(showAd,9000);
+$('#closeAd').onclick=()=>{localStorage.pixletAdOff=new Date().toDateString();$('#ad').remove()}}
+</script></body></html>

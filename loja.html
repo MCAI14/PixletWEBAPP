@@ -1,0 +1,30 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loja Pixlet — Apps C_A grátis</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#14213d;background:#f7faff}header{padding:16px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+main{max-width:1100px;margin:auto;padding:10px 18px 60px}.hero{background:linear-gradient(120deg,#14213d,#0b5ed7 60%,#12a150);color:#fff;border-radius:28px;padding:34px}.hero h1{font-size:clamp(34px,6vw,56px);margin:6px 0}.hero a{background:#fff;color:#14213d;font-weight:850;padding:12px 18px;border-radius:999px;display:inline-block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.bar input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:2px solid #c9d8ee;font-size:16px}.bar button{border:1px solid #c9d8ee;background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}.bar button[aria-pressed=true]{background:#14213d;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{background:#fff;border:1px solid #e0eaf6;border-radius:22px;padding:20px}.ico{font-size:44px}.card h2{margin:10px 0 4px}.muted{color:#5a6b84}.price{font-weight:900;color:#0a7a42}.get{display:inline-block;margin-top:12px;background:#0b5ed7;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none}
+dialog{border:0;border-radius:24px;max-width:520px;width:92vw;padding:28px}dialog::backdrop{background:#0008}</style></head><body>
+<header><a href="index.html" style="font-size:28px;font-weight:900;color:#14213d;text-decoration:none">Pix<span style="color:#0b5ed7">let</span> Loja</a><nav><a href="index.html">🔎 Pesquisa</a> · <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">💻 C_A OS</a></nav></header>
+<main><section class="hero"><small>PUBLICIDADE · C_A STUDIOS</small><h1>💻 C_A OS</h1><p>O sistema operativo rápido e bonito, com Minecraft integrado, Office e Solitaire da Microsoft, e modo Como o Windows. Grátis.</p><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">Descobrir e descarregar →</a></section>
+<div class="bar"><input id="q" placeholder="Pesquisar apps e jogos…" aria-label="Pesquisar na loja"><span id="cats"></span></div>
+<section class="grid" id="grid"></section><p class="muted">Tudo grátis. Sem compras escondidas: os botões levam às páginas oficiais de cada app.</p></main>
+<dialog id="dlg"></dialog>
+<script>
+const APPS=[
+['💻','C_A OS','Sistema','O OS rápido com Minecraft, modo Windows e atualizações gráficas.','https://jeronymusanonymus.github.io/caoatrevido_os/','Descobrir'],
+['⛏️','C_A Launcher','Minecraft','Turbo FPS, Hub, HUD, datapacks e mods auto-resolvidos.','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','Descarregar'],
+['📸','Pixpixelgram','Social','Fotos, stories, reels e amigos, à maneira C_A.','https://pixpixelgram.netlify.app','Abrir'],
+['🔎','Pixlet Pesquisa','Apps','Motor de pesquisa do ecossistema C_A, sem rastreio.','index.html','Abrir'],
+['🌐','Pixlet-Go','Apps','O browser criado pelo Miguel, integrado no C_A OS.','https://github.com/MCAI14/Pixlet-Go','Ver'],
+['📺','Wiki C_A OS','Ajuda','Vídeos, guias e artigos por PC para aprenderes tudo.','https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html','Aprender'],
+['🗿','C_A Totem','Minecraft','Datapack: totem dourado que te salva com poder extra.','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','No Launcher'],
+['🏆','Pontos C_A','Minecraft','Conquistas do Minecraft viram pontos e desbloqueios.','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','No Launcher']];
+let cat='Tudo';const cats=['Tudo',...new Set(APPS.map(a=>a[2]))];
+function draw(){document.querySelector('#cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join(' ');
+document.querySelectorAll('#cats button').forEach(b=>b.onclick=()=>{cat=b.textContent;draw()});
+const q=document.querySelector('#q').value.toLowerCase();
+const list=APPS.filter(a=>(cat==='Tudo'||a[2]===cat)&&a.join(' ').toLowerCase().includes(q));
+document.querySelector('#grid').innerHTML=list.length?list.map((a,i)=>`<article class="card"><div class="ico">${a[0]}</div><h2>${a[1]}</h2><div class="muted">${a[2]} · C_A Studios</div><p>${a[3]}</p><span class="price">Grátis</span><br><a class="get" href="${a[4]}">${a[5]}</a> <button onclick="detail(${APPS.indexOf(a)})" style="border:0;background:none;color:#0b5ed7;font-weight:700;cursor:pointer">Detalhes</button></article>`).join(''):'<p>Nada encontrado. Tenta outra palavra.</p>'}
+function detail(i){const a=APPS[i],d=document.querySelector('#dlg');d.innerHTML=`<div style="font-size:54px">${a[0]}</div><h2>${a[1]}</h2><p class="muted">${a[2]} · C_A Studios · Grátis</p><p>${a[3]}</p><p><a class="get" href="${a[4]}">${a[5]}</a> <button onclick="document.querySelector('#dlg').close()">Fechar</button></p>`;d.showModal()}
+document.querySelector('#q').addEventListener('input',draw);draw();
+</script></body></html>
