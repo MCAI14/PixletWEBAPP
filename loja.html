@@ -1,30 +1,652 @@
 <!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loja Pixlet — Apps C_A grátis</title>
+<meta name="description" content="Loja Pixlet: apps do ecossistema C_A e instalação remota das 89 apps da Loja do C_A OS. Grátis e sem rastreio.">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#14213d;background:#f7faff}header{padding:16px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
-main{max-width:1100px;margin:auto;padding:10px 18px 60px}.hero{background:linear-gradient(120deg,#14213d,#0b5ed7 60%,#12a150);color:#fff;border-radius:28px;padding:34px}.hero h1{font-size:clamp(34px,6vw,56px);margin:6px 0}.hero a{background:#fff;color:#14213d;font-weight:850;padding:12px 18px;border-radius:999px;display:inline-block}
+nav{display:flex;gap:10px;flex-wrap:wrap}nav a{color:#0b5ed7;font-weight:650;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:10px 18px 60px}.hero{background:linear-gradient(120deg,#14213d,#0b5ed7 60%,#12a150);color:#fff;border-radius:28px;padding:34px}.hero h1{font-size:clamp(34px,6vw,56px);margin:6px 0}.hero a{background:#fff;color:#14213d;font-weight:850;padding:12px 18px;border-radius:999px;display:inline-block;text-decoration:none}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.bar input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:2px solid #c9d8ee;font-size:16px}.bar button{border:1px solid #c9d8ee;background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}.bar button[aria-pressed=true]{background:#14213d;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{background:#fff;border:1px solid #e0eaf6;border-radius:22px;padding:20px}.ico{font-size:44px}.card h2{margin:10px 0 4px}.muted{color:#5a6b84}.price{font-weight:900;color:#0a7a42}.get{display:inline-block;margin-top:12px;background:#0b5ed7;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none}
-dialog{border:0;border-radius:24px;max-width:520px;width:92vw;padding:28px}dialog::backdrop{background:#0008}</style></head><body>
-<header><a href="index.html" style="font-size:28px;font-weight:900;color:#14213d;text-decoration:none">Pix<span style="color:#0b5ed7">let</span> Loja</a><nav><a href="index.html">🔎 Pesquisa</a> · <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">💻 C_A OS</a></nav></header>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{background:#fff;border:1px solid #e0eaf6;border-radius:22px;padding:20px}.ico{font-size:44px}.card h2,.card h3{margin:10px 0 4px}.muted{color:#5a6b84}.price{font-weight:900;color:#0a7a42}
+.get{display:inline-block;margin-top:12px;background:#0b5ed7;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:inherit}
+.get[disabled]{background:#8aa6c8;cursor:wait}.ghost{background:#fff;color:#b42318;border:1px solid #f0c6c0;margin-left:8px}
+.panel{background:#fff;border:1px solid #dbe6f5;border-radius:24px;padding:24px;margin-top:28px}.panel h2{margin-top:0}
+.eco{display:flex;gap:10px;flex-wrap:wrap}.eco a{border:1px solid #c9d8ee;background:#fff;border-radius:999px;padding:10px 16px;font-weight:700;color:#14213d;text-decoration:none}
+form.login{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}form.login input{flex:1;min-width:200px;padding:12px 16px;border-radius:999px;border:2px solid #c9d8ee;font-size:16px}
+.erro{color:#b42318;font-weight:650}.ok{color:#0a7a42;font-weight:650}.estado{font-weight:700}
+dialog{border:0;border-radius:24px;max-width:520px;width:92vw;padding:28px}dialog::backdrop{background:#0008}footer{padding:24px;text-align:center;color:#667}</style></head><body>
+<header><a href="index.html" style="font-size:28px;font-weight:900;color:#14213d;text-decoration:none">Pix<span style="color:#0b5ed7">let</span> Loja</a>
+<nav aria-label="Ecossistema"><a href="index.html">🔎 Pesquisa</a><a href="user-account.html">👤 Conta Pixlet</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/conta.html">☁️ PixelCloud</a><a href="https://pixpixelgram.netlify.app">📸 Pixpixelgram</a><a href="pixelcorp.html">🏢 Pixel Corporation</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/aplicacoes.html">🛍️ Loja C_A</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/conta.html">💻 Conta C_A</a></nav></header>
 <main><section class="hero"><small>PUBLICIDADE · C_A STUDIOS</small><h1>💻 C_A OS</h1><p>O sistema operativo rápido e bonito, com Minecraft integrado, Office e Solitaire da Microsoft, e modo Como o Windows. Grátis.</p><a href="https://jeronymusanonymus.github.io/caoatrevido_os/">Descobrir e descarregar →</a></section>
-<div class="bar"><input id="q" placeholder="Pesquisar apps e jogos…" aria-label="Pesquisar na loja"><span id="cats"></span></div>
-<section class="grid" id="grid"></section><p class="muted">Tudo grátis. Sem compras escondidas: os botões levam às páginas oficiais de cada app.</p></main>
+
+<section class="panel" aria-labelledby="ecoTitulo"><h2 id="ecoTitulo">Ecossistema Pixel / C_A</h2>
+<p class="muted">As contas são separadas: a conta Pixlet (pontos e Premium) não é a conta C_A OS/PixelCloud, e o Pixpixelgram tem a sua. Ligar contas faz-se na conta C_A.</p>
+<div class="eco">
+<a href="https://jeronymusanonymus.github.io/caoatrevido_os/conta.html">☁️ PixelCloud — a tua nuvem no C_A OS</a>
+<a href="https://pixpixelgram.netlify.app">📸 Pixpixelgram</a>
+<a href="pixelcorp.html">🏢 Pixel Corporation</a>
+<a href="https://jeronymusanonymus.github.io/caoatrevido_os/aplicacoes.html">🛍️ Loja do C_A OS</a>
+<a href="https://jeronymusanonymus.github.io/caoatrevido_os/conta.html">💻 Conta C_A (ligar contas)</a>
+</div></section>
+
+<div class="bar"><input id="q" type="search" placeholder="Pesquisar apps e jogos…" aria-label="Pesquisar na loja"><span id="cats"></span></div>
+<section class="grid" id="grid" aria-label="Apps em destaque"></section>
+<p class="muted">Tudo grátis. Sem compras escondidas: os botões levam às páginas oficiais de cada app. Sem rastreio nesta página.</p>
+
+<section class="panel" id="remota" aria-labelledby="remotaTitulo"><h2 id="remotaTitulo">📲 Instalar no meu C_A OS — 89 apps</h2>
+<p>Escolhe uma app da Loja do C_A OS e pede a instalação a partir daqui, com a tua <strong>conta C_A</strong> (a mesma do C_A OS e da PixelCloud — não é a conta Pixlet).</p>
+<p class="muted"><strong>Como funciona, sem truques:</strong> isto guarda um pedido <em>pendente</em> na tua conta C_A. Não instala já nem acorda o PC: o C_A OS instala a app quando arrancar, iniciar sessão com a mesma conta e sincronizar com internet. Se o PC estiver desligado ou sem internet, o pedido fica pendente até lá. Enquanto estiver pendente, podes cancelar aqui.</p>
+<div id="sessao" aria-live="polite"><p class="estado">A confirmar a sessão da conta C_A…</p></div>
+<form class="login" id="loginForm" hidden>
+<input id="email" type="email" autocomplete="username" placeholder="Email da conta C_A" aria-label="Email da conta C_A" required>
+<input id="password" type="password" autocomplete="current-password" placeholder="Palavra-passe da conta C_A" aria-label="Palavra-passe da conta C_A" required>
+<button class="get" type="submit" id="loginBtn" style="margin-top:0">Entrar</button>
+</form>
+<p class="muted" id="loginAjuda" hidden>A palavra-passe vai só para o Firebase Auth e não fica guardada nesta página. Ainda não tens conta C_A? Cria uma em <a href="https://jeronymusanonymus.github.io/caoatrevido_os/conta.html">Conta C_A</a>.</p>
+<p id="msg" aria-live="polite"></p>
+<div class="bar"><input id="q89" type="search" placeholder="Pesquisar nas 89 apps (nome ou id)…" aria-label="Pesquisar nas 89 apps do C_A OS"><span class="muted" id="conta89"></span></div>
+<section class="grid" id="grid89" aria-label="89 apps da Loja do C_A OS"></section>
+</section>
+</main>
+<footer>Pixlet · <a href="pixelcorp.html">Pixel Corporation</a> · C_A Studios · Sem rastreio.</footer>
 <dialog id="dlg"></dialog>
 <script>
+"use strict";
 const APPS=[
-['💻','C_A OS','Sistema','O OS rápido com Minecraft, modo Windows e atualizações gráficas.','https://jeronymusanonymus.github.io/caoatrevido_os/','Descobrir'],
-['⛏️','C_A Launcher','Minecraft','Turbo FPS, Hub, HUD, datapacks e mods auto-resolvidos.','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','Descarregar'],
-['📸','Pixpixelgram','Social','Fotos, stories, reels e amigos, à maneira C_A.','https://pixpixelgram.netlify.app','Abrir'],
-['🔎','Pixlet Pesquisa','Apps','Motor de pesquisa do ecossistema C_A, sem rastreio.','index.html','Abrir'],
-['🌐','Pixlet-Go','Apps','O browser criado pelo Miguel, integrado no C_A OS.','https://github.com/MCAI14/Pixlet-Go','Ver'],
-['📺','Wiki C_A OS','Ajuda','Vídeos, guias e artigos por PC para aprenderes tudo.','https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html','Aprender'],
-['🗿','C_A Totem','Minecraft','Datapack: totem dourado que te salva com poder extra.','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','No Launcher'],
-['🏆','Pontos C_A','Minecraft','Conquistas do Minecraft viram pontos e desbloqueios.','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','No Launcher']];
-let cat='Tudo';const cats=['Tudo',...new Set(APPS.map(a=>a[2]))];
-function draw(){document.querySelector('#cats').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}">${c}</button>`).join(' ');
-document.querySelectorAll('#cats button').forEach(b=>b.onclick=()=>{cat=b.textContent;draw()});
-const q=document.querySelector('#q').value.toLowerCase();
-const list=APPS.filter(a=>(cat==='Tudo'||a[2]===cat)&&a.join(' ').toLowerCase().includes(q));
-document.querySelector('#grid').innerHTML=list.length?list.map((a,i)=>`<article class="card"><div class="ico">${a[0]}</div><h2>${a[1]}</h2><div class="muted">${a[2]} · C_A Studios</div><p>${a[3]}</p><span class="price">Grátis</span><br><a class="get" href="${a[4]}">${a[5]}</a> <button onclick="detail(${APPS.indexOf(a)})" style="border:0;background:none;color:#0b5ed7;font-weight:700;cursor:pointer">Detalhes</button></article>`).join(''):'<p>Nada encontrado. Tenta outra palavra.</p>'}
-function detail(i){const a=APPS[i],d=document.querySelector('#dlg');d.innerHTML=`<div style="font-size:54px">${a[0]}</div><h2>${a[1]}</h2><p class="muted">${a[2]} · C_A Studios · Grátis</p><p>${a[3]}</p><p><a class="get" href="${a[4]}">${a[5]}</a> <button onclick="document.querySelector('#dlg').close()">Fechar</button></p>`;d.showModal()}
-document.querySelector('#q').addEventListener('input',draw);draw();
+["💻","C_A OS","Sistema","O OS rápido com Minecraft, modo Windows e atualizações gráficas.","https://jeronymusanonymus.github.io/caoatrevido_os/","Descobrir"],
+["⛏️","C_A Launcher","Minecraft","Turbo FPS, Hub, HUD, datapacks e mods auto-resolvidos.","https://github.com/JeronymusAnonymus/C_A-Launcher/releases","Descarregar"],
+["☁️","PixelCloud","Nuvem","Os teus ficheiros no C_A OS, com a mesma conta C_A.","https://jeronymusanonymus.github.io/caoatrevido_os/conta.html","Conta C_A"],
+["📸","Pixpixelgram","Social","Fotos, stories, reels e amigos, à maneira C_A.","https://pixpixelgram.netlify.app","Abrir"],
+["🔎","Pixlet Pesquisa","Apps","Motor de pesquisa do ecossistema C_A, sem rastreio.","index.html","Abrir"],
+["🌐","Pixlet-Go","Apps","O browser criado pelo Miguel, integrado no C_A OS.","https://github.com/MCAI14/Pixlet-Go","Ver"],
+["📺","Wiki C_A OS","Ajuda","Vídeos, guias e artigos por PC para aprenderes tudo.","https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html","Aprender"],
+["🗿","C_A Totem","Minecraft","Datapack: totem dourado que te salva com poder extra.","https://github.com/JeronymusAnonymus/C_A-Launcher/releases","No Launcher"],
+["🏆","Pontos C_A","Minecraft","Conquistas do Minecraft viram pontos e desbloqueios.","https://github.com/JeronymusAnonymus/C_A-Launcher/releases","No Launcher"]];
+let cat="Tudo";const cats=["Tudo",...new Set(APPS.map(a=>a[2]))];
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function draw(){
+  const catsBox=document.querySelector("#cats");catsBox.textContent="";
+  cats.forEach(c=>{const b=el("button",null,c);b.type="button";b.setAttribute("aria-pressed",String(c===cat));b.onclick=()=>{cat=c;draw()};catsBox.append(b," ")});
+  const q=document.querySelector("#q").value.toLowerCase();
+  const list=APPS.filter(a=>(cat==="Tudo"||a[2]===cat)&&a.join(" ").toLowerCase().includes(q));
+  const grid=document.querySelector("#grid");grid.textContent="";
+  if(!list.length){grid.append(el("p",null,"Nada encontrado. Tenta outra palavra."));return}
+  list.forEach(a=>{
+    const card=el("article","card");
+    card.append(el("div","ico",a[0]),el("h2",null,a[1]),el("div","muted",a[2]+" · C_A Studios"),el("p",null,a[3]),el("span","price","Grátis"),document.createElement("br"));
+    const link=el("a","get",a[5]);link.href=a[4];card.append(link," ");
+    const det=el("button",null,"Detalhes");det.type="button";det.style.cssText="border:0;background:none;color:#0b5ed7;font-weight:700;cursor:pointer";
+    det.onclick=()=>detail(a);card.append(det);grid.append(card);
+  });
+}
+function detail(a){
+  const d=document.querySelector("#dlg");d.textContent="";
+  const ico=el("div",null,a[0]);ico.style.fontSize="54px";
+  const p=el("p");const link=el("a","get",a[5]);link.href=a[4];
+  const close=el("button",null,"Fechar");close.type="button";close.onclick=()=>d.close();
+  p.append(link," ",close);
+  d.append(ico,el("h2",null,a[1]),el("p","muted",a[2]+" · C_A Studios · Grátis"),el("p",null,a[3]),p);
+  d.showModal();
+}
+document.querySelector("#q").addEventListener("input",draw);draw();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
+// Config publica da app web C_A (a mesma ja servida pelo site do C_A OS;
+// a seguranca e das regras do Firestore, nao de esconder estes IDs).
+// E o projeto do C_A OS/PixelCloud, onde o OS le pendingInstalls — nao o
+// projeto Pixlet (pontos/Premium), que e uma conta separada.
+const app=initializeApp({apiKey:"AIzaSyA6F4G0yVFWNEaynsfDBM9qVbPWqc0bzrM",authDomain:"pixelcloudarchive.firebaseapp.com",projectId:"pixelcloudarchive",storageBucket:"pixelcloudarchive.firebasestorage.app",messagingSenderId:"587541372480",appId:"1:587541372480:web:f4ec190efcf9ebf9e189a5"},"cao-loja");
+const auth=getAuth(app),db=getFirestore(app);
+
+// As 89 apps da Loja do C_A OS (ids iguais aos STORE_APPS do site C_A).
+const STORE_APPS=[
+ {
+  "id": "codepode",
+  "name": "CodePode",
+  "description": "Editor de texto e código do espaço de trabalho C_A. Edita ficheiros, não executa código."
+ },
+ {
+  "id": "calculator",
+  "name": "Calculadora",
+  "description": "Calculadora com sintaxe aritmética restrita."
+ },
+ {
+  "id": "games",
+  "name": "Jogos",
+  "description": "Jogos offline incluídos no C_A OS."
+ },
+ {
+  "id": "calendar",
+  "name": "Calendário",
+  "description": "Calendário para veres os teus dias."
+ },
+ {
+  "id": "tasks",
+  "name": "Tarefas",
+  "description": "Lista de tarefas guardada localmente."
+ },
+ {
+  "id": "timer",
+  "name": "Temporizador",
+  "description": "Temporizador simples com contagem decrescente."
+ },
+ {
+  "id": "stopwatch",
+  "name": "Cronómetro",
+  "description": "Cronómetro para medires o tempo."
+ },
+ {
+  "id": "converter",
+  "name": "Conversor",
+  "description": "Conversor de unidades."
+ },
+ {
+  "id": "colors",
+  "name": "Cores",
+  "description": "Paleta de cores para explorares e copiares."
+ },
+ {
+  "id": "text_stats",
+  "name": "Estatísticas de texto",
+  "description": "Conta palavras, caracteres e linhas de um texto."
+ },
+ {
+  "id": "random",
+  "name": "Aleatório",
+  "description": "Gera números aleatórios."
+ },
+ {
+  "id": "system",
+  "name": "Sistema",
+  "description": "Informações sobre o sistema onde o C_A OS corre."
+ },
+ {
+  "id": "images",
+  "name": "Imagens",
+  "description": "Visualizador de imagens."
+ },
+ {
+  "id": "pomodoro",
+  "name": "Pomodoro",
+  "description": "Temporizador Pomodoro para sessões de foco."
+ },
+ {
+  "id": "paixel",
+  "name": "PAixel",
+  "description": "Assistente de chat PAixel AI, aberto no navegador."
+ },
+ {
+  "id": "memory",
+  "name": "Jogo da memória",
+  "description": "Encontra os pares de cartas iguais."
+ },
+ {
+  "id": "passwords",
+  "name": "Palavras-passe",
+  "description": "Gera palavras-passe fortes e mede a força delas."
+ },
+ {
+  "id": "morse",
+  "name": "Código Morse",
+  "description": "Traduz texto para código Morse e vice-versa."
+ },
+ {
+  "id": "snake",
+  "name": "Cobra",
+  "description": "O clássico jogo da cobra no ambiente de trabalho."
+ },
+ {
+  "id": "notas_rapidas",
+  "name": "Notas rápidas",
+  "description": "Notas curtas guardadas localmente."
+ },
+ {
+  "id": "lista_compras",
+  "name": "Lista de compras",
+  "description": "Lista de compras guardada localmente."
+ },
+ {
+  "id": "habitos",
+  "name": "Hábitos",
+  "description": "Regista hábitos diários e sequências."
+ },
+ {
+  "id": "diario",
+  "name": "Diário",
+  "description": "Diário pessoal guardado localmente."
+ },
+ {
+  "id": "despesas",
+  "name": "Despesas",
+  "description": "Regista despesas e vê o total."
+ },
+ {
+  "id": "orcamento",
+  "name": "Orçamento mensal",
+  "description": "Planeia o orçamento do mês."
+ },
+ {
+  "id": "moedas",
+  "name": "Conversor de moedas",
+  "description": "Converte moedas com taxas offline indicativas."
+ },
+ {
+  "id": "bases",
+  "name": "Bases numéricas",
+  "description": "Converte entre binário, octal, decimal e hexadecimal."
+ },
+ {
+  "id": "binario",
+  "name": "Texto binário",
+  "description": "Texto para binário e vice-versa."
+ },
+ {
+  "id": "romano",
+  "name": "Números romanos",
+  "description": "Converte números romanos e árabes."
+ },
+ {
+  "id": "percentagens",
+  "name": "Percentagens",
+  "description": "Cálculos rápidos de percentagens."
+ },
+ {
+  "id": "regra_tres",
+  "name": "Regra de três",
+  "description": "Resolve regras de três simples."
+ },
+ {
+  "id": "imc",
+  "name": "IMC",
+  "description": "Calcula o índice de massa corporal."
+ },
+ {
+  "id": "idade",
+  "name": "Idade exata",
+  "description": "Idade exata em anos, meses e dias."
+ },
+ {
+  "id": "datas",
+  "name": "Diferença de datas",
+  "description": "Dias entre duas datas."
+ },
+ {
+  "id": "fuso",
+  "name": "Fusos horários",
+  "description": "Hora em várias cidades (offsets fixos)."
+ },
+ {
+  "id": "uuid",
+  "name": "Gerador UUID",
+  "description": "Gera identificadores UUID v4."
+ },
+ {
+  "id": "nomes",
+  "name": "Gerador de nomes",
+  "description": "Nomes aleatórios para personagens e projetos."
+ },
+ {
+  "id": "dados",
+  "name": "Dados",
+  "description": "Lança dados de vários tamanhos."
+ },
+ {
+  "id": "cara_coroa",
+  "name": "Cara ou coroa",
+  "description": "Lança uma moeda."
+ },
+ {
+  "id": "roleta",
+  "name": "Roleta de escolhas",
+  "description": "Escolhe uma opção da tua lista."
+ },
+ {
+  "id": "frase_passe",
+  "name": "Frase-passe",
+  "description": "Gera frases-passe fáceis de memorizar."
+ },
+ {
+  "id": "json_format",
+  "name": "JSON formatador",
+  "description": "Formata e valida JSON."
+ },
+ {
+  "id": "regex",
+  "name": "Regex tester",
+  "description": "Testa expressões regulares em texto."
+ },
+ {
+  "id": "markdown",
+  "name": "Markdown",
+  "description": "Pré-visualização simples de Markdown."
+ },
+ {
+  "id": "maiusculas",
+  "name": "Maiúsculas e minúsculas",
+  "description": "Transforma o caso do texto."
+ },
+ {
+  "id": "inverter",
+  "name": "Inverter texto",
+  "description": "Inverte texto e palavras."
+ },
+ {
+  "id": "lorem",
+  "name": "Lorem ipsum",
+  "description": "Texto de exemplo em português."
+ },
+ {
+  "id": "hash_texto",
+  "name": "Hash de texto",
+  "description": "MD5, SHA-1 e SHA-256 de um texto."
+ },
+ {
+  "id": "base64",
+  "name": "Base64",
+  "description": "Codifica e descodifica Base64."
+ },
+ {
+  "id": "codigo_barras",
+  "name": "Código de barras",
+  "description": "Gera códigos de barras Code 39."
+ },
+ {
+  "id": "ip_local",
+  "name": "IP local",
+  "description": "Endereço IP e nome da máquina na rede local."
+ },
+ {
+  "id": "disco",
+  "name": "Espaço em disco",
+  "description": "Espaço livre e usado no disco."
+ },
+ {
+  "id": "agua",
+  "name": "Água por dia",
+  "description": "Quantidade de água recomendada por dia."
+ },
+ {
+  "id": "tabuada",
+  "name": "Tabuada",
+  "description": "Pratica a tabuada."
+ },
+ {
+  "id": "flashcards",
+  "name": "Flashcards",
+  "description": "Cartões de estudo guardados localmente."
+ },
+ {
+  "id": "quiz_mat",
+  "name": "Quiz de matemática",
+  "description": "Perguntas rápidas de matemática."
+ },
+ {
+  "id": "capitais",
+  "name": "Capitais do mundo",
+  "description": "Quiz de capitais de países."
+ },
+ {
+  "id": "forca",
+  "name": "Jogo da forca",
+  "description": "Adivinha a palavra letra a letra."
+ },
+ {
+  "id": "adivinha",
+  "name": "Adivinha o número",
+  "description": "Adivinha o número secreto."
+ },
+ {
+  "id": "reacao",
+  "name": "Teste de reação",
+  "description": "Mede o teu tempo de reação."
+ },
+ {
+  "id": "campo_minado",
+  "name": "Campo minado",
+  "description": "Evita as minas e limpa o campo."
+ },
+ {
+  "id": "grelha2048",
+  "name": "2048",
+  "description": "Junta números iguais até ao 2048."
+ },
+ {
+  "id": "sudoku",
+  "name": "Sudoku",
+  "description": "Sudoku gerado com verificação."
+ },
+ {
+  "id": "desenho",
+  "name": "Desenho",
+  "description": "Tela de desenho livre."
+ },
+ {
+  "id": "piano",
+  "name": "Piano",
+  "description": "Piano de uma oitava com som."
+ },
+ {
+  "id": "metronomo",
+  "name": "Metrónomo",
+  "description": "Metrónomo com BPM ajustável."
+ },
+ {
+  "id": "nether_coords",
+  "name": "Coordenadas Nether",
+  "description": "Converte coordenadas Overworld e Nether."
+ },
+ {
+  "id": "encantamentos",
+  "name": "Encantamentos Minecraft",
+  "description": "Guia offline de encantamentos."
+ },
+ {
+  "id": "receitas_mc",
+  "name": "Receitas Minecraft",
+  "description": "Guia offline de receitas de crafting."
+ },
+ {
+  "id": "gorjeta",
+  "name": "Gorjeta e divisão",
+  "description": "Calcula gorjeta e divide a conta por pessoas."
+ },
+ {
+  "id": "desconto",
+  "name": "Desconto",
+  "description": "Preço final depois de um desconto."
+ },
+ {
+  "id": "combustivel",
+  "name": "Combustível",
+  "description": "Custo e consumo de uma viagem de carro."
+ },
+ {
+  "id": "velocidade",
+  "name": "Velocidade e ritmo",
+  "description": "Converte km/h, m/s e ritmo por km."
+ },
+ {
+  "id": "temperatura",
+  "name": "Temperatura",
+  "description": "Converte Celsius, Fahrenheit e Kelvin."
+ },
+ {
+  "id": "geometria",
+  "name": "Geometria",
+  "description": "Área e perímetro de retângulo e círculo."
+ },
+ {
+  "id": "pitagoras",
+  "name": "Pitágoras",
+  "description": "Hipotenusa e catetos de um triângulo retângulo."
+ },
+ {
+  "id": "equacao2",
+  "name": "Equação quadrática",
+  "description": "Raízes de ax²+bx+c=0."
+ },
+ {
+  "id": "media_notas",
+  "name": "Média de notas",
+  "description": "Média simples e ponderada de notas."
+ },
+ {
+  "id": "primos",
+  "name": "Números primos",
+  "description": "Testa primalidade e encontra o primo seguinte."
+ },
+ {
+  "id": "fatorial",
+  "name": "Fatorial",
+  "description": "Fatorial e combinações de um número."
+ },
+ {
+  "id": "mdc_mmc",
+  "name": "MDC e MMC",
+  "description": "Máximo divisor comum e mínimo múltiplo comum."
+ },
+ {
+  "id": "fracoes",
+  "name": "Frações",
+  "description": "Simplifica frações e mostra o decimal."
+ },
+ {
+  "id": "tempo_viagem",
+  "name": "Tempo de viagem",
+  "description": "Tempo estimado por distância e velocidade."
+ },
+ {
+  "id": "calorias",
+  "name": "Calorias diárias",
+  "description": "Estimativa de calorias diárias (indicativa)."
+ },
+ {
+  "id": "sono",
+  "name": "Ciclos de sono",
+  "description": "Horas de deitar para acordar em ciclos de 90 min."
+ },
+ {
+  "id": "bateria",
+  "name": "Tempo de carga",
+  "description": "Estimativa do tempo para carregar uma bateria."
+ },
+ {
+  "id": "conversor_tempo",
+  "name": "Conversor de tempo",
+  "description": "Segundos, minutos, horas e dias."
+ },
+ {
+  "id": "silabas",
+  "name": "Contador de sílabas",
+  "description": "Estimativa de sílabas de uma palavra ou frase."
+ },
+ {
+  "id": "quiz_bandeiras",
+  "name": "Quiz de bandeiras",
+  "description": "Adivinha o país pelas cores da bandeira."
+ }
+];
+
+const $=id=>document.getElementById(id);
+let user=null,pending={},unsub=null,busy=new Set();
+function msg(text,cls){const m=$("msg");m.textContent=text||"";m.className=cls||""}
+function erroTexto(e){
+  const code=(e&&e.code)||"";
+  if(code==="auth/invalid-credential"||code==="auth/wrong-password"||code==="auth/user-not-found")return "Email ou palavra-passe incorretos. Confirma e tenta outra vez.";
+  if(code==="auth/too-many-requests")return "Demasiadas tentativas. Espera um pouco e tenta outra vez.";
+  if(code==="auth/network-request-failed"||code==="unavailable")return "Sem ligação ao servidor. Verifica a internet e tenta outra vez.";
+  if(code==="permission-denied")return "O servidor recusou o pedido (permissões). Confirma que entraste com a conta C_A certa.";
+  return "Não foi possível concluir. Tenta novamente.";
+}
+function draw89(){
+  const q=$("q89").value.trim().toLowerCase();
+  const list=STORE_APPS.filter(a=>!q||a.name.toLowerCase().includes(q)||a.id.toLowerCase().includes(q)||a.description.toLowerCase().includes(q));
+  $("conta89").textContent=list.length+" de "+STORE_APPS.length+" apps";
+  const grid=$("grid89");grid.textContent="";
+  if(!list.length){grid.append(Object.assign(document.createElement("p"),{textContent:"Nada encontrado. Tenta outra palavra."}));return}
+  for(const a of list){
+    const card=document.createElement("article");card.className="card";
+    const h=document.createElement("h3");h.textContent=a.name;
+    const id=document.createElement("div");id.className="muted";id.textContent=a.id+" · Loja C_A · Grátis";
+    const p=document.createElement("p");p.textContent=a.description;
+    card.append(h,id,p);
+    const pend=pending[a.id];
+    if(pend&&pend.status==="pending"){
+      const st=document.createElement("p");st.className="estado";
+      st.textContent="⏳ Pedido pendente — instala quando o teu C_A OS arrancar e sincronizar.";
+      const cancel=document.createElement("button");cancel.type="button";cancel.className="get ghost";cancel.textContent="Cancelar pedido";
+      cancel.disabled=busy.has(a.id);cancel.onclick=()=>cancelar(a);
+      card.append(st,cancel);
+    }else if(pend&&pend.status==="failed"){
+      const st=document.createElement("p");st.className="erro";
+      st.textContent="A instalação falhou"+(pend.error?": "+String(pend.error):".");
+      const retry=document.createElement("button");retry.type="button";retry.className="get";retry.textContent="Tentar novamente";
+      retry.disabled=busy.has(a.id)||!user;retry.onclick=()=>pedir(a);
+      const cancel=document.createElement("button");cancel.type="button";cancel.className="get ghost";cancel.textContent="Descartar";
+      cancel.disabled=busy.has(a.id);cancel.onclick=()=>cancelar(a);
+      card.append(st,retry,cancel);
+    }else{
+      const btn=document.createElement("button");btn.type="button";btn.className="get";
+      btn.textContent=user?"📲 Instalar no meu C_A OS":"Entrar para instalar";
+      btn.disabled=busy.has(a.id);
+      btn.onclick=()=>{if(!user){$("loginForm").hidden=false;$("email").focus();msg("Entra primeiro com a tua conta C_A para pedir a instalação.","erro");return}pedir(a)};
+      card.append(btn);
+    }
+    grid.append(card);
+  }
+}
+async function pedir(a){
+  if(!user||busy.has(a.id))return;
+  busy.add(a.id);draw89();msg("");
+  try{
+    await setDoc(doc(db,"users",user.uid,"pendingInstalls",a.id),
+      {appId:a.id,requestedAt:serverTimestamp(),status:"pending"});
+    msg("Pedido guardado: "+a.name+" fica pendente até o teu C_A OS arrancar e sincronizar.","ok");
+  }catch(e){msg(erroTexto(e),"erro")}
+  busy.delete(a.id);draw89();
+}
+async function cancelar(a){
+  if(!user||busy.has(a.id))return;
+  busy.add(a.id);draw89();msg("");
+  try{
+    await deleteDoc(doc(db,"users",user.uid,"pendingInstalls",a.id));
+    msg("Pedido cancelado: "+a.name+".","ok");
+  }catch(e){msg(erroTexto(e),"erro")}
+  busy.delete(a.id);draw89();
+}
+function sessaoUI(){
+  const box=$("sessao");box.textContent="";
+  const p=document.createElement("p");p.className="estado";
+  if(user){
+    p.textContent="Sessão C_A iniciada"+(user.email?" como "+user.email:"")+".";
+    const out=document.createElement("button");out.type="button";out.className="get ghost";out.textContent="Terminar sessão C_A";
+    out.onclick=async()=>{try{await signOut(auth)}catch(e){msg(erroTexto(e),"erro")}};
+    box.append(p,out);
+    $("loginForm").hidden=true;$("loginAjuda").hidden=true;
+  }else{
+    p.textContent="Ainda não entraste com a conta C_A — entra para pedir instalações remotas.";
+    box.append(p);
+    $("loginForm").hidden=false;$("loginAjuda").hidden=false;
+  }
+}
+onAuthStateChanged(auth,u=>{
+  user=u;pending={};
+  if(unsub){unsub();unsub=null}
+  sessaoUI();draw89();
+  if(!u)return;
+  unsub=onSnapshot(collection(db,"users",u.uid,"pendingInstalls"),
+    snap=>{pending={};snap.forEach(d=>{pending[d.id]=d.data()||{}});draw89()},
+    e=>{pending={};draw89();msg("Não consegui ler os pedidos pendentes. "+erroTexto(e),"erro")});
+});
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=$("loginBtn");btn.disabled=true;msg("");
+  try{
+    await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+    msg("Sessão C_A iniciada.","ok");
+  }catch(err){msg(erroTexto(err),"erro")}
+  $("password").value="";btn.disabled=false;
+});
+$("q89").addEventListener("input",draw89);
+draw89();
 </script></body></html>
