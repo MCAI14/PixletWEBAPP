@@ -138,3 +138,26 @@ desligar; a escolha fica guardada no aparelho. Três camadas, honestas —
 ```
 
 A IA pode enganar-se — a UI diz isso e mostra sempre as fontes.
+
+
+## API pública para outros motores 🌍
+
+Disponível para todos: endpoint HTTP JSON sem chave e com CORS aberto,
+descriptor OpenSearch, OpenAPI, widget incorporável e descoberta
+`.well-known`. Guia completo e termos de uso justo: [`api/PUBLIC.md`](api/PUBLIC.md).
+
+```text
+GET https://pixlet.netlify.app/api/v1/search?q=minecraft&lang=pt&limit=20
+GET https://pixlet.netlify.app/api/v1/suggest?q=mine&lang=pt
+GET https://pixlet.netlify.app/opensearch.xml
+GET https://pixlet.netlify.app/api/openapi.json
+```
+
+```html
+<div data-pixlet-search data-lang="pt"></div>
+<script src="https://pixlet.netlify.app/api/embed.js" async></script>
+```
+
+Atribuição “Powered by Pixlet” obrigatória; resultados Marginalia
+CC-BY-NC-SA 4.0 (uso não comercial). Exemplo para outro motor:
+`examples/other-engine.html`.

@@ -1,0 +1,22 @@
+# Pixlet — site estatico + API publica (funcoes Netlify)
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# API publica v1 para outros motores/sites (sem chave, CORS aberto)
+[[redirects]]
+  from = "/api/v1/search"
+  to = "/.netlify/functions/search"
+  status = 200
+
+[[redirects]]
+  from = "/api/v1/suggest"
+  to = "/.netlify/functions/search"
+  status = 200
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, OPTIONS"
+    Cache-Control = "public, max-age=300"

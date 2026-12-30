@@ -1,0 +1,20 @@
+{
+  "name": "Pixlet Search API",
+  "version": "1",
+  "description": "Free no-key search API for other engines and sites: Pixlet index + Marginalia + Wikipedia + DuckDuckGo Instant Answers + Hacker News + Open Library, merged in one ranking.",
+  "homepage": "https://pixlet.netlify.app/",
+  "docs": "https://pixlet.netlify.app/api/docs.html",
+  "openapi": "https://pixlet.netlify.app/api/openapi.json",
+  "opensearch": "https://pixlet.netlify.app/opensearch.xml",
+  "endpoints": {
+    "search": "https://pixlet.netlify.app/api/v1/search?q={query}&lang=pt|en&limit=20",
+    "suggest": "https://pixlet.netlify.app/api/v1/suggest?q={query}&lang=pt|en",
+    "index": "https://pixlet.netlify.app/api/index.json",
+    "library_js": "https://pixlet.netlify.app/api/pixlet-search.js",
+    "embed_js": "https://pixlet.netlify.app/api/embed.js"
+  },
+  "auth": "none",
+  "cors": "*",
+  "attribution": "Powered by Pixlet (pixlet.netlify.app)",
+  "terms": "https://pixlet.netlify.app/api/PUBLIC.md"
+}

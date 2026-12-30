@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>Pixlet</ShortName>
+  <Description>Pixlet — pesquisa gratis do ecossistema C_A, sem rastreio. API publica sem chave para outros motores.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="16" height="16" type="image/svg+xml">https://pixlet.netlify.app/favicon.svg</Image>
+  <Url type="text/html" template="https://pixlet.netlify.app/search-results.html?q={searchTerms}"/>
+  <Url type="application/json" template="https://pixlet.netlify.app/api/v1/search?q={searchTerms}"/>
+  <Url type="application/x-suggestions+json" template="https://pixlet.netlify.app/api/v1/suggest?q={searchTerms}&amp;format=opensearch"/>
+</OpenSearchDescription>

@@ -1,0 +1,61 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Pixlet Search API",
+    "version": "1.0.0",
+    "description": "Free, no-key search API for other engines and sites. Pixlet index + Marginalia + Wikipedia + DuckDuckGo Instant Answers + Hacker News + Open Library, merged in one ranking. Fair use + attribution: see https://pixlet.netlify.app/api/PUBLIC.md",
+    "contact": { "url": "https://pixlet.netlify.app/api/docs.html" }
+  },
+  "servers": [{ "url": "https://pixlet.netlify.app" }],
+  "paths": {
+    "/api/v1/search": {
+      "get": {
+        "summary": "Search (merged ranking)",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string", "maxLength": 200 } },
+          { "name": "lang", "in": "query", "schema": { "type": "string", "enum": ["pt", "en"], "default": "pt" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 } },
+          { "name": "sources", "in": "query", "description": "Comma-separated subset", "schema": { "type": "string", "example": "pixlet,marginalia,wikipedia" } }
+        ],
+        "responses": {
+          "200": { "description": "Results", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SearchResponse" } } } },
+          "400": { "description": "Missing q" }
+        }
+      }
+    },
+    "/api/v1/suggest": {
+      "get": {
+        "summary": "Suggestions",
+        "parameters": [
+          { "name": "q", "in": "query", "required": true, "schema": { "type": "string" } },
+          { "name": "lang", "in": "query", "schema": { "type": "string", "enum": ["pt", "en"] } },
+          { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["json", "opensearch"] } }
+        ],
+        "responses": { "200": { "description": "Suggestions" } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Result": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" }, "url": { "type": "string", "format": "uri" },
+          "snippet": { "type": "string" }, "source": { "type": "string" },
+          "category": { "type": "string" }, "score": { "type": "number" }
+        },
+        "required": ["title", "url", "source"]
+      },
+      "SearchResponse": {
+        "type": "object",
+        "properties": {
+          "api": { "type": "string" }, "version": { "type": "string" },
+          "query": { "type": "string" }, "lang": { "type": "string" },
+          "results": { "type": "array", "items": { "$ref": "#/components/schemas/Result" } },
+          "sources": { "type": "object", "additionalProperties": { "type": ["integer", "string"] } },
+          "tookMs": { "type": "integer" }, "attribution": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -50,6 +50,15 @@
   // a.text (com [n]), a.sources, a.followUps
 &lt;/script&gt;</code></pre>
 <p class="muted">A IA pode enganar-se — confirma sempre nas fontes citadas.</p></div>
+<div class="card"><h2>🌍 API pública para outros motores</h2>
+<p>Qualquer motor/site pode usar a Pixlet: <strong>sem chave, CORS aberto</strong>.</p>
+<pre><code>GET https://pixlet.netlify.app/api/v1/search?q=minecraft&amp;lang=pt&amp;limit=20
+GET https://pixlet.netlify.app/api/v1/suggest?q=mine&amp;lang=pt</code></pre>
+<p><a href="PUBLIC.md">Guia + termos de uso justo</a> · <a href="openapi.json">OpenAPI</a> ·
+<a href="../opensearch.xml">OpenSearch</a> · <a href="../examples/other-engine.html">Exemplo para outro motor</a></p>
+<pre><code>&lt;div data-pixlet-search data-lang="pt"&gt;&lt;/div&gt;
+&lt;script src="https://pixlet.netlify.app/api/embed.js" async&gt;&lt;/script&gt;</code></pre>
+<p class="muted">Atribuição “Powered by Pixlet” obrigatória. Resultados Marginalia CC-BY-NC-SA 4.0 (uso não comercial).</p></div>
 </main>
 <script src="pixlet.js"></script>
 <script>

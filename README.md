@@ -13,3 +13,4 @@ Motor de pesquisa e loja do ecossistema **C_A Studios**.
 Parte do ecossistema: [C_A OS](https://jeronymusanonymus.github.io/caoatrevido_os/) · [C_A Launcher](https://github.com/JeronymusAnonymus/C_A-Launcher) · Pixpixelgram.
 
 - **IA na pesquisa** (`api/pixlet-ai.js`): cartão “Resposta IA” nos resultados com fontes citadas — **Puter por defeito** (automático com sessão Puter iniciada; sem sessão, um clique para entrar e depois fica automático), resumo local extrativo instantâneo enquanto espera/fallback (grátis, sem chave, privado) e IA do browser Gemini Nano quando existir. Dá para mudar de fornecedor ou desligar. Honesto: não há LLM grátis ilimitado sem chave/conta; ver `API.md`.
+- **API pública para outros motores** (`api/PUBLIC.md`): `GET https://pixlet.netlify.app/api/v1/search?q=...` sem chave/CORS aberto, `opensearch.xml`, OpenAPI (`api/openapi.json`), widget `api/embed.js`, exemplo em `examples/other-engine.html`. Atribuição “Powered by Pixlet”; uso justo.
