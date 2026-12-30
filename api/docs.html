@@ -4,11 +4,12 @@
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#14213d;background:#f7faff}main{max-width:820px;margin:auto;padding:28px 18px 70px}h1{font-size:34px}.logo b{color:#0b5ed7}code,pre{background:#0e1b33;color:#d7e6ff;border-radius:12px}code{padding:2px 7px}pre{padding:16px;overflow:auto}pre code{padding:0;background:none}.card{background:#fff;border:1px solid #e0eaf6;border-radius:18px;padding:20px;margin:16px 0}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e0eaf6;padding:8px;text-align:left}form{display:flex;background:#fff;border:2px solid #c9d8ee;border-radius:999px;padding:4px}input{flex:1;border:0;outline:0;padding:10px 14px;font-size:17px;min-width:0}button{border:0;background:#0b5ed7;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}.r{border-top:1px solid #e0eaf6;padding:12px 0}.r small{color:#0a7a42}.muted{color:#667}a{color:#0b5ed7}</style></head><body><main>
 <p><a href="../index.html">← Pixlet</a></p>
 <h1 class="logo">Pix<b>let</b> Search API</h1>
-<p><strong>Grátis, sem chave, sem conta.</strong> Junta o índice próprio Pixlet (ecossistema C_A) com APIs públicas que não pedem chave: Wikipedia, DuckDuckGo Instant Answers, Hacker News e Open Library.</p>
+<p><strong>Grátis, sem chave, sem conta.</strong> Junta o índice próprio Pixlet (ecossistema C_A) com APIs públicas que não pedem chave: Marginalia Search (web a sério), Wikipedia, DuckDuckGo Instant Answers, Hacker News e Open Library.</p>
 <div class="card"><h2>⚠️ A verdade sobre “free unlimited”</h2>
 <p>Não existe API de pesquisa web geral (Google/Bing/Brave) verdadeiramente grátis <em>e</em> ilimitada — essas pedem chave, quota ou pagamento. Esta API é grátis e sem chave porque usa fontes públicas abertas e o nosso índice estático; os fornecedores podem limitar uso abusivo (por isso há cache local). Para pesquisa web geral a sério, liga uma instância <strong>SearXNG tua</strong> com <code>PixletSearch.configure({searxng:'https://…'})</code>. Os pedidos vão diretos do teu browser para cada fonte — sem rastreio.</p>
 <table><tr><th>Fonte</th><th>Chave?</th><th>O que dá</th></tr>
 <tr><td>Índice Pixlet</td><td>Não</td><td>Ecossistema C_A (<a href="index.json">index.json</a>)</td></tr>
+<tr><td>Marginalia Search</td><td>Não</td><td>Pesquisa web: índice independente, sem chave/conta (limite partilhado; CC-BY-NC-SA)</td></tr>
 <tr><td>Wikipedia PT/EN</td><td>Não</td><td>Artigos com resumo</td></tr>
 <tr><td>DuckDuckGo</td><td>Não</td><td>Resposta direta + relacionados</td></tr>
 <tr><td>Hacker News</td><td>Não</td><td>Notícias/tech</td></tr>

@@ -15,6 +15,7 @@ O que esta API faz, honestamente:
 | Fonte | Chave? | O que dá |
 |---|---|---|
 | **Índice Pixlet** (`api/index.json`) | Não | Ecossistema C_A, servido como ficheiro estático (CDN do GitHub Pages) |
+| **Marginalia Search** | Não | **Pesquisa web a sério**: índice independente (sites pessoais, texto, documentação), API pública sem chave/conta, CORS aberto. Limite partilhado da chave pública (pode dar 503/lento); resultados CC-BY-NC-SA 4.0, uso não comercial |
 | **Wikipedia** (PT/EN) | Não | Artigos com resumo |
 | **DuckDuckGo Instant Answers** | Não | Resposta direta + tópicos relacionados (não é pesquisa web completa) |
 | **Hacker News** (Algolia) | Não | Notícias/tech |
@@ -38,7 +39,7 @@ browser de quem pesquisa** para cada fonte; nada passa por um servidor Pixlet
 ```
 
 Opções de `search(query, opts)`: `lang` (`'pt'`/`'en'`), `limit` (1–50),
-`sources` (subconjunto de `pixlet, wikipedia, duckduckgo, hackernews,
+`sources` (subconjunto de `pixlet, marginalia, wikipedia, duckduckgo, hackernews,
 openlibrary, searxng`).
 
 ## Pesquisa web geral (SearXNG próprio)
@@ -65,9 +66,9 @@ const r = await PixletSearch.search('C_A OS');
 
 Documentação com demo ao vivo: `api/docs.html`.
 
-## Ranking unificado (v1.1.0)
+## Ranking unificado (v1.2.0)
 
-Os resultados internos (índice Pixlet) e os da API/web vêm **fundidos numa lista única**, ordenados por relevância do texto (título > resumo, frase exata e cobertura das palavras contam) com um pequeno empurrão por fonte (Pixlet > DuckDuckGo > Wikipedia/SearXNG > Hacker News > Open Library). Um resultado web muito relevante pode passar à frente de um interno fraco — não há blocos separados. `PixletSearch.rank(results, query)` expõe o mesmo ranking para fundires os teus próprios resultados com os da API.
+Os resultados internos (índice Pixlet) e os da API/web vêm **fundidos numa lista única**, ordenados por relevância do texto (título > resumo, frase exata e cobertura das palavras contam) com um pequeno empurrão por fonte (Pixlet > Marginalia > DuckDuckGo > Wikipedia/SearXNG > Hacker News > Open Library). Um resultado web muito relevante pode passar à frente de um interno fraco — não há blocos separados. `PixletSearch.rank(results, query)` expõe o mesmo ranking para fundires os teus próprios resultados com os da API.
 
 ## IA na pesquisa (PixletAI v1.0.0) ✨
 

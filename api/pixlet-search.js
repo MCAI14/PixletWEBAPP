@@ -7,7 +7,8 @@
  * Todos os resultados são fundidos numa lista única com ranking unificado
  * (relevância do texto primeiro, confiança da fonte como desempate — um
  * resultado web muito relevante pode passar à frente de um interno fraco).
- *   2. APIs públicas que NÃO pedem chave: Wikipedia, DuckDuckGo Instant
+ *   2. APIs públicas que NÃO pedem chave: Marginalia Search (índice web
+ *      independente, resultados web a sério), Wikipedia, DuckDuckGo Instant
  *      Answers, Hacker News (Algolia) e Open Library — todas com CORS aberto;
  *   3. opcionalmente, uma instância SearXNG TUA (self-hosted) para pesquisa
  *      web geral a sério: PixletSearch.configure({searxng:'https://a-tua-instancia'})
@@ -24,8 +25,8 @@
  */
 (function (global) {
   'use strict';
-  var VERSION = '1.1.0';
-  var config = { searxng: null, timeoutMs: 7000, cacheTtlMs: 10 * 60 * 1000 };
+  var VERSION = '1.2.0';
+  var config = { searxng: null, marginaliaKey: null, timeoutMs: 7000, cacheTtlMs: 10 * 60 * 1000 };
 
   /* Índice próprio Pixlet — também publicado como api/index.json */
   var INDEX = [
@@ -37,7 +38,7 @@
     { title: 'Pixpixelgram', url: 'https://pixpixelgram.netlify.app', snippet: 'A rede social de fotos da C_A Studios: feed, stories e mensagens.', category: 'Social' },
     { title: 'C_A OS no GitHub', url: 'https://github.com/JeronymusAnonymus/caoatrevido_os', snippet: 'Código, versões, ISO e registo de todas as atualizações do C_A OS.', category: 'OS' },
     { title: 'Pixlet-Go — o browser', url: 'https://github.com/MCAI14/Pixlet-Go', snippet: 'O navegador criado pelo Miguel, integrado no C_A OS.', category: 'Apps' },
-    { title: 'Pixlet Search API — documentação', url: 'https://mcai14.github.io/PixletWEBAPP/api/docs.html', snippet: 'API de pesquisa grátis e sem chave: índice Pixlet + Wikipedia + DuckDuckGo + Hacker News + Open Library.', category: 'Apps' },
+    { title: 'Pixlet Search API — documentação', url: 'https://mcai14.github.io/PixletWEBAPP/api/docs.html', snippet: 'API de pesquisa grátis e sem chave: índice Pixlet + Marginalia (web) + Wikipedia + DuckDuckGo + Hacker News + Open Library.', category: 'Apps' },
     { title: 'Minecraft', url: 'https://www.minecraft.net', snippet: 'O jogo oficial. Joga melhor com o C_A Launcher e o HUD C_A.', category: 'Minecraft' }
   ];
 
@@ -55,7 +56,7 @@
    * Relevância manda; a fonte é só um empurrão pequeno (Pixlet > DDG >
    * Wikipedia/SearXNG > HN > Open Library), por isso os resultados
    * misturam-se em vez de ficarem em blocos separados. */
-  var SOURCE_PRIOR = { 'Pixlet': 12, 'DuckDuckGo': 6, 'Wikipedia': 5, 'SearXNG': 5, 'Hacker News': 2, 'Open Library': 1 };
+  var SOURCE_PRIOR = { 'Pixlet': 12, 'Marginalia': 7, 'DuckDuckGo': 6, 'Wikipedia': 5, 'SearXNG': 5, 'Hacker News': 2, 'Open Library': 1 };
   function rankResults(results, q) {
     var ws = words(q), phrase = norm(q).trim();
     return (results || []).map(function (r, i) {
@@ -94,10 +95,13 @@
     } catch (err) { /* cache cheia: ignorar */ }
   }
 
-  function fetchJson(url) {
+  function fetchJson(url, timeoutMs, headers) {
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, config.timeoutMs) : null;
-    return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, timeoutMs || config.timeoutMs) : null;
+    var init = {};
+    if (ctrl) init.signal = ctrl.signal;
+    if (headers) init.headers = headers;
+    return fetch(url, init)
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .finally(function () { if (timer) clearTimeout(timer); });
   }
@@ -107,6 +111,30 @@
     return Promise.resolve(INDEX.map(function (d) {
       return { title: d.title, url: d.url, snippet: d.snippet, source: 'Pixlet', category: d.category, score: 100 + scoreText(q, d.title, d.snippet) };
     }).filter(function (d) { return !q || d.score > 100; }));
+  }
+
+  /* Marginalia Search — índice web independente (sites pessoais, texto,
+   * documentação), API pública sem chave nem conta, CORS aberto.
+   * Limite partilhado por todos os utilizadores da chave pública: pode
+   * responder 503/lento quando esgotado — as outras fontes continuam.
+   * Resultados licenciados CC-BY-NC-SA 4.0 (uso não comercial). */
+  function fromMarginalia(q, limit) {
+    /* Chave própria (grátis, não comercial, por email à Marginalia) via
+     * PixletSearch.configure({marginaliaKey:'...'}) — guardada só no
+     * browser de quem a põe, nunca embutida no código público. Sem chave,
+     * endpoint público partilhado com timeout curto (4s) para uma fonte
+     * lenta nunca travar a pesquisa toda. */
+    var key = config.marginaliaKey;
+    var url = key
+      ? 'https://api2.marginalia-search.com/search?query=' + encodeURIComponent(q) + '&count=' + Math.min(limit, 10)
+      : 'https://api.marginalia.nu/public/search/' + encodeURIComponent(q) + '?count=' + Math.min(limit, 10);
+    return fetchJson(url, key ? config.timeoutMs : 4000, key ? { 'API-Key': key } : null).then(function (j) {
+      return (j.results || []).filter(function (r) { return r.url && r.title; })
+        .map(function (r, i) {
+          return { title: r.title, url: r.url, snippet: r.description || '',
+                   source: 'Marginalia', category: 'Web', score: 70 - i };
+        });
+    });
   }
   function fromWikipedia(q, lang, limit) {
     var wiki = (lang === 'en' ? 'en' : 'pt') + '.wikipedia.org';
@@ -163,6 +191,7 @@
 
   var SOURCES = {
     pixlet: function (q, o) { return fromIndex(q); },
+    marginalia: function (q, o) { return fromMarginalia(q, o.limit); },
     wikipedia: function (q, o) { return fromWikipedia(q, o.lang, o.limit); },
     duckduckgo: function (q) { return fromDuckDuckGo(q); },
     hackernews: function (q, o) { return fromHackerNews(q, o.limit); },
