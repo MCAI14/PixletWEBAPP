@@ -1,4 +1,5 @@
-<!doctype html><html lang="pt"><head>
+<!doctype html><html lang="en"><head>
+<script src="i18n.js"></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pesquisa Pixlet</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#14213d;background:#f7faff}header{position:sticky;top:0;background:#fffffff0;backdrop-filter:blur(10px);padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #dbe6f5}
 .logo{font-size:30px;font-weight:900}.logo b{color:#0b5ed7}form{flex:1;display:flex;max-width:680px;background:#fff;border:2px solid #c9d8ee;border-radius:999px;padding:4px}input{flex:1;border:0;outline:0;padding:10px 14px;font-size:17px;min-width:0}button{border:0;background:#0b5ed7;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
@@ -71,8 +72,8 @@ function drawAI(resAll){
 }
 if(window.PixletAI)PixletAI.nanoAvailability().then(v=>{nanoState=v;if(v!=='unavailable')draw()}).catch(()=>{});
 function draw(){
-  document.querySelector('#tabs').innerHTML=tabs.map(t=>`<button aria-pressed="${t===tab}">${t}</button>`).join('');
-  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.textContent;draw()});
+  document.querySelector('#tabs').innerHTML=tabs.map(t=>`<button data-t="${t}" aria-pressed="${t===tab}">${t}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
   const resAll=rank(merged).filter(r=>!q||r.score>0);const num=new Map(resAll.map((r,i)=>[r.url,i+1]));let res=resAll.filter(r=>tab==='Tudo'||r.category===tab);drawAI(resAll);
   const nPix=res.filter(r=>r.source==='Pixlet').length, nWeb=res.length-nPix;
   let meta=res.length?res.length+' resultado(s) para “'+q+'” — '+nPix+' Pixlet + '+nWeb+' da web, misturados por relevância':'Sem resultados para “'+q+'”.';
@@ -89,7 +90,7 @@ document.querySelector('#f').onsubmit=e=>{e.preventDefault();location.search='?q
 /* Junta a API aos internos: mesma lista, sem duplicados (URL igual fica
    com a versão Pixlet e regista a outra fonte), ranking refeito no fim. */
 if(q&&window.PixletSearch){
-  PixletSearch.search(q,{limit:30,sources:['wikipedia','duckduckgo','hackernews','openlibrary']}).then(r=>{
+  PixletSearch.search(q,{lang:window.PIXLET_LANG||'en',limit:30,sources:['wikipedia','duckduckgo','hackernews','openlibrary']}).then(r=>{
     const seen=new Map(merged.map(x=>[norm(x.url).replace(/\/$/,''),x]));
     r.results.forEach(x=>{
       const k=norm(abs(x.url)).replace(/\/$/,'');

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
+<script src="i18n.js" data-pixlet-i18n="detect-only"></script>
 <link rel="icon" type="image/svg+xml" href="pixelcorp.svg">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -138,7 +139,7 @@ var PRODUCTS=[
 {ico:"🗿",cat:"ca",name:"C_A Totem",pt:"Datapack de Minecraft: um totem dourado que te salva da morte com poderes extra.",en:"Minecraft datapack: a golden totem that saves you from death with extra powers.",url:"https://github.com/JeronymusAnonymus/C_A-Launcher",brand:"C_A Studios"},
 {ico:"📺",cat:"ca",name:"Wiki C_A OS",pt:"Vídeos, guias e artigos por PC específico para instalar e usar o C_A OS.",en:"Videos, guides and per-PC articles to install and use C_A OS.",url:"https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html",brand:"C_A Studios"}
 ];
-var lang="pt",filter="all";
+var lang=(window.PIXLET_LANG==="pt"?"pt":"en"),filter="all";
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function render(){
   var q=document.getElementById("q").value.toLowerCase(),html="",n=0;
@@ -160,15 +161,22 @@ Array.prototype.forEach.call(document.querySelectorAll(".chip"),function(b){
     render();
   });
 });
-document.getElementById("lang").addEventListener("click",function(){
-  lang=lang==="pt"?"en":"pt";
+function applyLang(){
   document.documentElement.lang=lang;
-  this.textContent=lang==="pt"?"EN":"PT";
+  document.getElementById("lang").textContent=lang==="pt"?"EN":"PT";
+  document.title=lang==="pt"?"Pixel Corporation — dona da C_A Studios":"Pixel Corporation — owner of C_A Studios";
+  var md=document.querySelector('meta[name="description"]');
+  if(md)md.setAttribute("content",lang==="pt"?"Pixel Corporation é a empresa-mãe da C_A Studios: C_A OS, C_A Launcher, Pixlet, Pixlet-Go, Pixpixelgram, PixelCloud, Pode e jogos.":"Pixel Corporation is the parent company of C_A Studios: C_A OS, C_A Launcher, Pixlet, Pixlet-Go, Pixpixelgram, PixelCloud, Pode and games.");
   Array.prototype.forEach.call(document.querySelectorAll("[data-pt]"),function(el){el.textContent=el.getAttribute("data-"+lang)});
   document.getElementById("q").placeholder=lang==="pt"?"🔎 Procurar produto…":"🔎 Search products…";
   render();
+}
+document.getElementById("lang").addEventListener("click",function(){
+  lang=lang==="pt"?"en":"pt";
+  if(window.PixletI18n)window.PixletI18n.setLang(lang,false);
+  applyLang();
 });
-render();
+applyLang();
 </script>
 </body>
 </html>

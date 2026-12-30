@@ -1,4 +1,5 @@
-<!doctype html><html lang="pt"><head>
+<!doctype html><html lang="en"><head>
+<script src="i18n.js"></script>
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pixlet — Pesquisa, Loja e C_A OS</title><meta name="description" content="Pixlet: motor de pesquisa do ecossistema C_A, loja de apps e o C_A OS. Rápido, grátis e sem rastreio.">
 <style>
@@ -53,7 +54,7 @@ let r=JSON.parse(localStorage.pixletRecent||'[]');r=[v,...r.filter(x=>x!==v)].sl
 const urls={google:'https://www.google.com/search?q=',bing:'https://www.bing.com/search?q=',duckduckgo:'https://duckduckgo.com/?q=',pixlet:'search-results.html?q='};
 location.href=urls[engine]+encodeURIComponent(v)};
 $('#voice').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return alert('Voz não suportada neste browser.');
-const r=new R();r.lang='pt-PT';r.onresult=e=>{q.value=e.results[0][0].transcript;$('#f').requestSubmit()};r.start()};
+const r=new R();r.lang=(window.PIXLET_LANG==='pt'?'pt-PT':'en-US');r.onresult=e=>{q.value=e.results[0][0].transcript;$('#f').requestSubmit()};r.start()};
 const ads=[['O teu PC velho, novo outra vez.','C_A OS: rápido, bonito, com Minecraft integrado e modo Como o Windows.','https://jeronymusanonymus.github.io/caoatrevido_os/','Descobrir o C_A OS →'],
 ['Minecraft, mas mais rápido.','C_A Launcher com Turbo, Hub de portais e mods que se arranjam sozinhos.','https://github.com/JeronymusAnonymus/C_A-Launcher/releases','Descarregar o Launcher →'],
 ['Aprende tudo, em vídeo.','Wiki do C_A OS: tutoriais, guias por PC e ajuda passo a passo.','https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html','Abrir a Wiki →']];
