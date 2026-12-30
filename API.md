@@ -70,17 +70,23 @@ Documentação com demo ao vivo: `api/docs.html`.
 
 Os resultados internos (índice Pixlet) e os da API/web vêm **fundidos numa lista única**, ordenados por relevância do texto (título > resumo, frase exata e cobertura das palavras contam) com um pequeno empurrão por fonte (Pixlet > Marginalia > DuckDuckGo > Wikipedia/SearXNG > Hacker News > Open Library). Um resultado web muito relevante pode passar à frente de um interno fraco — não há blocos separados. `PixletSearch.rank(results, query)` expõe o mesmo ranking para fundires os teus próprios resultados com os da API.
 
-## IA na pesquisa (PixletAI v1.0.0) ✨
+## IA na pesquisa (PixletAI v1.2.0) ✨
 
 A página de resultados tem um cartão **“Resposta IA”** com fontes citadas
-`[n]`, perguntas seguintes e botão para desligar. Três camadas, honestas —
+`[n]`, perguntas seguintes, conversa com contexto e botão para desligar.
+**A Puter é o fornecedor predefinido**: com sessão Puter iniciada, a resposta
+é pedida automaticamente (uma só chamada, depois de juntar as fontes da web;
+o resumo local aparece logo enquanto espera). Sem sessão Puter, nunca abre
+popup sozinha — mostra o resumo local e um botão de um clique para entrar, e
+a partir daí fica automático. Dá para mudar o fornecedor (local/Nano) ou
+desligar; a escolha fica guardada no aparelho. Três camadas, honestas —
 **não existe API LLM verdadeiramente grátis e ilimitada sem chave/conta**:
 
 | Camada | Custo/chave | Privacidade | Limites |
 |---|---|---|---|
 | **Resumo IA local** (`PixletAI.answerLocal`) | Grátis, sem chave | Nada sai do aparelho | Extrativo: escolhe/ordena frases reais dos resultados (não é um LLM, não inventa) |
 | **IA do browser** (Gemini Nano, Prompt API) | Grátis, sem chave | Corre no aparelho | Só Chrome desktop recente c/ hardware capaz; 1ª vez pode descarregar o modelo — só com clique |
-| **IA Puter** (`PixletAI.askPuter`, opcional) | Grátis p/ a Pixlet, sem chave | Pergunta + resumos das fontes vão para a Puter | Modelo *user-pays*: conta Puter de quem pergunta e os limites dela; script só carrega após clique |
+| **IA Puter** (`PixletAI.askPuter`, **predefinido**) | Grátis p/ a Pixlet, sem chave | Pergunta + resumos das fontes vão para a Puter | Modelo *user-pays*: conta Puter de quem pergunta e os limites dela; automático com sessão iniciada, um clique para entrar na primeira vez |
 
 ```html
 <script src="https://mcai14.github.io/PixletWEBAPP/api/pixlet-ai.js"></script>
@@ -88,7 +94,11 @@ A página de resultados tem um cartão **“Resposta IA”** com fontes citadas
   const r = await PixletSearch.search('como instalar o C_A OS');
   const a = PixletAI.answerLocal('como instalar o C_A OS', r.results);
   // a.text com citações [n], a.sources, a.followUps, a.intent
-  // opcional: await PixletAI.askNano(q, r.results) / askPuter(q, r.results)
+  // predefinido (automatico so com sessao Puter; sem sessao, erro
+  // code 'puter-sign-in' e nenhum popup):
+  const p = await PixletAI.askPuter(q, r.results, {requireSignedIn:true});
+  // a partir de um clique: {signIn:true}; conversa: {history, signIn:true}
+  // alternativa: await PixletAI.askNano(q, r.results)
 </script>
 ```
 

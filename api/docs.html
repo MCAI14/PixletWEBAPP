@@ -31,7 +31,8 @@
 <table><tr><th>Camada</th><th>Chave?</th><th>Como</th></tr>
 <tr><td>Resumo IA local</td><td>Não</td><td>Extrativo, no aparelho: frases reais dos resultados, sem enviar nada</td></tr>
 <tr><td>IA do browser (Gemini Nano)</td><td>Não</td><td>LLM no aparelho, só Chrome desktop capaz; download do modelo só com clique</td></tr>
-<tr><td>IA Puter (opcional)</td><td>Não</td><td>LLM na cloud, conta Puter de quem pergunta (<em>user-pays</em>); só após clique</td></tr></table>
+<tr><td>IA Puter (predefinido)</td><td>Não</td><td>LLM na cloud, conta Puter de quem pergunta (<em>user-pays</em>); automático com sessão Puter iniciada, um clique para entrar na primeira vez</td></tr></table>
+<p><strong>Puter por defeito:</strong> nos resultados, a Resposta IA pergunta à Puter automaticamente quando já tens sessão Puter iniciada. Sem sessão, nunca abre popup sozinha — mostra o resumo local e um botão de um clique para entrar; depois disso fica automático. Podes mudar para resumo local/IA do browser ou desligar, e a escolha fica guardada.</p>
 <pre><code>&lt;script src="https://mcai14.github.io/PixletWEBAPP/api/pixlet-ai.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   const a = PixletAI.answerLocal(pergunta, resultados);

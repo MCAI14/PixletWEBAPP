@@ -128,9 +128,23 @@
     'A pensar…': 'Thinking…', 'A perguntar…': 'Asking…',
     '🧠 IA do browser (grátis, privado)': '🧠 Browser AI (free, private)',
     '☁️ Perguntar à IA Puter (grátis, conta Puter)': '☁️ Ask Puter AI (free, Puter account)',
+    '☁️ Puter (predefinido)': '☁️ Puter (default)',
+    '☁️ Entrar na Puter e perguntar (predefinido)': '☁️ Sign in to Puter and ask (default)',
+    '☁️ Perguntar outra vez à Puter (predefinido)': '☁️ Ask Puter again (default)',
+    'A perguntar à Puter…': 'Asking Puter…',
+    '🏠 Resumo local': '🏠 Local summary',
+    'Desligada. Ao ligar, a Puter é o fornecedor predefinido.':
+      'Turned off. When you turn it on, Puter is the default provider.',
+    '☁️ A perguntar à Puter (predefinido)… fica o resumo local enquanto espera.':
+      '☁️ Asking Puter (default)… the local summary stays while you wait.',
+    '☁️ A Puter é o fornecedor predefinido. Entra uma vez e as próximas respostas são automáticas. A pergunta e os resumos das fontes vão para a tua conta Puter.':
+      '☁️ Puter is the default provider. Sign in once and the next answers are automatic. The question and source summaries go to your Puter account.',
+    '☁️ Puter predefinido: a juntar as fontes da web antes de perguntar (uma só chamada).':
+      '☁️ Puter by default: gathering the web sources before asking (one call only).',
     'Voltar ao resumo local': 'Back to the local summary',
     'IA do browser (Gemini Nano, no aparelho)': 'Browser AI (Gemini Nano, on-device)',
     'IA via Puter (cloud)': 'AI via Puter (cloud)',
+    'IA via Puter (predefinido)': 'AI via Puter (default)',
     'Resumo IA local (no aparelho, sem chave)': 'Local AI summary (on-device, no key)',
     'A rede social de fotos da C_A Studios: feed, stories, reels e mensagens.':
       'The C_A Studios photo social network: feed, stories, reels and messages.',
@@ -460,8 +474,14 @@
     'LLM no aparelho, só Chrome desktop capaz; download do modelo só com clique':
       'On-device LLM, capable desktop Chrome only; model download only on click',
     'IA Puter (opcional)': 'Puter AI (optional)',
+    'IA Puter (predefinido)': 'Puter AI (default)',
     'LLM na cloud, conta Puter de quem pergunta (': 'Cloud LLM, on the asker’s Puter account (',
     '); só após clique': '); only after a click',
+    '); automático com sessão Puter iniciada, um clique para entrar na primeira vez':
+      '); automatic once signed in to Puter, one click to sign in the first time',
+    'Puter por defeito:': 'Puter by default:',
+    'nos resultados, a Resposta IA pergunta à Puter automaticamente quando já tens sessão Puter iniciada. Sem sessão, nunca abre popup sozinha — mostra o resumo local e um botão de um clique para entrar; depois disso fica automático. Podes mudar para resumo local/IA do browser ou desligar, e a escolha fica guardada.':
+      'in the results, the AI Answer asks Puter automatically once you are signed in to Puter. Signed out, it never opens a popup by itself — it shows the local summary and a one-click sign-in button; after that it is automatic. You can switch to the local summary/browser AI or turn it off, and the choice is saved.',
     'A IA pode enganar-se — confirma sempre nas fontes citadas.':
       'AI can be wrong — always check the cited sources.',
     'Ranking unificado:': 'Unified ranking:',
