@@ -1,8 +1,43 @@
-# Pixlet Search API 🔎 — grátis, sem chave
+# Pixlet API 🔎✨ — todas as APIs juntas, grátis, sem chave
 
-API de pesquisa da Pixlet para qualquer site/app usar: **sem chave, sem conta,
-sem pagar**. Junta o índice próprio Pixlet (ecossistema C_A) com APIs
-públicas que não pedem chave.
+**A junção de todas as APIs da Pixlet cria a API Pixlet (v2.0.0):** uma só
+tag, uma só chamada, e tens pesquisa em todas as fontes + Resposta IA.
+
+```html
+<script src="https://mcai14.github.io/PixletWEBAPP/api/pixlet.js"></script>
+<script>
+  const r = await Pixlet.ask('como instalar o C_A OS');
+  // r.results  -> todas as fontes, ranking único
+  // r.answer   -> Resposta IA (Puter por defeito) com fontes citadas [n]
+  const s = await Pixlet.search('minecraft');   // só pesquisa
+  const g = await Pixlet.suggest('mine');       // sugestões
+  const c = Pixlet.chat();                      // continuar a conversa
+  await c.ask('o que é o C_A OS?');
+  await c.ask('e como instalo?');               // com contexto
+</script>
+```
+
+`pixlet.js` carrega sozinho os módulos irmãos (`pixlet-search.js` +
+`pixlet-ai.js`) da mesma pasta — não precisas de mais nenhuma tag.
+Opções de `Pixlet.ask(query, opts)`: `lang` (`'pt'`/`'en'`; por defeito
+segue a língua da página/browser), `limit`, `sources`, `provider`
+(`'puter'` predefinido | `'local'` | `'nano'` | `'off'`), `signIn`
+(só a partir de um clique — sem sessão Puter e sem clique, nunca abre
+popup: devolve o resumo local com `needsSignIn: true`), `history`,
+`onLocal(answer)` (resumo instantâneo enquanto a Puter pensa) e
+`onProgress`. Se o fornecedor falhar, cai para o resumo local e diz
+porquê em `r.fallback`; o estado de cada fonte vem em `r.sourceStatus`.
+`Pixlet.configure({provider, lang, searxng, marginaliaKey})`,
+`Pixlet.sources()` e `Pixlet.describe()` completam a API; descrição
+legível por máquinas em `api/pixlet.json`. Em Node 18+, põe os três
+ficheiros na mesma pasta e `require('./pixlet.js')` (Puter/Nano são de
+browser; em Node a resposta IA é o resumo local).
+
+O que está junto: **pesquisa** — índice Pixlet + Marginalia (web) +
+Wikipedia + DuckDuckGo + Hacker News + Open Library (+ SearXNG teu);
+**IA** — Puter por defeito + resumo local privado + Gemini Nano.
+Sem chave, sem conta Pixlet, sem pagar à Pixlet. Os módulos separados
+(`PixletSearch`, `PixletAI`) continuam a funcionar como antes, abaixo.
 
 ## A verdade sobre "free unlimited"
 

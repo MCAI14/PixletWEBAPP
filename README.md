@@ -6,7 +6,7 @@ Motor de pesquisa e loja do ecossistema **C_A Studios**.
 - **Loja Pixlet** (`loja.html`): catálogo pesquisável por categoria, com detalhes de cada app — tudo grátis, botões para as páginas oficiais.
 - **Publicidade C_A OS**: cartões claramente identificados como publicidade da C_A Studios, rotativos e fecháveis (ficam escondidos o resto do dia). Sem rastreio.
 
-- **API de pesquisa grátis** (`api/pixlet-search.js` + `api/docs.html` + `API.md`): sem chave e sem conta — índice Pixlet (`api/index.json`) + Wikipedia, DuckDuckGo Instant Answers, Hacker News e Open Library, com cache local. Honesto: não existe API web geral verdadeiramente grátis e ilimitada; para web geral liga uma instância SearXNG tua.
+- **API Pixlet** (`api/pixlet.js` v2.0.0 + `api/pixlet.json` + `api/docs.html` + `API.md`): a junção de todas as APIs numa só — uma tag e `Pixlet.ask()` pesquisa em tudo (índice Pixlet + Marginalia web + Wikipedia + DuckDuckGo + Hacker News + Open Library, ranking único) e responde com IA (Puter por defeito, resumo local, Gemini Nano), com `Pixlet.chat()` para continuar a conversa. Sem chave e sem conta Pixlet. Honesto: não existe API web/LLM verdadeiramente grátis e ilimitada; para web geral liga uma instância SearXNG tua.
 
 - **Modo browser antigo** (`old-browser.js` + `lite.html`): se o browser for muito antigo (IE, Chrome <80, Firefox <75, Safari <13 ou sem fetch/CSS moderno), o Pixlet abre a **versão leve**, que funciona sem JavaScript moderno. `?modern=1` volta ao site normal, `?lite=1` força a leve.
 

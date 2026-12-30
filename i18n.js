@@ -439,6 +439,9 @@
     'Pixlet · C_A Studios · Pesquisa sem rastreio.': 'Pixlet · C_A Studios · Search with no tracking.',
     /* API docs */
     'Pixlet Search API — grátis, sem chave': 'Pixlet Search API — free, no key',
+    'Pixlet API — todas juntas, grátis, sem chave': 'Pixlet API — all joined, free, no key',
+    'Todas as APIs juntas numa só — grátis, sem chave, sem conta.': 'Every API joined into one — free, no key, no account.',
+    '🚀 Uma só chamada': '🚀 One single call',
     'Grátis, sem chave, sem conta.': 'Free, no key, no account.',
     'Junta o índice próprio Pixlet (ecossistema C_A) com APIs públicas que não pedem chave: Wikipedia, DuckDuckGo Instant Answers, Hacker News e Open Library.':
       'Combines Pixlet’s own index (C_A ecosystem) with public APIs that need no key: Wikipedia, DuckDuckGo Instant Answers, Hacker News and Open Library.',
