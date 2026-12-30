@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="i18n.js" data-pixlet-i18n="detect-only"></script>
+<link rel="icon" type="image/svg+xml" href="ca-studios.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C_A Studios — C_A OS, C_A Launcher and Minecraft creations</title>
+<meta name="description" content="C_A Studios is the studio behind C_A OS, C_A Launcher, the Minecraft HUD, datapacks and Cao_Atrevido games and videos. Part of Pixel Corporation.">
+<meta property="og:title" content="C_A Studios">
+<meta property="og:description" content="The studio behind C_A OS and C_A Launcher. Free, made in Portugal, part of Pixel Corporation.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#070812;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--txt:#f4f5ff;--mut:#a8abc4;--a:#7c5cff;--b:#00d4ff;--c:#ff9f2e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(700px 420px at 15% -5%,rgba(255,159,46,.28),transparent 60%),radial-gradient(700px 420px at 90% 0,rgba(124,92,255,.32),transparent 60%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,auto,34px 34px,34px 34px}
+a{color:var(--b)}header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,8,18,.78);border-bottom:1px solid var(--line)}
+.nav{max-width:1120px;margin:auto;display:flex;gap:14px;align-items:center;padding:12px 18px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:1.15rem;color:var(--txt);text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:9px}
+.nav nav{display:flex;gap:16px;margin-left:auto;flex-wrap:wrap;align-items:center}.nav nav a{color:var(--mut);text-decoration:none;font-weight:650}.nav nav a:hover{color:#fff}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 14px;font-weight:750}
+main{max-width:1120px;margin:auto;padding:0 18px 70px}.hero{padding:74px 0 44px;text-align:center}
+.eyebrow{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;color:var(--mut);font-weight:700}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);line-height:1.02;margin:22px 0 14px;letter-spacing:-.03em}
+.grad{background:linear-gradient(92deg,var(--c),var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;margin:auto;color:var(--mut);font-size:1.18rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:800;text-decoration:none;border:1px solid var(--line);color:var(--txt);background:var(--card)}
+.btn.primary{background:linear-gradient(92deg,var(--a),var(--b));color:#fff;border:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:44px 0 10px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px;text-align:center}
+.stat b{display:block;font-size:1.9rem}.stat span{color:var(--mut);font-weight:650}
+section{margin-top:56px}h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mut);max-width:760px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px}
+.card .ico{font-size:38px}.card h3{margin:10px 0 6px;font-size:1.25rem}.card p{color:var(--mut);margin:0 0 14px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.pill{border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:700;color:var(--mut)}
+.go{font-weight:800;text-decoration:none}
+.timeline{display:grid;gap:0}.timeline div{border-left:3px solid var(--a);padding:6px 0 18px 20px;position:relative}
+.timeline b{color:var(--c)}.timeline p{margin:4px 0 0;color:var(--mut)}
+.note{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:28px 18px;text-align:center;color:var(--mut)}
+footer a{color:var(--mut);font-weight:650}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="logo" href="ca-studios.html"><img src="ca-studios.svg" alt="">C_A Studios</a>
+<nav>
+<a href="#products" data-pt="Produtos" data-en="Products">Products</a>
+<a href="#story" data-pt="História" data-en="Story">Story</a>
+<a href="pixelcorp.html">Pixel Corporation</a>
+<a href="index.html">Pixlet</a>
+<button id="lang" type="button" aria-label="Switch language / Mudar idioma">PT</button>
+</nav>
+</div></header>
+<main>
+<div class="hero">
+<span class="eyebrow" data-pt="🐶 Estúdio da Pixel Corporation" data-en="🐶 A Pixel Corporation studio">🐶 A Pixel Corporation studio</span>
+<h1>C_A <span class="grad">Studios</span></h1>
+<p class="lead" data-pt="Criamos o C_A OS, o C_A Launcher e criações Minecraft — software grátis, feito em Portugal, com o Cao_Atrevido como cara do estúdio." data-en="We create C_A OS, C_A Launcher and Minecraft creations — free software, made in Portugal, with Cao_Atrevido as the face of the studio.">We create C_A OS, C_A Launcher and Minecraft creations — free software, made in Portugal, with Cao_Atrevido as the face of the studio.</p>
+<div class="cta">
+<a class="btn primary" href="https://jeronymusanonymus.github.io/caoatrevido_os/" data-pt="💻 Conhecer o C_A OS" data-en="💻 Discover C_A OS">💻 Discover C_A OS</a>
+<a class="btn" href="https://github.com/JeronymusAnonymus/C_A-Launcher" data-pt="🎮 C_A Launcher" data-en="🎮 C_A Launcher">🎮 C_A Launcher</a>
+<a class="btn" href="pixelcorp.html" data-pt="🏢 Empresa-mãe" data-en="🏢 Parent company">🏢 Parent company</a>
+</div>
+<div class="stats">
+<div class="stat"><b>27.12.54</b><span data-pt="versão atual do C_A OS" data-en="current C_A OS version">current C_A OS version</span></div>
+<div class="stat"><b>89</b><span data-pt="apps na Loja do C_A OS" data-en="apps in the C_A OS Store">apps in the C_A OS Store</span></div>
+<div class="stat"><b>3.1.0</b><span data-pt="C_A Launcher" data-en="C_A Launcher">C_A Launcher</span></div>
+<div class="stat"><b>100%</b><span data-pt="grátis" data-en="free">free</span></div>
+</div>
+</div>
+
+<section id="products">
+<h2 data-pt="O que fazemos" data-en="What we make">What we make</h2>
+<p class="sub" data-pt="Do sistema operativo ao Minecraft: tudo grátis, honesto sobre o que já está provado e o que ainda está em testes." data-en="From the operating system to Minecraft: everything free, honest about what is proven and what is still being tested.">From the operating system to Minecraft: everything free, honest about what is proven and what is still being tested.</p>
+<div class="grid">
+<article class="card"><div class="ico">💻</div><h3>C_A OS</h3>
+<p data-pt="Sistema operativo Linux (base Debian) com ambiente Liquid Glass, Modo Como o Windows, Modo Fácil, Loja com 89 apps e instalação fácil — ISO grátis com setup.exe." data-en="Linux operating system (Debian-based) with a Liquid Glass desktop, Like-Windows mode, Easy mode, a Store with 89 apps and easy install — free ISO with setup.exe.">Linux operating system (Debian-based) with a Liquid Glass desktop, Like-Windows mode, Easy mode, a Store with 89 apps and easy install — free ISO with setup.exe.</p>
+<div class="meta"><span class="pill" data-pt="Grátis" data-en="Free">Free</span><span class="pill">Beta</span></div>
+<a class="go" href="https://jeronymusanonymus.github.io/caoatrevido_os/" data-pt="Abrir o site do C_A OS →" data-en="Open the C_A OS website →">Open the C_A OS website →</a></article>
+
+<article class="card"><div class="ico">🎮</div><h3>C_A Launcher</h3>
+<p data-pt="Launcher de Minecraft nativo e open source (MIT): perfis, importação de modpacks, Hub C_A com portais, mods que se corrigem sozinhos, Turbo FPS e HUD opcional. Sem instalar Python." data-en="Native, open-source (MIT) Minecraft launcher: profiles, modpack import, Hub C_A portals, self-fixing mods, Turbo FPS and an optional HUD. No Python install needed.">Native, open-source (MIT) Minecraft launcher: profiles, modpack import, Hub C_A portals, self-fixing mods, Turbo FPS and an optional HUD. No Python install needed.</p>
+<div class="meta"><span class="pill" data-pt="Grátis" data-en="Free">Free</span><span class="pill">MIT</span><span class="pill">Windows · Linux</span></div>
+<a class="go" href="https://github.com/JeronymusAnonymus/C_A-Launcher" data-pt="Ver no GitHub →" data-en="View on GitHub →">View on GitHub →</a></article>
+
+<article class="card"><div class="ico">📺</div><h3 data-pt="Wiki e vídeos" data-en="Wiki and videos">Wiki and videos</h3>
+<p data-pt="Guias de instalação e uso do C_A OS, vídeos e artigos por PC — e os Shorts do canal Cao_Atrevido." data-en="C_A OS install and usage guides, videos and per-PC articles — plus the Cao_Atrevido channel Shorts.">C_A OS install and usage guides, videos and per-PC articles — plus the Cao_Atrevido channel Shorts.</p>
+<div class="meta"><span class="pill" data-pt="Grátis" data-en="Free">Free</span></div>
+<a class="go" href="https://jeronymusanonymus.github.io/caoatrevido_os/wiki.html" data-pt="Abrir a Wiki →" data-en="Open the Wiki →">Open the Wiki →</a></article>
+
+<article class="card"><div class="ico">🗿</div><h3>C_A Totem</h3>
+<p data-pt="Datapack de Minecraft: um totem dourado empilhável que te salva da morte com poderes extra." data-en="Minecraft datapack: a stackable golden totem that saves you from death with extra powers.">Minecraft datapack: a stackable golden totem that saves you from death with extra powers.</p>
+<div class="meta"><span class="pill">Minecraft</span><span class="pill" data-pt="Grátis" data-en="Free">Free</span></div>
+<a class="go" href="https://github.com/JeronymusAnonymus/C_A-Launcher" data-pt="Datapacks no Launcher →" data-en="Datapacks in the Launcher →">Datapacks in the Launcher →</a></article>
+
+<article class="card"><div class="ico">🐶</div><h3 data-pt="Jogos Cao_Atrevido" data-en="Cao_Atrevido games">Cao_Atrevido games</h3>
+<p data-pt="Aventuras, zombies e tacos: os jogos do Cao_Atrevido feitos em MakeCode e na web." data-en="Adventures, zombies and tacos: Cao_Atrevido games made in MakeCode and on the web.">Adventures, zombies and tacos: Cao_Atrevido games made in MakeCode and on the web.</p>
+<div class="meta"><span class="pill" data-pt="Grátis" data-en="Free">Free</span></div>
+<a class="go" href="https://github.com/MCAI14?tab=repositories" data-pt="Ver projetos →" data-en="See projects →">See projects →</a></article>
+
+<article class="card"><div class="ico">🌐</div><h3 data-pt="Ecossistema Pixel" data-en="Pixel ecosystem">Pixel ecosystem</h3>
+<p data-pt="A C_A Studios faz parte da Pixel Corporation, ao lado do Pixlet (pesquisa e API grátis), Pixlet-Go, Pixpixelgram e PixelCloud." data-en="C_A Studios is part of Pixel Corporation, alongside Pixlet (search and free API), Pixlet-Go, Pixpixelgram and PixelCloud.">C_A Studios is part of Pixel Corporation, alongside Pixlet (search and free API), Pixlet-Go, Pixpixelgram and PixelCloud.</p>
+<div class="meta"><span class="pill">Pixel Corporation</span></div>
+<a class="go" href="pixelcorp.html" data-pt="Conhecer a Pixel Corporation →" data-en="Meet Pixel Corporation →">Meet Pixel Corporation →</a></article>
+</div>
+</section>
+
+<section id="story">
+<h2 data-pt="A nossa história" data-en="Our story">Our story</h2>
+<p class="sub" data-pt="Começou como brincadeira de Minecraft. Hoje é um sistema operativo a sério — sem deixar de ser divertido." data-en="It started as Minecraft fun. Today it is a real operating system — without stopping being fun.">It started as Minecraft fun. Today it is a real operating system — without stopping being fun.</p>
+<div class="timeline">
+<div><b>2025</b><p data-pt="MIROBOTS: os primeiros desktops e um kernel de hobby em Rust — o antepassado do C_A OS." data-en="MIROBOTS: the first desktops and a hobby Rust kernel — the ancestor of C_A OS.">MIROBOTS: the first desktops and a hobby Rust kernel — the ancestor of C_A OS.</p></div>
+<div><b>2026</b><p data-pt="Nasce a C_A Studios: o C_A OS torna-se um Linux a sério (base Debian), chega o C_A Launcher e a Pixel Corporation passa a ser a empresa-mãe do estúdio." data-en="C_A Studios is born: C_A OS becomes a real Linux (Debian-based), C_A Launcher arrives, and Pixel Corporation becomes the studio's parent company.">C_A Studios is born: C_A OS becomes a real Linux (Debian-based), C_A Launcher arrives, and Pixel Corporation becomes the studio's parent company.</p></div>
+<div><b data-pt="Hoje" data-en="Today">Today</b><p data-pt="C_A OS 27.12.54, Launcher 3.1.0, sites em inglês por defeito para o mundo inteiro — e à procura de testadores da ISO (beta)." data-en="C_A OS 27.12.54, Launcher 3.1.0, websites in English by default for the whole world — and looking for ISO testers (beta).">C_A OS 27.12.54, Launcher 3.1.0, websites in English by default for the whole world — and looking for ISO testers (beta).</p></div>
+</div>
+</section>
+
+<section>
+<h2 data-pt="Contacto" data-en="Contact">Contact</h2>
+<div class="note">
+<p data-pt="Apoio e parcerias através da Pixel Corporation:" data-en="Support and partnerships through Pixel Corporation:">Support and partnerships through Pixel Corporation:</p>
+<p><a href="mailto:pixelcorporation24@outlook.com">pixelcorporation24@outlook.com</a> · <a href="pixelcorp.html">Pixel Corporation</a> · <a href="index.html">Pixlet</a></p>
+</div>
+</section>
+</main>
+<footer>
+<p><strong>C_A Studios</strong> · <span data-pt="parte da Pixel Corporation" data-en="part of Pixel Corporation">part of Pixel Corporation</span> · <span data-pt="Feito em Portugal 🇵🇹" data-en="Made in Portugal 🇵🇹">Made in Portugal 🇵🇹</span></p>
+<p data-pt="Minecraft é uma marca da Mojang/Microsoft; a C_A Studios não é afiliada à Mojang nem à Microsoft." data-en="Minecraft is a trademark of Mojang/Microsoft; C_A Studios is not affiliated with Mojang or Microsoft.">Minecraft is a trademark of Mojang/Microsoft; C_A Studios is not affiliated with Mojang or Microsoft.</p>
+</footer>
+<script>
+var lang=(window.PixletI18n&&window.PixletI18n.getLang&&window.PixletI18n.getLang())||((navigator.language||"en").toLowerCase().indexOf("pt")===0?"pt":"en");
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.getElementById("lang").textContent=lang==="pt"?"EN":"PT";
+  document.title=lang==="pt"?"C_A Studios — C_A OS, C_A Launcher e criações Minecraft":"C_A Studios — C_A OS, C_A Launcher and Minecraft creations";
+  var md=document.querySelector('meta[name="description"]');
+  if(md)md.setAttribute("content",lang==="pt"?"A C_A Studios é o estúdio do C_A OS, do C_A Launcher, do HUD Minecraft, de datapacks e dos jogos e vídeos Cao_Atrevido. Parte da Pixel Corporation.":"C_A Studios is the studio behind C_A OS, C_A Launcher, the Minecraft HUD, datapacks and Cao_Atrevido games and videos. Part of Pixel Corporation.");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pt]"),function(el){el.textContent=el.getAttribute("data-"+lang)});
+}
+document.getElementById("lang").addEventListener("click",function(){
+  lang=lang==="pt"?"en":"pt";
+  if(window.PixletI18n)window.PixletI18n.setLang(lang,false);
+  applyLang();
+});
+applyLang();
+</script>
+</body>
+</html>
