@@ -5,7 +5,7 @@
 .logo{font-size:30px;font-weight:900}.logo b{color:#0b5ed7}form{flex:1;display:flex;max-width:680px;background:#fff;border:2px solid #c9d8ee;border-radius:999px;padding:4px}input{flex:1;border:0;outline:0;padding:10px 14px;font-size:17px;min-width:0}button{border:0;background:#0b5ed7;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
 main{max-width:820px;margin:auto;padding:22px 18px 60px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{background:#fff;color:#14213d;border:1px solid #c9d8ee}.tabs button[aria-pressed=true]{background:#14213d;color:#fff}
 .r{background:#fff;border:1px solid #e0eaf6;border-radius:18px;padding:18px;margin:12px 0}.r small{color:#0a7a42}.r h2{margin:5px 0;font-size:21px}.r p{color:#4b5b74;margin:5px 0}.tag{background:#eef5ff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700}
-.ad{background:linear-gradient(120deg,#14213d,#0b5ed7);color:#fff;border-radius:18px;padding:20px;margin:12px 0}.ad a{color:#fff;font-weight:800}.muted{color:#667}.ai{background:linear-gradient(135deg,#fff,#eef5ff);border:2px solid #bcd4f7;border-radius:20px;padding:18px;margin:12px 0}.ai h2{margin:0 0 8px;font-size:20px}.ai p{line-height:1.55}.ai .src{font-size:14px}.ai .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ai .row button,.ai .row a{background:#fff;color:#0b5ed7;border:1px solid #bcd4f7;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}.ai .row button:disabled{opacity:.55;cursor:wait}.ai .note{color:#667;font-size:13px}</style></head><body>
+.ad{background:linear-gradient(120deg,#14213d,#0b5ed7);color:#fff;border-radius:18px;padding:20px;margin:12px 0}.ad a{color:#fff;font-weight:800}.muted{color:#667}.ai{background:linear-gradient(135deg,#fff,#eef5ff);border:2px solid #bcd4f7;border-radius:20px;padding:18px;margin:12px 0}.ai h2{margin:0 0 8px;font-size:20px}.ai p{line-height:1.55}.ai .src{font-size:14px}.ai .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ai .row button,.ai .row a{background:#fff;color:#0b5ed7;border:1px solid #bcd4f7;border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}.ai .row button:disabled{opacity:.55;cursor:wait}.ai .note{color:#667;font-size:13px}.ai .chat{margin-top:14px;border-top:1px solid #dbe6f5;padding-top:12px}.ai .msg{max-width:88%;padding:9px 13px;border-radius:16px;margin:7px 0;line-height:1.45;white-space:pre-wrap;word-break:break-word}.ai .msg.user{margin-left:auto;background:#0b5ed7;color:#fff;border-bottom-right-radius:5px}.ai .msg.bot{background:#fff;border:1px solid #dbe6f5;border-bottom-left-radius:5px}.ai .chat form{display:flex;gap:8px;margin-top:10px;max-width:none}.ai .chat input{flex:1;border:1px solid #bcd4f7;border-radius:999px;padding:10px 14px;font-size:15px;min-width:0}.ai .chat .row{margin-top:8px}</style></head><body>
 <header><a class="logo" href="index.html" style="color:#14213d;text-decoration:none">Pix<b>let</b>.</a><form id="f"><input id="q" aria-label="Pesquisa"><button>Pesquisar</button></form><a href="loja.html">🛍️ Loja</a></header>
 <main><div class="tabs" id="tabs"></div><p class="muted" id="meta"></p><section id="ai" aria-live="polite"></section><div id="out"></div>
 <p class="muted">Não encontraste? <span id="web"></span> · <a href="api/docs.html">API de pesquisa grátis</a></p></main>
@@ -45,6 +45,33 @@ function rank(list){
 
 /* --- IA na pesquisa (PixletAI): resumo local instantaneo + Nano/Puter a pedido --- */
 let aiOn=localStorage.getItem('pixletAI')!=='off', aiBusy='', aiCustom=null, aiError='', nanoState='?';
+/* Continuar a conversa: historico guardado na sessao (por pesquisa),
+   Puter por defeito com contexto; se falhar, resumo local honesto. */
+const aiLang=()=>window.PIXLET_LANG==='en'?'en':'pt';
+const aiChatKey='pixletAIChat:'+q;
+let aiChat=[];try{aiChat=JSON.parse(sessionStorage.getItem(aiChatKey)||'[]')}catch(e){aiChat=[]}
+function aiChatSave(){try{sessionStorage.setItem(aiChatKey,JSON.stringify(aiChat.slice(-20)))}catch(e){}}
+function aiChatHtml(){
+  const en=aiLang()==='en';
+  return '<div class="chat"><strong>'+(en?'💬 Continue the conversation':'💬 Continua a conversa')+'</strong>'+
+   aiChat.map(m=>'<div class="msg '+(m.role==='user'?'user':'bot')+'">'+esc(m.text)+'</div>').join('')+
+   (aiBusy==='chat'?'<div class="msg bot">…</div>':'')+
+   '<form id="aiChatForm"><input id="aiChatInput" maxlength="500" autocomplete="off" placeholder="'+(en?'Ask a follow-up…':'Faz outra pergunta…')+'" '+(aiBusy?'disabled':'')+'><button '+(aiBusy?'disabled':'')+'>'+(en?'Send':'Enviar')+'</button></form>'+
+   '<p class="note">'+(en?'Follow-ups go to the Puter AI by default, with this conversation as context (your Puter account, within its limits). If Puter fails, you get the local summary.':'As perguntas seguintes vao para a IA Puter por defeito, com esta conversa como contexto (conta Puter tua, dentro dos limites dela). Se a Puter falhar, ficas com o resumo local.')+'</p>'+
+   (aiChat.length?'<div class="row"><button id="aiChatClear" type="button">'+(en?'New conversation':'Nova conversa')+'</button></div>':'')+'</div>';
+}
+function aiAskFollowUp(text,resAll){
+  text=String(text||'').trim().slice(0,500);if(!text||aiBusy)return;
+  const history=aiChat.slice();
+  aiChat.push({role:'user',text});aiChatSave();aiBusy='chat';aiError='';draw();
+  PixletAI.askPuter(text,resAll,history).then(r=>{
+    aiChat.push({role:'assistant',text:r.text});
+  }).catch(e=>{
+    const local=PixletAI.answerLocal(text,resAll);
+    aiChat.push({role:'assistant',text:(aiLang()==='en'?'(Puter failed: ':'(A Puter falhou: ')+e.message+(aiLang()==='en'?') Local summary: ':') Resumo local: ')+local.text});
+  }).finally(()=>{aiBusy='';aiChatSave();draw();
+    const inp=document.querySelector('#aiChatInput');if(inp)inp.focus()});
+}
 function aiSourcesHtml(a){return a.sources&&a.sources.length?'<p class="src"><strong>Fontes:</strong> '+a.sources.map(x=>'['+x.ref+'] <a href="'+esc(x.url)+'">'+esc(x.title||x.url)+'</a> ('+esc(x.source||'Web')+')').join(' · ')+'</p>':''}
 function drawAI(resAll){
   const el=document.querySelector('#ai');
@@ -62,13 +89,18 @@ function drawAI(resAll){
     '<button id="aiPuter" '+(aiBusy?'disabled':'')+'>'+(aiBusy==='puter'?'A perguntar…':'☁️ Perguntar à IA Puter (grátis, conta Puter)')+'</button>'+
     (aiCustom?'<button id="aiLocal">Voltar ao resumo local</button>':'')+
     '<button id="aiToggle">Desligar IA</button></div>'+
-    '<div class="row">'+(a.followUps||[]).map(f=>'<a href="?q='+encodeURIComponent(f)+'">'+esc(f)+'</a>').join('')+'</div></div>';
+    '<div class="row">'+(a.followUps||[]).map(f=>'<button class="aiFollow" data-f="'+esc(f)+'">'+esc(f)+'</button>').join('')+'</div>'+aiChatHtml()+'</div>';
   document.querySelector('#aiToggle').onclick=()=>{aiOn=false;localStorage.setItem('pixletAI','off');draw()};
   const bl=document.querySelector('#aiLocal');if(bl)bl.onclick=()=>{aiCustom=null;aiError='';draw()};
   const bp=document.querySelector('#aiPuter');if(bp)bp.onclick=()=>{aiBusy='puter';aiError='';draw();
     PixletAI.askPuter(q,resAll).then(r=>{aiCustom=r}).catch(e=>{aiError='Puter: '+e.message}).finally(()=>{aiBusy='';draw()})};
   const bn=document.querySelector('#aiNano');if(bn)bn.onclick=()=>{aiBusy='nano';aiError='';draw();
     PixletAI.askNano(q,resAll,pct=>{bn.textContent='A descarregar modelo IA… '+pct+'%'}).then(r=>{aiCustom=r}).catch(e=>{aiError='IA do browser: '+e.message}).finally(()=>{aiBusy='';draw()})};
+  document.querySelectorAll('.aiFollow').forEach(b=>b.onclick=()=>aiAskFollowUp(b.dataset.f,resAll));
+  const cf=document.querySelector('#aiChatForm');
+  if(cf)cf.onsubmit=e=>{e.preventDefault();aiAskFollowUp(document.querySelector('#aiChatInput').value,resAll)};
+  const cc=document.querySelector('#aiChatClear');
+  if(cc)cc.onclick=()=>{aiChat=[];aiChatSave();draw()};
 }
 if(window.PixletAI)PixletAI.nanoAvailability().then(v=>{nanoState=v;if(v!=='unavailable')draw()}).catch(()=>{});
 function draw(){
