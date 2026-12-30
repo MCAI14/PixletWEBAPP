@@ -182,8 +182,9 @@
       'The fast, beautiful operating system, with Minecraft built in, Microsoft Office and Solitaire, and a Like-Windows mode. Free.',
     'Descobrir e descarregar →': 'Discover and download →',
     'Ecossistema Pixel / C_A': 'Pixel / C_A ecosystem',
-    'As contas são separadas: a conta Pixlet (pontos e Premium) não é a conta C_A OS/PixelCloud, e o Pixpixelgram tem a sua. Ligar contas faz-se na conta C_A.':
-      'The accounts are separate: your Pixlet account (points and Premium) is not your C_A OS/PixelCloud account, and Pixpixelgram has its own. You link accounts in C_A Account.',
+    'Duas contas, com honestidade: a conta Pixlet (pontos e Premium Pixlet) é separada da conta C_A, que é a mesma no C_A OS, no Pixpixelgram e na PixelCloud. Ligar a Pixlet à conta C_A, de forma verificada, conta para o Premium do C_A: uma conta ligada (Pixlet ou USC) dá Premium Starter, as duas dão Premium.':
+      'Two accounts, honestly: your Pixlet account (points and Pixlet Premium) is separate from your C_A account, which is the same one on C_A OS, Pixpixelgram and PixelCloud. Linking Pixlet to your C_A account, verified, counts towards C_A Premium: one linked account (Pixlet or USC) gives Premium Starter, both give Premium.',
+    '🔗 Ligar conta Pixlet ↔ C_A': '🔗 Link Pixlet ↔ C_A account',
     '☁️ PixelCloud — a tua nuvem no C_A OS': '☁️ PixelCloud — your cloud on C_A OS',
     '🛍️ Loja do C_A OS': '🛍️ C_A OS Store',
     '💻 Conta C_A (ligar contas)': '💻 C_A Account (link accounts)',
@@ -194,8 +195,8 @@
     'Escolhe uma app da Loja do C_A OS e pede a instalação a partir daqui, com a tua':
       'Pick an app from the C_A OS Store and request its install from here, with your',
     'conta C_A': 'C_A account',
-    '(a mesma do C_A OS e da PixelCloud — não é a conta Pixlet).':
-      '(the same one as C_A OS and PixelCloud — not your Pixlet account).',
+    '(a mesma do C_A OS, do Pixpixelgram e da PixelCloud — não é a conta Pixlet).':
+      '(the same one as C_A OS, Pixpixelgram and PixelCloud — not your Pixlet account).',
     'Como funciona, sem truques:': 'How it works, no tricks:',
     'isto guarda um pedido': 'this saves a',
     'pendente': 'pending',
@@ -393,11 +394,49 @@
     'Atalhos': 'Shortcuts', '🔎 Pesquisar (+1 ponto)': '🔎 Search (+1 point)',
     '🛍️ Loja Pixlet': '🛍️ Pixlet Store',
     'Ecossistema e contas ligadas': 'Ecosystem and linked accounts',
-    'Esta é a tua': 'This is your', 'conta Pixlet': 'Pixlet account',
-    '(pontos e Premium Pixlet). A': '(Pixlet points and Premium). Your',
-    'é separada e é a mesma no C_A OS e na PixelCloud; o Pixpixelgram tem a sua própria conta. Entrar aqui não entra automaticamente nas outras — para ligares a conta Pixlet à conta C_A (e ganhares as vantagens de conta ligada no C_A OS), faz a ligação verificada na Conta C_A, onde inicias sessão nas duas para provar que são tuas.':
-      'is separate and is the same on C_A OS and PixelCloud; Pixpixelgram has its own account. Signing in here does not sign you in to the others automatically — to link your Pixlet account to your C_A account (and get the linked-account benefits on C_A OS), do the verified linking in C_A Account, where you sign in to both to prove they are yours.',
+    'Esta é a tua conta Pixlet (pontos e Premium Pixlet). A conta C_A é separada — e é a mesma no C_A OS, neste site, na app, no Pixpixelgram e na PixelCloud: o mesmo email e a mesma palavra-passe. Entrar aqui não entra automaticamente na conta C_A. Ligar as duas, de forma verificada, vale vantagens reais:':
+      'This is your Pixlet account (points and Pixlet Premium). Your C_A account is separate — and it is the same one on C_A OS, this site, the app, Pixpixelgram and PixelCloud: same email and password. Signing in here does not sign you in to your C_A account automatically. Linking the two, verified, is worth real benefits:',
+    'Pixlet: +1 ponto por pesquisa; 100 pontos = 3 dias de Premium Pixlet.':
+      'Pixlet: +1 point per search; 100 points = 3 days of Pixlet Premium.',
+    'Conta Pixlet ligada conta para o Premium do C_A: uma conta ligada (Pixlet ou USC) dá Premium Starter (perfil com nome e bio); as duas dão Premium (cor de destaque à tua escolha, nome colorido com selo Premium e o jogo pedra-papel-tesoura no terminal).':
+      'A linked Pixlet account counts towards C_A Premium: one linked account (Pixlet or USC) gives Premium Starter (profile with name and bio); both give Premium (accent colour of your choice, coloured name with a Premium badge and the rock-paper-scissors game in the terminal).',
+    'Uma só conta C_A no C_A OS, no Pixpixelgram (com as mesmas Mensagens) e na PixelCloud (5 MB por ficheiro, 25 MB no total).':
+      'One C_A account on C_A OS, Pixpixelgram (with the same Messages) and PixelCloud (5 MB per file, 25 MB in total).',
+    'Com a conta C_A, pede na Loja Pixlet a instalação remota das 89 apps da Loja do C_A OS; instalam quando o teu C_A OS arrancar e sincronizar.':
+      'With your C_A account, request remote installs of the 89 C_A OS Store apps from the Pixlet Store; they install when your C_A OS starts and syncs.',
+    'Ligar a conta C_A a esta conta Pixlet': 'Link your C_A account to this Pixlet account',
+    'Entra aqui com a tua conta C_A para provares que ela também é tua. A ligação verificada fica guardada na tua conta C_A (a mesma ligação que podes fazer na Conta C_A) e a sessão C_A é fechada nesta página logo a seguir. A palavra-passe vai só para o Firebase Authentication do projeto C_A; nunca fica guardada nesta página nem é enviada para o projeto Pixlet.':
+      'Sign in here with your C_A account to prove it is yours too. The verified link is saved on your C_A account (the same link you can make in C_A Account) and the C_A session is closed on this page right after. Your password goes only to Firebase Authentication in the C_A project; it is never stored on this page nor sent to the Pixlet project.',
+    'A confirmar as sessões…': 'Checking your sessions…',
+    'Ligar conta C_A': 'Link C_A account',
+    '📸 Pixpixelgram (conta C_A)': '📸 Pixpixelgram (C_A account)',
     '☁️ PixelCloud (conta C_A)': '☁️ PixelCloud (C_A account)',
+    'Os links externos abrem num separador novo, por isso esta página fica aqui para voltares. Sem rastreio: nada é enviado para os outros serviços só por abrires esta página; a ligação só acontece quando carregas em Ligar.':
+      'External links open in a new tab, so this page stays here for you to come back to. No tracking: nothing is sent to the other services just by opening this page; linking only happens when you press Link.',
+    'Entra primeiro na tua conta Pixlet (em cima) para poderes ligar a conta C_A.':
+      'Sign in to your Pixlet account first (above) so you can link your C_A account.',
+    'Ainda não ligaste a conta C_A a esta conta Pixlet.':
+      'You have not linked your C_A account to this Pixlet account yet.',
+    'Desligar conta C_A': 'Unlink C_A account',
+    'Ligar com esta sessão C_A': 'Link with this C_A session',
+    'A ligar as contas…': 'Linking the accounts…',
+    '✅ Contas ligadas! A ligação já conta para o Premium do C_A (uma conta ligada dá Premium Starter; Pixlet + USC dão Premium). A sessão C_A foi fechada nesta página.':
+      '✅ Accounts linked! The link already counts towards C_A Premium (one linked account gives Premium Starter; Pixlet + USC give Premium). The C_A session was closed on this page.',
+    'Conta C_A desligada desta conta Pixlet. A sessão C_A foi fechada nesta página.':
+      'C_A account unlinked from this Pixlet account. The C_A session was closed on this page.',
+    'Email ou palavra-passe da conta C_A incorretos. Confirma os dois e tenta outra vez.':
+      'C_A account email or password is incorrect. Check both and try again.',
+    'Esse email parece incompleto. Confirma e tenta outra vez.':
+      'That email does not look complete. Check it and try again.',
+    'Demasiadas tentativas. Espera alguns minutos e tenta outra vez.':
+      'Too many attempts. Wait a few minutes, then try again.',
+    'Sem ligação ao servidor. Verifica a internet e tenta outra vez.':
+      'No connection to the server. Check your internet and try again.',
+    'O servidor recusou guardar a ligação. Tenta outra vez; se continuar, faz a ligação na Conta C_A.':
+      'The server refused to save the link. Try again; if it keeps happening, link in C_A Account instead.',
+    'A ligação não funcionou. Tenta outra vez daqui a pouco.':
+      'Linking did not work. Try again in a moment.',
+    'Escreve a palavra-passe da conta C_A.': 'Enter your C_A account password.',
     '🔗 Conta C_A — ligar contas': '🔗 C_A Account — link accounts',
     '📲 Instalar apps no meu C_A OS': '📲 Install apps on my C_A OS',
     'Sem rastreio: estes são só links; nada é enviado para os outros serviços ao abrir esta página.':
@@ -545,6 +584,14 @@
     ['🌟 Premium ativo! Expira em ', '🌟 Premium active! Expires in '],
     [' dia(s).', ' day(s).'],
     [' · Loja C_A · Grátis', ' · C_A Store · Free'],
+    ['✅ Conta C_A ligada a esta conta Pixlet',
+     '✅ C_A account linked to this Pixlet account'],
+    ['. Já conta para o Premium do C_A.', '. It already counts towards C_A Premium.'],
+    ['⚠️ Esta conta C_A está ligada a outra conta Pixlet. Ligar aqui substitui essa ligação. ',
+     '⚠️ This C_A account is linked to a different Pixlet account. Linking here replaces that link. '],
+    ['Sessão C_A encontrada neste navegador', 'C_A session found in this browser'],
+    ['. Carrega para ligar sem escreveres a palavra-passe outra vez; a sessão C_A é fechada a seguir.',
+     '. Press to link without typing your password again; the C_A session is closed right after.'],
     [' · C_A Studios · Grátis', ' · C_A Studios · Free'],
     [' · C_A Studios', ' · C_A Studios']
   ];

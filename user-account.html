@@ -15,7 +15,11 @@ h1{margin:0;font-size:26px}.email{color:#5a6b84;margin:2px 0 0;word-break:break-
 .barra{height:12px;background:#f2e3bb;border-radius:999px;overflow:hidden;margin:14px 0 8px}.barra i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px;transition:width .4s}
 .muted{color:#5a6b84}.links{display:flex;gap:8px;flex-wrap:wrap}.links a{border:1px solid #c9d8ee;background:#fff;border-radius:999px;padding:9px 15px;font-weight:650;color:#14213d}
 .engines{display:flex;gap:8px;flex-wrap:wrap}.engines button[aria-pressed=true]{background:#14213d;color:#fff}
-.sair{color:#b42318;border-color:#f0c6c0}footer{padding:24px;text-align:center;color:#667}
+.sair{color:#b42318;border-color:#f0c6c0}
+.beneficios{margin:0 0 14px;padding-left:20px;line-height:1.55}
+form.ligar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+form.ligar input{flex:1;min-width:200px;padding:12px 16px;border-radius:999px;border:2px solid #c9d8ee;font-size:16px;font:inherit}
+.estado-ligacao{font-weight:700}.erro-ligacao{color:#b42318;font-weight:650}.ok-ligacao{color:#0a7a42;font-weight:650}footer{padding:24px;text-align:center;color:#667}
 </style><script src="old-browser.js"></script></head><body>
 <header><strong>🔎 Pixlet</strong><nav><a href="index.html">Pesquisar</a><a href="loja.html">🛍️ Loja</a><a href="https://mcai14.github.io/PixelCloud/">☁️ PixelCloud</a><a href="https://pixpixelgram.netlify.app">📸 Pixpixelgram</a><a href="pixelcorp.html">🏢 Pixel Corporation</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/aplicacoes.html">🛍️ Loja C_A</a><a href="https://jeronymusanonymus.github.io/caoatrevido_os/conta.html">💻 Conta C_A</a></nav></header>
 <main>
@@ -31,17 +35,31 @@ h1{margin:0;font-size:26px}.email{color:#5a6b84;margin:2px 0 0;word-break:break-
 <a href="index.html">🔎 Pesquisar (+1 ponto)</a><a href="loja.html">🛍️ Loja Pixlet</a>
 <a href="https://jeronymusanonymus.github.io/caoatrevido_os/">💻 C_A OS</a><a href="https://pixpixelgram.netlify.app">📸 Pixpixelgram</a></div></section>
 
-<section class="card" aria-labelledby="ecoTitulo"><h2 id="ecoTitulo" style="margin-top:0">Ecossistema e contas ligadas</h2>
-<p class="muted" style="margin-top:0">Esta é a tua <strong>conta Pixlet</strong> (pontos e Premium Pixlet). A <strong>conta C_A</strong> é separada e é a mesma no C_A OS e na PixelCloud; o Pixpixelgram tem a sua própria conta. Entrar aqui não entra automaticamente nas outras — para ligares a conta Pixlet à conta C_A (e ganhares as vantagens de conta ligada no C_A OS), faz a ligação verificada na Conta C_A, onde inicias sessão nas duas para provar que são tuas.</p>
+<section class="card" id="ligar" aria-labelledby="ecoTitulo"><h2 id="ecoTitulo" style="margin-top:0">Ecossistema e contas ligadas</h2>
+<p class="muted" style="margin-top:0">Esta é a tua conta Pixlet (pontos e Premium Pixlet). A conta C_A é separada — e é a mesma no C_A OS, neste site, na app, no Pixpixelgram e na PixelCloud: o mesmo email e a mesma palavra-passe. Entrar aqui não entra automaticamente na conta C_A. Ligar as duas, de forma verificada, vale vantagens reais:</p>
+<ul class="beneficios">
+<li>Pixlet: +1 ponto por pesquisa; 100 pontos = 3 dias de Premium Pixlet.</li>
+<li>Conta Pixlet ligada conta para o Premium do C_A: uma conta ligada (Pixlet ou USC) dá Premium Starter (perfil com nome e bio); as duas dão Premium (cor de destaque à tua escolha, nome colorido com selo Premium e o jogo pedra-papel-tesoura no terminal).</li>
+<li>Uma só conta C_A no C_A OS, no Pixpixelgram (com as mesmas Mensagens) e na PixelCloud (5 MB por ficheiro, 25 MB no total).</li>
+<li>Com a conta C_A, pede na Loja Pixlet a instalação remota das 89 apps da Loja do C_A OS; instalam quando o teu C_A OS arrancar e sincronizar.</li>
+</ul>
+<h3>Ligar a conta C_A a esta conta Pixlet</h3>
+<p class="muted">Entra aqui com a tua conta C_A para provares que ela também é tua. A ligação verificada fica guardada na tua conta C_A (a mesma ligação que podes fazer na Conta C_A) e a sessão C_A é fechada nesta página logo a seguir. A palavra-passe vai só para o Firebase Authentication do projeto C_A; nunca fica guardada nesta página nem é enviada para o projeto Pixlet.</p>
+<div id="ligacaoEstado" aria-live="polite"><p class="estado-ligacao">A confirmar as sessões…</p></div>
+<form class="ligar" id="ligarForm" hidden>
+<input id="ligarEmail" type="email" autocomplete="username" placeholder="Email da conta C_A" aria-label="Email da conta C_A" required>
+<input id="ligarPassword" type="password" autocomplete="current-password" placeholder="Palavra-passe da conta C_A" aria-label="Palavra-passe da conta C_A" required>
+<button class="primary" type="submit" id="ligarBtn">Ligar conta C_A</button>
+</form>
+<p id="ligacaoMsg" aria-live="polite"></p>
 <div class="links">
-<a href="https://mcai14.github.io/PixelCloud/">☁️ PixelCloud (conta C_A)</a>
-<a href="https://pixpixelgram.netlify.app">📸 Pixpixelgram</a>
-<a href="pixelcorp.html">🏢 Pixel Corporation</a>
-<a href="https://jeronymusanonymus.github.io/caoatrevido_os/aplicacoes.html">🛍️ Loja do C_A OS</a>
-<a href="https://jeronymusanonymus.github.io/caoatrevido_os/conta.html">🔗 Conta C_A — ligar contas</a>
+<a href="https://jeronymusanonymus.github.io/caoatrevido_os/conta.html#link-pixlet" target="_blank" rel="noopener">🔗 Conta C_A — ligar contas</a>
+<a href="https://pixpixelgram.netlify.app" target="_blank" rel="noopener">📸 Pixpixelgram (conta C_A)</a>
+<a href="https://mcai14.github.io/PixelCloud/" target="_blank" rel="noopener">☁️ PixelCloud (conta C_A)</a>
 <a href="loja.html#remota">📲 Instalar apps no meu C_A OS</a>
+<a href="pixelcorp.html">🏢 Pixel Corporation</a>
 </div>
-<p class="muted">Sem rastreio: estes são só links; nada é enviado para os outros serviços ao abrir esta página.</p></section>
+<p class="muted">Os links externos abrem num separador novo, por isso esta página fica aqui para voltares. Sem rastreio: nada é enviado para os outros serviços só por abrires esta página; a ligação só acontece quando carregas em Ligar.</p></section>
 
 <section class="card"><h2 style="margin-top:0">Definições</h2>
 <p class="muted" style="margin-top:0">Motor de pesquisa preferido (também podes mudar na página inicial):</p>
@@ -100,26 +118,142 @@ if(c&&c.nome)window.__mostrarConta(c.nome,localStorage.loggedInUser||'',c.pontos
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
-import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signOut,signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyA-piyweqyb1H682ocISUBZFAUuFB4OA_U",authDomain:"pixlet-333b1.firebaseapp.com",projectId:"pixlet-333b1",storageBucket:"pixlet-333b1.appspot.com",messagingSenderId:"24565360033",appId:"1:24565360033:web:16911c608dd3737c33d7e0"});
 const auth=getAuth(app),db=getFirestore(app);
+let pixletUser=null,pixletPontos=0,pixletPremiumUntil=null;
 onAuthStateChanged(auth,async user=>{
-  if(!user){localStorage.removeItem('pixletPerfilPontos');window.__semSessao();return;}
+  pixletUser=user;
+  if(!user){localStorage.removeItem('pixletPerfilPontos');window.__semSessao();desenharLigacao();return;}
   const nome=user.displayName||(user.email||'').split('@')[0]||'A minha conta';
   let pontos=0,premium=false,premiumUntil=null;
   try{
     const snap=await getDoc(doc(db,'users',user.uid));
     if(snap.exists()){const d=snap.data();pontos=d.points||0;premiumUntil=d.premiumUntil||null;premium=!!(premiumUntil&&premiumUntil>Date.now());}
   }catch(e){}
+  pixletPontos=pontos;pixletPremiumUntil=premiumUntil;
   localStorage.loggedInUser=user.email||nome;
   localStorage.pixletPerfilPontos=JSON.stringify({nome,pontos,premium});
   window.__mostrarConta(nome,user.email||'',pontos,premium,premiumUntil);
+  desenharLigacao();
 });
 document.getElementById('sair').onclick=async()=>{
   try{await signOut(auth);}catch(e){}
   localStorage.removeItem('loggedInUser');localStorage.removeItem('pixletPerfilPontos');
   location.href='index.html';
 };
+
+// ---- Ligacao verificada Pixlet <-> conta C_A ----
+// App secundaria com a config publica do projeto C_A (pixelcloudarchive),
+// a mesma ja servida em loja.html; a seguranca e das regras do Firestore.
+// Escreve exatamente o mesmo documento que a Conta C_A escreve
+// (users/{uidC_A}/linkedAccounts/pixlet: uid, verified, linkedAt e, quando
+// existem, email/points/premiumUntil como inteiros — as regras recusam
+// null e nao-inteiros), por isso nao e preciso mudar regras nenhumas.
+const caApp=initializeApp({apiKey:"AIzaSyA6F4G0yVFWNEaynsfDBM9qVbPWqc0bzrM",authDomain:"pixelcloudarchive.firebaseapp.com",projectId:"pixelcloudarchive",storageBucket:"pixelcloudarchive.firebasestorage.app",messagingSenderId:"587541372480",appId:"1:587541372480:web:f4ec190efcf9ebf9e189a5"},"cao-link");
+const caAuth=getAuth(caApp),caDb=getFirestore(caApp);
+let caUser=null,caLigado=null,ligacaoOcupada=false;
+const ligEstado=document.getElementById('ligacaoEstado');
+const ligForm=document.getElementById('ligarForm');
+const ligMsg=document.getElementById('ligacaoMsg');
+function msgLigacao(texto,classe){ligMsg.textContent=texto||'';ligMsg.className=classe||'';}
+function erroLigacao(e){
+  const c=e&&e.code||'';
+  if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-login-credentials'].includes(c))return 'Email ou palavra-passe da conta C_A incorretos. Confirma os dois e tenta outra vez.';
+  if(c==='auth/invalid-email'||c==='auth/missing-email')return 'Esse email parece incompleto. Confirma e tenta outra vez.';
+  if(c==='auth/too-many-requests')return 'Demasiadas tentativas. Espera alguns minutos e tenta outra vez.';
+  if(c==='auth/network-request-failed')return 'Sem ligação ao servidor. Verifica a internet e tenta outra vez.';
+  if(c==='permission-denied')return 'O servidor recusou guardar a ligação. Tenta outra vez; se continuar, faz a ligação na Conta C_A.';
+  return 'A ligação não funcionou. Tenta outra vez daqui a pouco.';
+}
+async function lerLigacao(){
+  caLigado=null;
+  if(!caUser)return;
+  try{
+    const snap=await getDoc(doc(caDb,'users',caUser.uid,'linkedAccounts','pixlet'));
+    if(snap.exists())caLigado=snap.data()||{};
+  }catch(e){/* sem leitura, mostra-se o formulario; o erro aparece ao ligar */}
+}
+function desenharLigacao(){
+  ligEstado.textContent='';
+  const p=document.createElement('p');p.className='estado-ligacao';
+  if(!pixletUser){
+    p.textContent='Entra primeiro na tua conta Pixlet (em cima) para poderes ligar a conta C_A.';
+    ligEstado.append(p);ligForm.hidden=true;return;
+  }
+  if(caUser&&caLigado&&caLigado.uid===pixletUser.uid){
+    p.textContent='✅ Conta C_A ligada a esta conta Pixlet'+(caUser.email?' ('+caUser.email+')':'')+'. Já conta para o Premium do C_A.';
+    const desligar=document.createElement('button');desligar.type='button';desligar.textContent='Desligar conta C_A';
+    desligar.onclick=desligarConta;
+    ligEstado.append(p,desligar);ligForm.hidden=true;return;
+  }
+  if(caUser){
+    p.textContent=(caLigado?'⚠️ Esta conta C_A está ligada a outra conta Pixlet. Ligar aqui substitui essa ligação. ':'Sessão C_A encontrada neste navegador'+(caUser.email?' ('+caUser.email+')':'')+'. ')
+      +'Carrega para ligar sem escreveres a palavra-passe outra vez; a sessão C_A é fechada a seguir.';
+    const btn=document.createElement('button');btn.type='button';btn.className='primary';
+    btn.textContent='Ligar com esta sessão C_A';btn.disabled=ligacaoOcupada;
+    btn.onclick=()=>ligarConta(null);
+    ligEstado.append(p,btn);ligForm.hidden=true;return;
+  }
+  p.textContent='Ainda não ligaste a conta C_A a esta conta Pixlet.';
+  ligEstado.append(p);ligForm.hidden=false;
+}
+async function guardarLigacao(){
+  // Mesmo esquema da Conta C_A (site/app.js, linkAccount): campos
+  // opcionais so quando tem valor aceite pelas regras.
+  const campos={uid:pixletUser.uid,verified:true,linkedAt:serverTimestamp()};
+  if(pixletUser.email)campos.email=pixletUser.email;
+  if(typeof pixletPontos==='number'&&Number.isFinite(pixletPontos))campos.points=Math.trunc(pixletPontos);
+  const premiumMs=typeof pixletPremiumUntil==='number'?pixletPremiumUntil
+    :(pixletPremiumUntil&&typeof pixletPremiumUntil.toMillis==='function'?pixletPremiumUntil.toMillis():null);
+  if(typeof premiumMs==='number'&&Number.isFinite(premiumMs))campos.premiumUntil=Math.trunc(premiumMs);
+  await setDoc(doc(caDb,'users',caAuth.currentUser.uid,'linkedAccounts','pixlet'),campos);
+}
+async function ligarConta(credenciais){
+  if(ligacaoOcupada||!pixletUser)return;
+  ligacaoOcupada=true;msgLigacao('A ligar as contas…','');
+  document.getElementById('ligarBtn').disabled=true;
+  try{
+    if(credenciais)await signInWithEmailAndPassword(caAuth,credenciais.email,credenciais.password);
+    if(!caAuth.currentUser)throw new Error('sem sessao C_A');
+    await guardarLigacao();
+    msgLigacao('✅ Contas ligadas! A ligação já conta para o Premium do C_A (uma conta ligada dá Premium Starter; Pixlet + USC dão Premium). A sessão C_A foi fechada nesta página.','ok-ligacao');
+  }catch(e){
+    msgLigacao(erroLigacao(e),'erro-ligacao');
+  }finally{
+    // A sessao C_A fecha sempre a seguir a tentativa, tenha corrido
+    // bem ou mal: a palavra-passe nunca fica guardada nesta pagina.
+    try{await signOut(caAuth)}catch(e){}
+    document.getElementById('ligarPassword').value='';
+    document.getElementById('ligarBtn').disabled=false;
+    ligacaoOcupada=false;
+  }
+}
+async function desligarConta(){
+  if(ligacaoOcupada||!caUser)return;
+  ligacaoOcupada=true;
+  try{
+    await deleteDoc(doc(caDb,'users',caUser.uid,'linkedAccounts','pixlet'));
+    msgLigacao('Conta C_A desligada desta conta Pixlet. A sessão C_A foi fechada nesta página.','ok-ligacao');
+  }catch(e){msgLigacao(erroLigacao(e),'erro-ligacao');}
+  finally{
+    try{await signOut(caAuth)}catch(e){}
+    ligacaoOcupada=false;
+  }
+}
+ligForm.addEventListener('submit',e=>{
+  e.preventDefault();
+  const email=document.getElementById('ligarEmail').value.trim();
+  const password=document.getElementById('ligarPassword').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msgLigacao('Esse email parece incompleto. Confirma e tenta outra vez.','erro-ligacao');return;}
+  if(!password){msgLigacao('Escreve a palavra-passe da conta C_A.','erro-ligacao');return;}
+  ligarConta({email,password});
+});
+onAuthStateChanged(caAuth,async user=>{
+  caUser=user;
+  await lerLigacao();
+  desenharLigacao();
+});
 </script>
 </body></html>
