@@ -1,117 +1,132 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<script src="i18n.js"></script>
+<!doctype html>
+<html lang="en"><head>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Pixlet</title>
-    <style>
-        body {
-            background-color: lightblue;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            flex-direction: column;
-        }
-        .register-container {
-            background-color: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            width: 300px;
-            text-align: center;
-        }
-        .register-container h2 {
-            margin-bottom: 20px;
-            font-size: 18px;
-        }
-        .register-container input {
-            display: block;
-            width: calc(100% - 20px);
-            padding: 10px;
-            margin: 10px auto;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-        .register-container button {
-            width: calc(100% - 20px);
-            padding: 10px;
-            background-color: #007BFF;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin: 10px auto;
-        }
-        .register-container button:hover {
-            background-color: #0056b3;
-        }
-        .error-message, .success-message {
-            margin-top: 10px;
-        }
-        .error-message {
-            color: red;
-        }
-        .success-message {
-            color: green;
-        }
-    </style>
-</head>
-<body>
-    <div class="register-container">
-        <h2>Register - Pixlet</h2>
-        <form id="register-form">
-            <input type="email" name="username" placeholder="Email" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <input type="password" name="confirm-password" placeholder="Confirm Password" required>
-            <button type="submit">Register</button>
-        </form>
-        <div id="error-message" class="error-message"></div>
-        <div id="success-message" class="success-message"></div>
-    </div>
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Create account — Pixlet</title>
+<meta name="description" content="Create a free Pixlet account for points and Premium.">
+<script src="old-browser.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:20px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#14213d;background:radial-gradient(900px 500px at 15% 0,#cfe6ff,transparent),radial-gradient(800px 500px at 100% 100%,#ffe9b8,transparent),linear-gradient(160deg,#eaf4ff,#fff 55%,#eef7ee)}
+a{color:#0b5ed7}.card{width:min(450px,100%);background:#ffffffdf;backdrop-filter:blur(18px);border:1px solid #dbe6f5;border-radius:28px;box-shadow:0 24px 60px #14213d26;padding:30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:34px;font-weight:900;letter-spacing:-1.5px}.logo b{color:#0b5ed7}.logo i{color:#f59e0b;font-style:normal}
+.lang{display:flex;border:1px solid #c9d8ee;border-radius:999px;overflow:hidden;background:#fff}.lang button{border:0;background:transparent;padding:7px 11px;font:inherit;font-weight:750;cursor:pointer;color:#14213d}.lang button[aria-pressed=true]{background:#14213d;color:#fff}
+h1{font-size:28px;margin:22px 0 6px}.sub{color:#5a6b84;line-height:1.5;margin:0 0 20px}label{display:block;font-weight:750;margin:15px 0 7px}.optional{font-weight:550;color:#5a6b84}
+input{width:100%;font:inherit;font-size:17px;padding:14px 15px;border:2px solid #c9d8ee;border-radius:15px;background:#fff;color:#14213d;outline:none}input:focus{border-color:#0b5ed7;box-shadow:0 0 0 4px #0b5ed722}
+.pass{position:relative}.pass input{padding-right:92px}.show{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:#eef5ff;color:#0b5ed7;border-radius:10px;padding:8px 10px;font:inherit;font-weight:750;cursor:pointer}
+.meter{height:9px;background:#e5edf7;border-radius:999px;overflow:hidden;margin-top:9px}.meter i{display:block;height:100%;width:0;background:#d92d20;border-radius:999px;transition:width .25s,background .25s}.hint{color:#5a6b84;font-size:14px;line-height:1.5;margin-top:7px}
+.primary{width:100%;border:0;border-radius:999px;padding:15px 18px;margin-top:20px;background:#0b5ed7;color:#fff;font:inherit;font-size:17px;font-weight:850;cursor:pointer;box-shadow:0 10px 24px #0b5ed744}.primary:hover{background:#084fb5}.primary:disabled{opacity:.65;cursor:wait}
+.status{display:none;margin:16px 0 0;padding:13px 15px;border-radius:15px;line-height:1.45}.status.show{display:block}.status.error{background:#fff1f0;color:#8c1d18;border:1px solid #f0c6c0}.status.ok{background:#ecfdf3;color:#05603a;border:1px solid #a6e8c5}
+.foot{text-align:center;margin-top:20px;color:#5a6b84}.spin{display:inline-block;width:17px;height:17px;border:3px solid #ffffff66;border-top-color:#fff;border-radius:50%;vertical-align:-3px;margin-right:8px;animation:s .7s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+@media(max-width:480px){body{padding:12px}.card{padding:24px 20px;border-radius:24px}}
+@media(prefers-color-scheme:dark){body{color:#eef4ff;background:radial-gradient(900px 500px at 15% 0,#17365d,transparent),linear-gradient(160deg,#0c1626,#111827)}.card{background:#162033e8;border-color:#2b3d5c}.sub,.hint,.foot,.optional{color:#b8c4d8}input{background:#0f1a2c;color:#eef4ff;border-color:#385071}.lang{background:#0f1a2c;border-color:#385071}.lang button{color:#eef4ff}.show{background:#1d3557;color:#9ecbff}.meter{background:#243650}}
+</style></head><body>
+<main class="card">
+  <div class="top"><a class="logo" href="index.html" style="color:inherit;text-decoration:none">Pix<b>let</b><i>.</i></a>
+  <div class="lang" aria-label="Language / Idioma"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button></div></div>
+  <h1 data-i18n="title">Create your Pixlet account</h1>
+  <p class="sub" data-i18n="sub">Free. Earn +1 point per search; 100 points = 3 days of Premium. This account is separate from your C_A account.</p>
+  <form id="register-form" novalidate>
+    <label for="name"><span data-i18n="name">Name</span> <span class="optional" data-i18n="optional">(optional)</span></label>
+    <input id="name" name="name" type="text" autocomplete="name" maxlength="60">
+    <label for="email" data-i18n="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required>
+    <label for="password" data-i18n="password">Password</label>
+    <div class="pass"><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required>
+    <button class="show" id="toggle" type="button" aria-controls="password" aria-pressed="false"></button></div>
+    <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+    <div class="hint" id="strength"></div>
+    <label for="confirm" data-i18n="confirm">Confirm password</label>
+    <input id="confirm" name="confirm-password" type="password" autocomplete="new-password" minlength="12" required>
+    <button class="primary" id="submit" type="submit"></button>
+    <div class="status" id="status" role="alert" aria-live="polite"></div>
+  </form>
+  <p class="foot"><span data-i18n="have">Already have an account?</span> <a id="loginLink" href="login.html" data-i18n="signIn">Sign in</a></p>
+  <p class="hint" data-i18n="privacy">Your password goes only to Firebase Authentication. Pixlet never stores it on this page.</p>
+</main>
+<script>
+(function(){
+  var saved='';try{saved=localStorage.getItem('pixlet-lang')||localStorage.pixletLang||localStorage.getItem('cao-app-language')||''}catch(e){}
+  var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en']);
+  var lang=(saved==='pt'||saved==='en')?saved:(String(langs[0]).toLowerCase().indexOf('pt')===0?'pt':'en');
+  var T={
+    en:{title:'Create your Pixlet account',sub:'Free. Earn +1 point per search; 100 points = 3 days of Premium. This account is separate from your C_A account.',name:'Name',optional:'(optional)',email:'Email',password:'Password',confirm:'Confirm password',have:'Already have an account?',signIn:'Sign in',privacy:'Your password goes only to Firebase Authentication. Pixlet never stores it on this page.',show:'Show',hide:'Hide',create:'Create account',creating:'Creating account…',strength0:'Use at least 12 characters. A short sentence works well.',strength1:'Still weak — make it longer or add numbers/symbols.',strength2:'Good password.',strength3:'Strong password.',badEmail:'That email does not look complete. Check it and try again.',short:'Use a password with at least 12 characters.',mismatch:'The two passwords do not match.',exists:'An account already exists for that email. Sign in instead, or reset the password from the sign-in page.',weak:'That password is too weak. Use at least 12 characters.',network:'No connection to the sign-up server. Check your internet and try again.',tooMany:'Too many attempts. Wait a few minutes, then try again.',generic:'Account creation did not work. Try again in a moment.',done:'Account created — you are already signed in. We also sent a verification email.'},
+    pt:{title:'Cria a tua conta Pixlet',sub:'Grátis. Ganha +1 ponto por pesquisa; 100 pontos = 3 dias de Premium. Esta conta é separada da tua conta C_A.',name:'Nome',optional:'(opcional)',email:'Email',password:'Palavra-passe',confirm:'Confirmar palavra-passe',have:'Já tens conta?',signIn:'Entrar',privacy:'A tua palavra-passe vai só para o Firebase Authentication. O Pixlet nunca a guarda nesta página.',show:'Mostrar',hide:'Ocultar',create:'Criar conta',creating:'A criar conta…',strength0:'Usa pelo menos 12 caracteres. Uma frase curta funciona bem.',strength1:'Ainda fraca — torna-a mais longa ou junta números/símbolos.',strength2:'Boa palavra-passe.',strength3:'Palavra-passe forte.',badEmail:'Esse email parece incompleto. Confirma e tenta outra vez.',short:'Usa uma palavra-passe com pelo menos 12 caracteres.',mismatch:'As duas palavras-passe não coincidem.',exists:'Já existe uma conta com esse email. Entra em vez disso, ou redefine a palavra-passe na página de login.',weak:'Essa palavra-passe é demasiado fraca. Usa pelo menos 12 caracteres.',network:'Sem ligação ao servidor de registo. Verifica a internet e tenta outra vez.',tooMany:'Demasiadas tentativas. Espera alguns minutos e tenta outra vez.',generic:'A criação da conta não funcionou. Tenta outra vez daqui a pouco.',done:'Conta criada — já tens sessão iniciada. Também enviámos um email de verificação.'}
+  };
+  function apply(l){
+    lang=l;document.documentElement.lang=l==='pt'?'pt':'en';
+    document.title=(l==='pt'?'Criar conta':'Create account')+' — Pixlet';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(T[l][k])el.textContent=T[l][k]});
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});
+    document.getElementById('toggle').textContent=document.getElementById('password').type==='password'?T[l].show:T[l].hide;
+    document.getElementById('submit').textContent=T[l].create;
+    try{localStorage.setItem('pixlet-lang',l);localStorage.pixletLang=l}catch(e){}
+    if(window.__pixletStrength)window.__pixletStrength();
+  }
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){apply(b.dataset.lang)}});
+  apply(lang);
+  window.__pixletRegisterI18n={get lang(){return lang},t:function(k){return T[lang][k]||k},apply:apply};
+})();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,updateProfile,sendEmailVerification} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
+import {getFirestore,doc,setDoc} from "https://www.gstatic.com/firebasejs/11.9.1/firebase-firestore.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyA-piyweqyb1H682ocISUBZFAUuFB4OA_U",
-            authDomain: "pixlet-333b1.firebaseapp.com",
-            projectId: "pixlet-333b1",
-            storageBucket: "pixlet-333b1.appspot.com",
-            messagingSenderId: "24565360033",
-            appId: "1:24565360033:web:16911c608dd3737c33d7e0",
-            measurementId: "G-MPSCZV5FBE"
-        };
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-
-        document.getElementById('register-form').addEventListener('submit', async (event) => {
-            event.preventDefault();
-            const email = document.querySelector('input[name="username"]').value;
-            const password = document.querySelector('input[name="password"]').value;
-            const confirmPassword = document.querySelector('input[name="confirm-password"]').value;
-
-            document.getElementById('error-message').textContent = '';
-            document.getElementById('success-message').textContent = '';
-
-            if (password !== confirmPassword) {
-                document.getElementById('error-message').textContent = 'As senhas não coincidem.';
-                return;
-            }
-
-            try {
-                await createUserWithEmailAndPassword(auth, email, password);
-                document.getElementById('success-message').textContent = 'Conta criada com sucesso! A redirecionar para o login...';
-                setTimeout(() => {
-                    window.location.href = 'login.html';
-                }, 2000);
-            } catch (error) {
-                document.getElementById('error-message').textContent = error.message;
-            }
-        });
-    </script>
-</body>
-</html>
+const app=initializeApp({apiKey:"AIzaSyA-piyweqyb1H682ocISUBZFAUuFB4OA_U",authDomain:"pixlet-333b1.firebaseapp.com",projectId:"pixlet-333b1",storageBucket:"pixlet-333b1.appspot.com",messagingSenderId:"24565360033",appId:"1:24565360033:web:16911c608dd3737c33d7e0",measurementId:"G-MPSCZV5FBE"});
+const auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id),t=k=>window.__pixletRegisterI18n.t(k);
+const allowed=new Set(['index.html','user-account.html','loja.html','search-results.html','rewards/index.html','pixelcorp.html']);
+function safeNext(){
+  const raw=new URLSearchParams(location.search).get('next')||'user-account.html';
+  const clean=raw.replace(/^\.\//,'').split('#')[0].split('?')[0];
+  return allowed.has(clean)?raw:'user-account.html';
+}
+const next=safeNext();
+$('loginLink').href='login.html?next='+encodeURIComponent(next);
+function status(text,kind='error'){const s=$('status');s.textContent=text;s.className='status show '+kind;}
+function score(p){
+  let n=0;if(p.length>=12)n++;if(p.length>=16)n++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))n++;if(/\d/.test(p))n++;if(/[^A-Za-z0-9]/.test(p))n++;
+  return p.length<12?0:Math.min(3,Math.max(1,n-1));
+}
+window.__pixletStrength=function(){
+  const p=$('password').value,s=p?score(p):0;
+  $('meterFill').style.width=(p?[18,45,75,100][s]:0)+'%';
+  $('meterFill').style.background=['#d92d20','#f79009','#12b76a','#067647'][s];
+  $('strength').textContent=t('strength'+s);
+};
+$('password').addEventListener('input',window.__pixletStrength);window.__pixletStrength();
+$('toggle').onclick=()=>{
+  const p=$('password'),show=p.type==='password';
+  p.type=show?'text':'password';$('confirm').type=p.type;
+  $('toggle').textContent=show?t('hide'):t('show');$('toggle').setAttribute('aria-pressed',String(show));p.focus();
+};
+function errorText(e){
+  const c=e&&e.code||'';
+  if(c==='auth/email-already-in-use')return t('exists');
+  if(c==='auth/invalid-email'||c==='auth/missing-email')return t('badEmail');
+  if(c==='auth/weak-password')return t('weak');
+  if(c==='auth/network-request-failed')return t('network');
+  if(c==='auth/too-many-requests')return t('tooMany');
+  return t('generic');
+}
+$('register-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('name').value.trim(),email=$('email').value.trim(),password=$('password').value,confirm=$('confirm').value;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status(t('badEmail'));$('email').focus();return;}
+  if(password.length<12){status(t('short'));$('password').focus();return;}
+  if(password!==confirm){status(t('mismatch'));$('confirm').focus();$('confirm').select();return;}
+  $('submit').disabled=true;$('submit').innerHTML='<span class="spin"></span>'+t('creating');
+  try{
+    const cred=await createUserWithEmailAndPassword(auth,email,password);
+    if(name){try{await updateProfile(cred.user,{displayName:name})}catch(e){}}
+    try{await sendEmailVerification(cred.user)}catch(e){}
+    try{await setDoc(doc(db,'users',cred.user.uid),{points:0},{merge:true})}catch(e){}
+    localStorage.removeItem('pixletPerfilPontos');localStorage.loggedInUser=cred.user.email||email;
+    $('password').value='';$('confirm').value='';status(t('done'),'ok');
+    setTimeout(()=>location.href=next,700);
+  }catch(err){
+    $('submit').disabled=false;$('submit').textContent=t('create');status(errorText(err));
+  }
+});
+</script>
+</body></html>
