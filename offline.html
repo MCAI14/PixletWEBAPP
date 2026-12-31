@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline — Pixlet</title>
+<meta name="theme-color" content="#0b5ed7">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#eaf4ff,#fff 55%,#eef7ee);color:#14213d;min-height:100vh;display:grid;place-items:center;padding:20px}
+.card{max-width:560px;background:#fff;border:1px solid #c9d8ee;border-radius:24px;padding:32px;text-align:center;box-shadow:0 12px 35px #0b5ed722}
+.logo{font-size:52px;font-weight:900;letter-spacing:-2px}.logo b{color:#0b5ed7}.logo i{color:#f59e0b;font-style:normal}
+a.btn{display:inline-block;margin:6px;padding:11px 20px;border-radius:999px;background:#0b5ed7;color:#fff;text-decoration:none;font-weight:750}
+a.alt{background:#fff;color:#14213d;border:1px solid #c9d8ee}
+p{color:#4b5b74;line-height:1.55}
+</style>
+</head>
+<body>
+<main class="card">
+<div class="logo">Pix<b>let</b><i>.</i></div>
+<h1 id="t">You are offline</h1>
+<p id="d">This page is not saved on this device yet. Pages you already opened (Pixlet, C_A Studios, Pixel Corporation) keep working offline. Search, sign-in and the API need a connection.</p>
+<p>
+<a class="btn" href="index.html">Pixlet</a>
+<a class="btn alt" href="ca-studios.html">C_A Studios</a>
+<a class="btn alt" href="pixelcorp.html">Pixel Corporation</a>
+</p>
+<p><a href="" id="retry">Try again</a></p>
+</main>
+<script>
+(function(){var pt=((navigator.language||'en').toLowerCase().indexOf('pt')===0);
+if(pt){document.documentElement.lang='pt';
+document.getElementById('t').textContent='Est\u00e1s offline';
+document.getElementById('d').textContent='Esta p\u00e1gina ainda n\u00e3o est\u00e1 guardada neste aparelho. As p\u00e1ginas que j\u00e1 abriste (Pixlet, C_A Studios, Pixel Corporation) continuam a funcionar offline. A pesquisa, o login e a API precisam de liga\u00e7\u00e3o.';
+document.getElementById('retry').textContent='Tentar outra vez';}
+document.getElementById('retry').addEventListener('click',function(e){e.preventDefault();location.reload();});
+window.addEventListener('online',function(){location.reload();});})();
+</script>
+</body>
+</html>
